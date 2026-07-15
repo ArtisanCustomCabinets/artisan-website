@@ -1,0 +1,44 @@
+{
+  "name": "Kitchen & Study, Paradise Valley",
+  "slug": "paradise-valley-kitchen-study",
+  "location": "Paradise Valley",
+  "featured": true,
+  "order": 2,
+  "description": "Walnut flat-panel inset kitchen, scullery, and study for a Paradise Valley remodel — clear satin finish, 140 lineal feet.",
+  "specs": {
+    "species": "Black walnut",
+    "doorStyle": "Flat-panel inset",
+    "finish": "Clear satin lacquer",
+    "scope": "Kitchen, scullery, study — 140 LF"
+  },
+  "photos": [
+    {
+      "file": "01.jpg",
+      "alt": "Black walnut flat-panel inset kitchen, clear satin finish — Phoenix custom cabinetry",
+      "layout": "full"
+    },
+    {
+      "file": "02.jpg",
+      "alt": "Black walnut flat-panel inset scullery, clear satin finish — Phoenix custom cabinetry",
+      "caption": "Scullery — inset doors on a full-height wall of storage.",
+      "layout": "half"
+    },
+    {
+      "file": "03.jpg",
+      "alt": "Black walnut flat-panel inset kitchen island, clear satin finish — Phoenix custom cabinetry",
+      "caption": "Island — mitered waterfall panel returns.",
+      "layout": "half"
+    },
+    {
+      "file": "04.jpg",
+      "alt": "Black walnut flat-panel inset study shelving, clear satin finish — Phoenix custom cabinetry",
+      "layout": "full"
+    },
+    {
+      "file": "05.jpg",
+      "alt": "Black walnut inset door and hinge detail, clear satin finish — Phoenix custom cabinetry",
+      "caption": "Inset reveal held to 3/32\" throughout.",
+      "layout": "full"
+    }
+  ]
+}

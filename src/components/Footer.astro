@@ -1,0 +1,58 @@
+---
+import { SITE } from '../config';
+---
+
+<footer id="contact">
+  <div class="container">
+    <hr class="hairline" />
+    <div class="footer-grid">
+      <p class="footer-name">Artisan Custom Cabinets</p>
+      <address>
+        {SITE.address.street}<br />
+        {SITE.address.city}, {SITE.address.state} {SITE.address.zip}
+      </address>
+      <p>
+        <a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a><br />
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </p>
+      <p class="roc">{SITE.roc}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding-bottom: 3.5rem;
+  }
+
+  .footer-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem 4rem;
+    justify-content: space-between;
+    padding-top: 2.5rem;
+    font-size: var(--text-sm);
+    color: var(--slate);
+  }
+
+  .footer-name {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  .footer-grid p,
+  .footer-grid address {
+    margin: 0;
+    line-height: 1.8;
+  }
+
+  .roc {
+    letter-spacing: 0.06em;
+  }
+</style>

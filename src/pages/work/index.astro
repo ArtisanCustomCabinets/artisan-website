@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import { projects, specLine, photoSrc } from '../../lib/projects';
+---
+
+<Base
+  title="Selected Work — Artisan Custom Cabinets | Phoenix, AZ"
+  description="Selected custom cabinetry projects for Phoenix luxury builds — whole homes, kitchens, studies, and guest houses in white oak, walnut, and painted maple."
+>
+  <section class="section">
+    <div class="container">
+      <span class="label">Selected Work</span>
+      <h1>The work speaks quietly.</h1>
+      <p class="muted intro">Recent projects for Phoenix luxury general contractors and interior designers. Projects are shown anonymously.</p>
+
+      <div class="work-grid">
+        {projects.map((p) => (
+          <a href={`/work/${p.slug}/`} class="card reveal">
+            <div class="card-media">
+              <Pic
+                src={photoSrc(p, p.photos[0])}
+                alt={p.photos[0].alt}
+                sizes="(min-width: 900px) 580px, 94vw"
+              />
+            </div>
+            <h2 class="card-title">{p.name}</h2>
+            <p class="spec">{specLine(p)}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    margin-bottom: calc(var(--space-section) * 0.6);
+  }
+
+  .work-grid {
+    display: grid;
+    gap: clamp(3rem, 6vw, 5rem) clamp(2rem, 3.5vw, 3rem);
+  }
+
+  @media (min-width: 900px) {
+    .work-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

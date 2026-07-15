@@ -1,0 +1,162 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="How We Work — Artisan Custom Cabinets | Phoenix, AZ"
+  description="The three gates before fabrication, lead times by project size, and how we communicate. The process that keeps Phoenix luxury builds on schedule."
+>
+  <section class="section">
+    <div class="container">
+      <span class="label">Process</span>
+      <h1>How we work.</h1>
+
+      <div class="process-block reveal">
+        <span class="label">The Three Gates</span>
+        <p class="statement">Fabrication never begins without three things.</p>
+        <ol class="gates">
+          <li>
+            <span class="gate-num" aria-hidden="true">01</span>
+            <span>An approved door sample.</span>
+          </li>
+          <li>
+            <span class="gate-num" aria-hidden="true">02</span>
+            <span>Signed shop drawings.</span>
+          </li>
+          <li>
+            <span class="gate-num" aria-hidden="true">03</span>
+            <span>The deposit.</span>
+          </li>
+        </ol>
+        <p class="why muted">Why: it protects the schedule. A project that clears the gates doesn't stall in the shop, and a finish approved on a physical sample doesn't get argued about at install.</p>
+      </div>
+
+      <div class="process-block reveal">
+        <span class="label">Lead Times</span>
+        <p class="statement">Quoted by project size. Held.</p>
+        <table class="lead-times">
+          <caption class="visually-hidden">Lead times by project size</caption>
+          <tbody>
+            <tr>
+              <th scope="row">Under $50K</th>
+              <td>6–8 weeks</td>
+            </tr>
+            <tr>
+              <th scope="row">$50–100K</th>
+              <td>8–10 weeks</td>
+            </tr>
+            <tr>
+              <th scope="row">$100K+</th>
+              <td>10+ weeks</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="why muted">Measured from the day the third gate clears.</p>
+      </div>
+
+      <div class="process-block reveal">
+        <span class="label">How We Communicate</span>
+        <p class="statement">Problems are flagged early, with a fix attached.</p>
+        <p class="why muted">The GC always knows status without asking. If a slab is backordered or a site condition changes the drawings, you hear it from us first — with the revised plan, not just the problem.</p>
+      </div>
+
+      <div class="process-end reveal">
+        <hr class="hairline" />
+        <a class="btn" href="/request-a-bid/">Request a Bid</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  h1 {
+    margin-bottom: calc(var(--space-section) * 0.6);
+  }
+
+  .process-block {
+    max-width: var(--measure);
+    margin-bottom: var(--space-section);
+  }
+
+  .statement {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 1rem + 2.2vw, 2.4rem);
+    font-weight: 300;
+    line-height: 1.25;
+    margin: 0 0 2rem;
+  }
+
+  .gates {
+    list-style: none;
+    margin: 0 0 2rem;
+    padding: 0;
+  }
+
+  .gates li {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    padding: 1.4rem 0;
+    border-top: 1px solid var(--stone);
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 400;
+  }
+
+  .gates li:last-child {
+    border-bottom: 1px solid var(--stone);
+  }
+
+  .gate-num {
+    font-family: var(--font-body);
+    font-size: var(--text-label);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--walnut);
+  }
+
+  .why {
+    font-size: var(--text-sm);
+    margin: 0;
+  }
+
+  .lead-times {
+    width: 100%;
+    max-width: 34rem;
+    border-collapse: collapse;
+    margin-bottom: 2rem;
+  }
+
+  .lead-times tr {
+    border-top: 1px solid var(--stone);
+  }
+
+  .lead-times tr:last-child {
+    border-bottom: 1px solid var(--stone);
+  }
+
+  .lead-times th {
+    text-align: left;
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 400;
+    padding: 1.4rem 0;
+  }
+
+  .lead-times td {
+    text-align: right;
+    font-size: var(--text-sm);
+    color: var(--slate);
+    letter-spacing: 0.04em;
+    padding: 1.4rem 0;
+    white-space: nowrap;
+  }
+
+  .process-end .btn {
+    margin-top: var(--space-section);
+  }
+
+  .process-end {
+    text-align: left;
+  }
+</style>

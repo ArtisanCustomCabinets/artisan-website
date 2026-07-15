@@ -1,0 +1,52 @@
+---
+/**
+ * Responsive <picture> backed by the build-time image manifest
+ * (scripts/optimize-images.mjs): avif + webp sources with a jpg
+ * fallback, explicit width/height from the original file.
+ */
+import manifest from '../data/image-manifest.json';
+
+interface Props {
+  src: string; // public path of the original, e.g. /work/slug/01.jpg
+  alt: string;
+  sizes?: string;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'auto';
+  class?: string;
+}
+
+const {
+  src,
+  alt,
+  sizes = '100vw',
+  loading = 'lazy',
+  fetchpriority = 'auto',
+  class: className,
+} = Astro.props;
+
+const entry = (manifest as Record<string, { width: number; height: number; widths: number[] }>)[src];
+if (!entry) {
+  throw new Error(`Pic: "${src}" not in image manifest — run \`npm run images\`.`);
+}
+
+const base = src.replace(/\.(jpe?g|png)$/i, '');
+const srcset = (ext: string) => entry.widths.map((w) => `${base}.w${w}.${ext} ${w}w`).join(', ');
+const fallback = `${base}.w${entry.widths[entry.widths.length - 1]}.jpg`;
+---
+
+<picture>
+  <source type="image/avif" srcset={srcset('avif')} sizes={sizes} />
+  <source type="image/webp" srcset={srcset('webp')} sizes={sizes} />
+  <img
+    src={fallback}
+    srcset={srcset('jpg')}
+    sizes={sizes}
+    width={entry.width}
+    height={entry.height}
+    alt={alt}
+    loading={loading}
+    fetchpriority={fetchpriority}
+    decoding={loading === 'eager' ? 'sync' : 'async'}
+    class={className}
+  />
+</picture>

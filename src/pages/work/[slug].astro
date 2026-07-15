@@ -1,0 +1,196 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import { projects, specLine, photoSrc, type Project, type ProjectPhoto } from '../../lib/projects';
+import { SITE } from '../../config';
+
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
+}
+
+const { project } = Astro.props as { project: Project };
+
+const lead = project.photos[0];
+const rest = project.photos.slice(1);
+
+// Editorial rows: consecutive "half" photos pair up; everything else runs full width.
+type Row = { kind: 'full'; photo: ProjectPhoto } | { kind: 'pair'; photos: ProjectPhoto[] };
+const rows: Row[] = [];
+for (const photo of rest) {
+  const last = rows[rows.length - 1];
+  if (photo.layout === 'half' && last?.kind === 'pair' && last.photos.length < 2) {
+    last.photos.push(photo);
+  } else if (photo.layout === 'half') {
+    rows.push({ kind: 'pair', photos: [photo] });
+  } else {
+    rows.push({ kind: 'full', photo });
+  }
+}
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: project.name,
+  description: project.description,
+  url: new URL(`/work/${project.slug}/`, Astro.site).href,
+  creator: { '@id': `${SITE.url}/#business` },
+  locationCreated: { '@type': 'Place', name: `${project.location}, Arizona` },
+  image: project.photos.map((photo) => ({
+    '@type': 'ImageObject',
+    contentUrl: new URL(photoSrc(project, photo), Astro.site).href,
+    description: photo.alt,
+    ...(photo.caption ? { caption: photo.caption } : {}),
+  })),
+};
+---
+
+<Base
+  title={`${project.name} — Artisan Custom Cabinets`}
+  description={project.description}
+  ogType="article"
+  schema={schema}
+>
+  <article class="section">
+    <div class="container">
+      <a class="back-link" href="/work/">Selected Work</a>
+      <h1>{project.name}</h1>
+      <p class="lede muted">{specLine(project)}</p>
+
+      <div class="lead-image reveal">
+        <Pic
+          src={photoSrc(project, lead)}
+          alt={lead.alt}
+          sizes="(min-width: 1300px) 1200px, 94vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+
+      <dl class="spec-block reveal">
+        <div><dt>Species</dt><dd>{project.specs.species}</dd></div>
+        <div><dt>Door style</dt><dd>{project.specs.doorStyle}</dd></div>
+        <div><dt>Finish</dt><dd>{project.specs.finish}</dd></div>
+        <div><dt>Scope</dt><dd>{project.specs.scope}</dd></div>
+      </dl>
+
+      <div class="photo-flow">
+        {rows.map((row) =>
+          row.kind === 'full' ? (
+            <figure class="reveal">
+              <Pic
+                src={photoSrc(project, row.photo)}
+                alt={row.photo.alt}
+                sizes="(min-width: 1300px) 1200px, 94vw"
+              />
+              {row.photo.caption && <figcaption>{row.photo.caption}</figcaption>}
+            </figure>
+          ) : (
+            <div class="pair">
+              {row.photos.map((photo) => (
+                <figure class="reveal">
+                  <Pic
+                    src={photoSrc(project, photo)}
+                    alt={photo.alt}
+                    sizes="(min-width: 900px) 580px, 94vw"
+                  />
+                  {photo.caption && <figcaption>{photo.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          ),
+        )}
+      </div>
+
+      <div class="article-end">
+        <hr class="hairline" />
+        <a class="more-link" href="/work/">More selected work</a>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .back-link {
+    font-size: var(--text-label);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 1.75rem;
+  }
+
+  .lede {
+    font-size: var(--text-sm);
+    margin-bottom: 3.5rem;
+  }
+
+  .lead-image {
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .spec-block {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem 3rem;
+    margin: 0 0 var(--space-section);
+    padding: 2.25rem 0;
+    border-top: 1px solid var(--stone);
+    border-bottom: 1px solid var(--stone);
+  }
+
+  .spec-block dt {
+    font-size: var(--text-label);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--walnut);
+    margin-bottom: 0.5rem;
+  }
+
+  .spec-block dd {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.6;
+  }
+
+  .photo-flow {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
+  }
+
+  .pair {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
+  }
+
+  @media (min-width: 900px) {
+    .pair {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  figcaption {
+    font-size: 0.8125rem;
+    color: var(--slate);
+    margin-top: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .article-end {
+    margin-top: var(--space-section);
+  }
+
+  .more-link {
+    display: inline-block;
+    margin-top: 2rem;
+    font-size: var(--text-label);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+</style>

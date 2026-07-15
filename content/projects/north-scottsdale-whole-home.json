@@ -1,0 +1,50 @@
+{
+  "name": "Whole-Home, North Scottsdale",
+  "slug": "north-scottsdale-whole-home",
+  "location": "North Scottsdale",
+  "featured": true,
+  "order": 1,
+  "description": "Whole-home custom cabinetry in rift-sawn white oak — kitchen, butler's pantry, primary suite, baths, and office for a North Scottsdale luxury build.",
+  "specs": {
+    "species": "Rift-sawn white oak",
+    "doorStyle": "Slab",
+    "finish": "Natural matte conversion varnish",
+    "scope": "Kitchen, butler's pantry, primary suite, four baths, office — 310 LF"
+  },
+  "photos": [
+    {
+      "file": "01.jpg",
+      "alt": "Rift-sawn white oak slab kitchen, natural matte finish — Phoenix custom cabinetry",
+      "layout": "full"
+    },
+    {
+      "file": "02.jpg",
+      "alt": "Rift-sawn white oak slab butler's pantry, natural matte finish — Phoenix custom cabinetry",
+      "caption": "Butler's pantry — full-height storage, integrated appliance garage.",
+      "layout": "half"
+    },
+    {
+      "file": "03.jpg",
+      "alt": "Rift-sawn white oak slab primary bath vanity, natural matte finish — Phoenix custom cabinetry",
+      "caption": "Primary bath — floating double vanity.",
+      "layout": "half"
+    },
+    {
+      "file": "04.jpg",
+      "alt": "Rift-sawn white oak slab office built-ins, natural matte finish — Phoenix custom cabinetry",
+      "caption": "Office — wall-to-wall built-ins with concealed filing.",
+      "layout": "full"
+    },
+    {
+      "file": "05.jpg",
+      "alt": "Rift-sawn white oak slab mudroom lockers, natural matte finish — Phoenix custom cabinetry",
+      "layout": "half"
+    },
+    {
+      "file": "06.jpg",
+      "alt": "Rift-sawn white oak slab door and grain detail, natural matte finish — Phoenix custom cabinetry",
+      "caption": "Grain-matched drawer fronts, continuous across the run.",
+      "layout": "half"
+    }
+  ]
+}

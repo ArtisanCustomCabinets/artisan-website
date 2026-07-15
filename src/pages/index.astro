@@ -1,0 +1,196 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import { featuredProjects, specLine, photoSrc } from '../lib/projects';
+---
+
+<Base
+  title="Artisan Custom Cabinets — Custom Cabinetry for Luxury Builders | Phoenix, AZ"
+  description="Custom cabinetry for Phoenix luxury general contractors and interior designers. Approved samples, signed drawings, held lead times. ROC #347969."
+  navOverlay={true}
+  preloadImage="/images/hero.jpg"
+>
+  <section class="hero">
+    <Pic
+      src="/images/hero.jpg"
+      alt="Rift-sawn white oak slab kitchen, natural matte finish — Phoenix custom cabinetry"
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="hero-img"
+    />
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-content">
+      <p class="hero-wordmark">Artisan Custom Cabinets</p>
+      <h1>Custom cabinetry for luxury builders.<br />Phoenix, Arizona.</h1>
+    </div>
+    <a class="scroll-cue" href="#selected-work">Scroll</a>
+  </section>
+
+  <section class="section" id="selected-work">
+    <div class="container">
+      <h2 class="label">Selected Work</h2>
+      <div class="featured-grid">
+        {featuredProjects.map((p, i) => (
+          <a
+            href={`/work/${p.slug}/`}
+            class:list={['card', 'reveal', { 'featured-lead': i === 0 }]}
+          >
+            <div class="card-media">
+              <Pic
+                src={photoSrc(p, p.photos[0])}
+                alt={p.photos[0].alt}
+                sizes={i === 0 ? '(min-width: 1300px) 1200px, 94vw' : '(min-width: 900px) 580px, 94vw'}
+              />
+            </div>
+            <h3 class="card-title">{p.name}</h3>
+            <p class="spec">{specLine(p)}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section how-teaser">
+    <div class="container">
+      <hr class="hairline" />
+      <div class="teaser-body reveal">
+        <span class="label">How We Work</span>
+        <ul class="teaser-lines">
+          <li>Fabrication never begins without an approved door sample, signed shop drawings, and the deposit.</li>
+          <li>Lead times quoted by project size — six to ten-plus weeks — and held.</li>
+          <li>Problems flagged early, with a fix attached. You always know status without asking.</li>
+        </ul>
+        <a class="teaser-link" href="/process/">The full process</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-band">
+    <div class="container reveal">
+      <hr class="hairline" />
+      <div class="cta-inner">
+        <h2>Have a project?</h2>
+        <a class="btn" href="/request-a-bid/">Request a Bid</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* ---- Hero ---- */
+  .hero {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero :global(picture),
+  .hero :global(.hero-img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(22, 20, 17, 0.28);
+  }
+
+  .hero-content {
+    position: relative;
+    text-align: center;
+    color: var(--parchment);
+    padding-inline: var(--space-gutter);
+  }
+
+  .hero-wordmark {
+    font-size: var(--text-label);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 0 0 1.75rem;
+    max-width: none;
+  }
+
+  .hero h1 {
+    margin: 0;
+    color: var(--parchment);
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: var(--text-label);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--parchment);
+  }
+
+  .scroll-cue:hover {
+    text-decoration: none;
+  }
+
+  /* ---- Featured work ---- */
+  .featured-grid {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 3.5vw, 3rem);
+  }
+
+  @media (min-width: 900px) {
+    .featured-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .featured-lead {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* ---- How-we-work teaser ---- */
+  .how-teaser .teaser-body {
+    padding-top: var(--space-section);
+  }
+
+  .teaser-lines {
+    list-style: none;
+    margin: 0 0 2.5rem;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .teaser-lines li {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 400;
+    line-height: 1.4;
+    max-width: 34em;
+  }
+
+  .teaser-link {
+    font-size: var(--text-label);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* ---- CTA band ---- */
+  .cta-inner {
+    padding-top: var(--space-section);
+    text-align: center;
+  }
+
+  .cta-inner h2 {
+    margin-bottom: 1.75rem;
+  }
+</style>
