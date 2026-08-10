@@ -8,14 +8,14 @@ export const SUBMIT_URL = 'https://us-central1-artisan-job-tracker.cloudfunction
 
 export const SITE = {
   name: 'Reveal Cabinet Co',
-  tagline: 'Custom cabinetry for luxury builders. Phoenix, Arizona.',
-  // REVIEW: switches to https://revealcabinetco.com on rebrand launch day
-  // (also update `site` in astro.config.mjs and the Sitemap line in public/robots.txt).
-  url: 'https://artisan-cc.com',
+  tagline: 'Custom cabinetry for luxury general contractors, remodelers, and interior designers. Phoenix, Arizona.',
+  url: 'https://www.revealcabinetco.com',
   phone: '(480) 937-7504',
   phoneHref: '+14809377504',
-  // REVIEW: switches to the new-domain address on rebrand launch day.
+  // REVIEW: intake/notification address — switches to the new-domain
+  // mailbox on rebrand day. emailPublic is what visitors see today.
   email: 'info@artisan-cc.com',
+  emailPublic: 'info@revealcabinetco.com',
   address: {
     street: '2202 W Lone Cactus Dr Suite 2',
     city: 'Phoenix',

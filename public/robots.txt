@@ -3,5 +3,4 @@
 User-agent: *
 Allow: /
 
-# REVIEW: switches to https://revealcabinetco.com on rebrand launch day.
-Sitemap: https://artisan-cc.com/sitemap-index.xml
+Sitemap: https://www.revealcabinetco.com/sitemap-index.xml

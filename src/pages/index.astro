@@ -1,12 +1,26 @@
 ---
 import Base from '../layouts/Base.astro';
 import Pic from '../components/Pic.astro';
-import { featuredProjects, specLine, photoSrc } from '../lib/projects';
+import { projects, specLine, photoSrc } from '../lib/projects';
+import { SITE } from '../config';
+
+/**
+ * Real GC/designer quotes only — content/quotes.json ships empty and the
+ * quote section renders nothing until Luke adds entries:
+ *   [{ "quote": "...", "name": "First Last", "company": "Company" }]
+ * No placeholder testimonial ever renders.
+ */
+import quotes from '../../content/quotes.json';
+
+// The grid: each project's lead shot (titled, one quiet spec line) plus its
+// closing detail shot — six tiles, all doors into the gallery.
+const leads = projects.map((p) => ({ p, photo: p.photos[0] }));
+const details = projects.map((p) => ({ p, photo: p.photos[p.photos.length - 1] }));
 ---
 
 <Base
-  title="Reveal Cabinet Co — Custom Cabinetry for Luxury Builders | Phoenix, AZ"
-  description="Custom cabinetry for Phoenix luxury general contractors and interior designers. Approved samples, signed drawings, held lead times. ROC #347969."
+  title="Reveal Cabinet Co — Custom Cabinetry | Phoenix, AZ"
+  description="Custom cabinetry for Phoenix's luxury general contractors, remodelers, and interior designers. ROC #347969."
   navOverlay={true}
   preloadImage="/images/hero.jpg"
 >
@@ -21,36 +35,36 @@ import { featuredProjects, specLine, photoSrc } from '../lib/projects';
     />
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="hero-content">
-      <img
-        class="hero-logo"
-        src="/brand/logo-header-light.png"
-        alt="Reveal Cabinet Co"
-        width="540"
-        height="134"
-      />
-      <h1>Custom cabinetry for luxury builders.<br />Phoenix, Arizona.</h1>
+      <h1>Custom cabinetry for Phoenix's luxury builders.</h1>
     </div>
-    <a class="scroll-cue" href="#gallery-preview">Scroll</a>
+    <a class="scroll-cue" href="#the-work">Scroll</a>
   </section>
 
-  <section class="section" id="gallery-preview">
+  <section class="section" id="the-work">
     <div class="container">
-      <h2 class="label">From the Gallery</h2>
-      <div class="featured-grid">
-        {featuredProjects.map((p, i) => (
+      <div class="work-grid">
+        {leads.map(({ p, photo }, i) => (
+          <a href={`/gallery/${p.slug}/`} class:list={['card', { 'tile-lead': i === 0 }]}>
+            <Pic
+              src={photoSrc(p, photo)}
+              alt={photo.alt}
+              sizes={i === 0 ? '(min-width: 1300px) 1200px, 94vw' : '(min-width: 900px) 580px, 94vw'}
+            />
+            <h2 class="card-title">{p.name}</h2>
+            <p class="spec">{specLine(p)}</p>
+          </a>
+        ))}
+        {details.map(({ p, photo }) => (
           <a
             href={`/gallery/${p.slug}/`}
-            class:list={['card', { 'featured-lead': i === 0 }]}
+            class="card tile-detail"
+            aria-label={`${p.name} — more in the gallery`}
           >
-            <div class="card-media">
-              <Pic
-                src={photoSrc(p, p.photos[0])}
-                alt={p.photos[0].alt}
-                sizes={i === 0 ? '(min-width: 1300px) 1200px, 94vw' : '(min-width: 900px) 580px, 94vw'}
-              />
-            </div>
-            <h3 class="card-title">{p.name}</h3>
-            <p class="spec">{specLine(p)}</p>
+            <Pic
+              src={photoSrc(p, photo)}
+              alt={photo.alt}
+              sizes="(min-width: 900px) 380px, 94vw"
+            />
           </a>
         ))}
       </div>
@@ -58,21 +72,31 @@ import { featuredProjects, specLine, photoSrc } from '../lib/projects';
     </div>
   </section>
 
-  <section class="section how-teaser">
-    <div class="container">
-      <hr class="hairline" />
-      <div class="teaser-body">
-        <span class="label">The Shop</span>
-        <p class="teaser-statement">Run on gates and systems.</p>
-        <p class="teaser-copy muted">Fabrication doesn't start until the door sample is approved, the drawings are signed, and the deposit clears. That's why our dates hold.</p>
-        <a class="teaser-link" href="/process/">Our process</a>
+  {quotes.length > 0 && (
+    <section class="section quotes">
+      <div class="container">
+        <hr class="hairline" />
+        <div class="quote-list">
+          {quotes.slice(0, 2).map((q: { quote: string; name: string; company: string }) => (
+            <figure class="quote">
+              <blockquote>“{q.quote}”</blockquote>
+              <figcaption class="muted">{q.name} · {q.company}</figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  )}
+
+  <div class="container">
+    <hr class="hairline" />
+    <p class="trust-band muted">
+      Phoenix, Arizona · {SITE.roc} · Luxury general contractors, remodelers, and designers
+    </p>
+  </div>
 
   <section class="section cta-band">
     <div class="container">
-      <hr class="hairline" />
       <div class="cta-inner">
         <h2>Have a project?</h2>
         <a class="btn" href="/request-a-bid/">Request a Bid</a>
@@ -110,19 +134,13 @@ import { featuredProjects, specLine, photoSrc } from '../lib/projects';
   .hero-content {
     position: relative;
     text-align: center;
-    color: var(--parchment);
     padding-inline: var(--space-gutter);
-  }
-
-  .hero-logo {
-    width: clamp(180px, 26vw, 250px);
-    height: auto;
-    margin: 0 auto 2rem;
   }
 
   .hero h1 {
     margin: 0;
     color: var(--parchment);
+    max-width: 16em;
   }
 
   .scroll-cue {
@@ -132,7 +150,7 @@ import { featuredProjects, specLine, photoSrc } from '../lib/projects';
     transform: translateX(-50%);
     font-size: var(--text-label);
     font-weight: 500;
-    letter-spacing: 0.12em;
+    letter-spacing: var(--track-caps);
     text-transform: uppercase;
     color: var(--parchment);
   }
@@ -141,19 +159,27 @@ import { featuredProjects, specLine, photoSrc } from '../lib/projects';
     text-decoration: none;
   }
 
-  /* ---- Featured work ---- */
-  .featured-grid {
+  /* ---- The work ---- */
+  .work-grid {
     display: grid;
-    gap: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 3.5vw, 3rem);
+    gap: clamp(2.5rem, 5vw, 4rem) clamp(2rem, 3.5vw, 3rem);
   }
 
   @media (min-width: 900px) {
-    .featured-grid {
-      grid-template-columns: 1fr 1fr;
+    .work-grid {
+      grid-template-columns: repeat(6, 1fr);
     }
 
-    .featured-lead {
+    .tile-lead {
       grid-column: 1 / -1;
+    }
+
+    .card:not(.tile-lead):not(.tile-detail) {
+      grid-column: span 3;
+    }
+
+    .tile-detail {
+      grid-column: span 2;
     }
   }
 
@@ -166,34 +192,41 @@ import { featuredProjects, specLine, photoSrc } from '../lib/projects';
     text-transform: uppercase;
   }
 
-  /* ---- Shop differentiator ---- */
-  .how-teaser .teaser-body {
+  /* ---- Quotes (renders only with real content) ---- */
+  .quotes .quote-list {
     padding-top: var(--space-section);
+    display: grid;
+    gap: 3rem;
   }
 
-  .teaser-statement {
+  .quote {
+    margin: 0;
+    max-width: var(--measure);
+  }
+
+  .quote blockquote {
+    margin: 0 0 1rem;
     font-family: var(--font-display);
-    font-size: clamp(1.7rem, 1rem + 2.2vw, 2.4rem);
+    font-size: var(--text-xl);
     font-weight: var(--weight-display);
-    line-height: 1.25;
-    margin: 0 0 1.25rem;
+    line-height: 1.4;
   }
 
-  .teaser-copy {
-    margin: 0 0 2rem;
-    max-width: 52ch;
+  .quote figcaption {
+    font-size: var(--text-sm);
   }
 
-  .teaser-link {
-    font-size: var(--text-label);
-    font-weight: 500;
-    letter-spacing: var(--track-caps);
-    text-transform: uppercase;
+  /* ---- Trust band ---- */
+  .trust-band {
+    margin: 0;
+    padding: 2rem 0;
+    font-size: var(--text-sm);
+    letter-spacing: 0.04em;
+    max-width: none;
   }
 
   /* ---- CTA band ---- */
   .cta-inner {
-    padding-top: var(--space-section);
     text-align: center;
   }
 

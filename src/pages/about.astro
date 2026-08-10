@@ -13,7 +13,7 @@ import Pic from '../components/Pic.astro';
 
 <Base
   title="About — Reveal Cabinet Co | Phoenix, AZ"
-  description="The Phoenix cabinet shop behind Reveal — who we are, what we believe, and how we work with luxury general contractors and interior designers."
+  description="The Phoenix cabinet shop behind Reveal — who we are, what we believe, and how we work with luxury general contractors, remodelers, and interior designers."
 >
   <section class="section">
     <div class="container">
@@ -22,7 +22,7 @@ import Pic from '../components/Pic.astro';
 
       <div class="about-copy">
         <p>The reveal is the narrow, even gap between two cabinet doors. It's the first thing a trained eye checks, and it can't be bought off a shelf. We named the shop for it because it's the standard we hold everything else to.</p>
-        <p>We build custom cabinetry in Phoenix for luxury general contractors and interior designers. No showroom, no retail line — just commissioned work, built to drawings your client has signed.</p>
+        <p>We build custom cabinetry in Phoenix for luxury general contractors, remodelers, and interior designers. No showroom, no retail line — just commissioned work, built to drawings your client has signed.</p>
       </div>
 
       <div class="about-photo">
@@ -35,10 +35,28 @@ import Pic from '../components/Pic.astro';
 
       <div class="beliefs">
         <span class="label">What We Believe</span>
+        <p class="credo">We make others look good.</p>
         <ul>
-          <li>Never promise a date we can't hold.</li>
-          <li>Approvals on paper, not in memory.</li>
-          <li>Problems get flagged early, with the fix attached.</li>
+          <li>
+            We communicate promptly.
+            <small class="muted">We don't delay good or hard conversations.</small>
+          </li>
+          <li>
+            We keep our word.
+            <small class="muted">We don't make promises we can't keep.</small>
+          </li>
+          <li>
+            We own everything.
+            <small class="muted">We don't make excuses.</small>
+          </li>
+          <li>
+            We strive for excellence in all things.
+            <small class="muted">We don't let mistakes past us, and we never stagnate.</small>
+          </li>
+          <li>
+            We put others before ourselves.
+            <small class="muted">We don't act selfishly.</small>
+          </li>
         </ul>
       </div>
 
@@ -82,10 +100,19 @@ import Pic from '../components/Pic.astro';
     margin-bottom: var(--space-section);
   }
 
+  .credo {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 1.1rem + 2.6vw, 2.6rem);
+    font-weight: var(--weight-display);
+    line-height: 1.2;
+    margin: 0 0 2.5rem;
+  }
+
   .beliefs ul {
     list-style: none;
     margin: 0;
     padding: 0;
+    max-width: var(--measure);
   }
 
   .beliefs li {
@@ -95,11 +122,19 @@ import Pic from '../components/Pic.astro';
     line-height: 1.4;
     padding: 1.4rem 0;
     border-top: 1px solid var(--stone);
-    max-width: 34em;
   }
 
   .beliefs li:last-child {
     border-bottom: 1px solid var(--stone);
+  }
+
+  .beliefs small {
+    display: block;
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 400;
+    line-height: 1.6;
+    margin-top: 0.4rem;
   }
 
   .people {

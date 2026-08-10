@@ -32,26 +32,23 @@ nav), `public/favicon-{32,192,512}.png`, `public/apple-touch-icon.png`,
 
 ## Launch day (rebrand cut-over)
 
-The site is deployed but must not be indexed under the new name before
-launch. Before or on launch day, also rework the **DRAFT** About copy —
-it's marked with a DRAFT comment block at the top of
-`src/pages/about.astro`. Two cut-over steps:
+**Work through `LAUNCH_CHECKLIST.md` first — the site does not go public
+until every box is checked.** The mechanical steps:
 
 1. **Remove the noindex — one line.** In `src/layouts/Base.astro`, delete the
    line `<meta name="robots" content="noindex, nofollow" />` (it has a
    comment pointing here).
-2. **Switch the old-identity leftovers.** Everything that changes on launch
-   day is marked with a `REVIEW` comment — find them all with:
+2. **Switch the old-identity email.** The remaining rebrand-day items are
+   marked with a `REVIEW` comment — find them with:
 
    ```bash
-   grep -rn "REVIEW" src astro.config.mjs public/robots.txt
+   grep -rn "REVIEW" src
    ```
 
-   That's the domain (`site` in `astro.config.mjs`, `SITE.url` in
-   `src/config.ts`, the Sitemap line in `public/robots.txt`) and the
-   `info@artisan-cc.com` email (`src/config.ts`, plus the form-fallback in
-   `src/pages/request-a-bid.astro`). Point the new domain at the Vercel
-   project (Settings → Domains), then `npm run build && vercel --prod`.
+   That's the intake `email` in `src/config.ts` and the form-fallback
+   address in `src/pages/request-a-bid.astro`. (Canonical URLs, og tags,
+   and the sitemap already point at https://www.revealcabinetco.com.)
+   Then `npm run build && vercel --prod`.
 
 ---
 
