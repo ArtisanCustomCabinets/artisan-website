@@ -1,21 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import Pic from '../components/Pic.astro';
-import { projects, specLine, photoSrc } from '../lib/projects';
 import { SITE } from '../config';
 
 /**
  * Real GC/designer quotes only — content/quotes.json ships empty and the
- * quote section renders nothing until Luke adds entries:
+ * testimonial section renders nothing until Luke adds entries:
  *   [{ "quote": "...", "name": "First Last", "company": "Company" }]
  * No placeholder testimonial ever renders.
  */
 import quotes from '../../content/quotes.json';
-
-// The grid: each project's lead shot (titled, one quiet spec line) plus its
-// closing detail shot — six tiles, all doors into the gallery.
-const leads = projects.map((p) => ({ p, photo: p.photos[0] }));
-const details = projects.map((p) => ({ p, photo: p.photos[p.photos.length - 1] }));
 ---
 
 <Base
@@ -37,38 +31,11 @@ const details = projects.map((p) => ({ p, photo: p.photos[p.photos.length - 1] }
     <div class="hero-content">
       <h1>Custom cabinetry for Phoenix's luxury builders.</h1>
     </div>
-    <a class="scroll-cue" href="#the-work">Scroll</a>
   </section>
 
-  <section class="section" id="the-work">
+  <section class="section see-work">
     <div class="container">
-      <div class="work-grid">
-        {leads.map(({ p, photo }, i) => (
-          <a href={`/gallery/${p.slug}/`} class:list={['card', { 'tile-lead': i === 0 }]}>
-            <Pic
-              src={photoSrc(p, photo)}
-              alt={photo.alt}
-              sizes={i === 0 ? '(min-width: 1300px) 1200px, 94vw' : '(min-width: 900px) 580px, 94vw'}
-            />
-            <h2 class="card-title">{p.name}</h2>
-            <p class="spec">{specLine(p)}</p>
-          </a>
-        ))}
-        {details.map(({ p, photo }) => (
-          <a
-            href={`/gallery/${p.slug}/`}
-            class="card tile-detail"
-            aria-label={`${p.name} — more in the gallery`}
-          >
-            <Pic
-              src={photoSrc(p, photo)}
-              alt={photo.alt}
-              sizes="(min-width: 900px) 380px, 94vw"
-            />
-          </a>
-        ))}
-      </div>
-      <a class="gallery-link" href="/gallery/">View the full gallery</a>
+      <a class="btn" href="/gallery/">See Our Work</a>
     </div>
   </section>
 
@@ -76,7 +43,8 @@ const details = projects.map((p) => ({ p, photo: p.photos[p.photos.length - 1] }
     <section class="section quotes">
       <div class="container">
         <hr class="hairline" />
-        <div class="quote-list">
+        <div class="quote-body">
+          <span class="label">What Contractors Say</span>
           {quotes.slice(0, 2).map((q: { quote: string; name: string; company: string }) => (
             <figure class="quote">
               <blockquote>“{q.quote}”</blockquote>
@@ -143,60 +111,16 @@ const details = projects.map((p) => ({ p, photo: p.photos[p.photos.length - 1] }
     max-width: 16em;
   }
 
-  .scroll-cue {
-    position: absolute;
-    bottom: 2.5rem;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: var(--text-label);
-    font-weight: 500;
-    letter-spacing: var(--track-caps);
-    text-transform: uppercase;
-    color: var(--parchment);
+  /* ---- See Our Work ---- */
+  .see-work {
+    text-align: center;
   }
 
-  .scroll-cue:hover {
-    text-decoration: none;
-  }
-
-  /* ---- The work ---- */
-  .work-grid {
-    display: grid;
-    gap: clamp(2.5rem, 5vw, 4rem) clamp(2rem, 3.5vw, 3rem);
-  }
-
-  @media (min-width: 900px) {
-    .work-grid {
-      grid-template-columns: repeat(6, 1fr);
-    }
-
-    .tile-lead {
-      grid-column: 1 / -1;
-    }
-
-    .card:not(.tile-lead):not(.tile-detail) {
-      grid-column: span 3;
-    }
-
-    .tile-detail {
-      grid-column: span 2;
-    }
-  }
-
-  .gallery-link {
-    display: inline-block;
-    margin-top: clamp(2.5rem, 5vw, 4rem);
-    font-size: var(--text-label);
-    font-weight: 500;
-    letter-spacing: var(--track-caps);
-    text-transform: uppercase;
-  }
-
-  /* ---- Quotes (renders only with real content) ---- */
-  .quotes .quote-list {
+  /* ---- Testimonials (renders only with real content) ---- */
+  .quotes .quote-body {
     padding-top: var(--space-section);
     display: grid;
-    gap: 3rem;
+    gap: 2rem;
   }
 
   .quote {

@@ -1,9 +1,9 @@
 # Photography shot list — ordered by impact
 
 Every image on the site is a generated placeholder. This list is ordered by
-what unlocks the most: **Tier 1 makes the Home page and Gallery cards real,
-Tier 2 fills the project stories, Tier 3 finishes About.** Shoot in that
-order and the site gets credible fastest.
+what unlocks the most: **Tier 1 makes the Home hero and Gallery cards real,
+Tier 2 fills the project stories.** Shoot in that order and the site gets
+credible fastest.
 
 To swap a photo in: drop the file over the same path, delete that folder's
 stale `*.w480/w800/w1200/w1800.*` variant files, and `npm run build`
@@ -15,9 +15,9 @@ project frames (projects are anonymous). Alt-text convention when updating
 JSON: `"[species] [door style] [room], [finish] — Phoenix custom cabinetry"`.
 
 **Shot types:** `project hero` (the room, wide, composed) · `detail` (tight
-on joinery, grain, reveals, hardware) · `shop` (floor, benches, finishing) ·
-`portrait` (people). No `crew` slot exists yet — if you shoot the crew while
-the photographer is booked, it slots into a future About expansion.
+on joinery, grain, reveals, hardware). No shop/crew/portrait slots exist on
+the site right now — if you shoot them while the photographer is booked,
+they keep for a future About expansion.
 
 ---
 
@@ -25,10 +25,10 @@ the photographer is booked, it slots into a future About expansion.
 
 | # | File | Where it shows | Dimensions | Shot |
 |---|------|----------------|-----------|------|
-| 1 | `public/images/hero.jpg` | Home full-screen hero — the first thing every visitor sees | 2560×1707+ (crops to viewport; keep subject centered, darker frames carry the parchment logo overlay best) | **project hero** — the single best full-bleed kitchen or great room |
-| 2 | `public/work/north-scottsdale-whole-home/01.jpg` | Home lead card + gallery card + project lead | 2400×1600 | **project hero** — rift-oak slab kitchen, wide |
-| 3 | `public/work/paradise-valley-kitchen-study/01.jpg` | Home card + gallery card + project lead | 2400×1600 | **project hero** — walnut inset kitchen, wide |
-| 4 | `public/work/arcadia-guest-house/01.jpg` | Home card + gallery card + project lead | 2400×1600 | **project hero** — painted Shaker kitchenette |
+| 1 | `public/images/hero.jpg` | Home full-screen hero — the first thing every visitor sees (Luke is purchasing a professional shot for this slot) | 2560×1707+ (crops to viewport; keep subject centered, darker frames carry the parchment headline best) | **project hero** — the single best full-bleed kitchen or great room |
+| 2 | `public/work/north-scottsdale-whole-home/01.jpg` | Gallery card + project lead | 2400×1600 | **project hero** — rift-oak slab kitchen, wide |
+| 3 | `public/work/paradise-valley-kitchen-study/01.jpg` | Gallery card + project lead | 2400×1600 | **project hero** — walnut inset kitchen, wide |
+| 4 | `public/work/arcadia-guest-house/01.jpg` | Gallery card + project lead | 2400×1600 | **project hero** — painted Shaker kitchenette |
 
 ## Tier 2 — fills the three project stories (12 shots)
 
@@ -58,13 +58,6 @@ the photographer is booked, it slots into a future About expansion.
 | 14 | `02.jpg` | half-pair | 2400×1600 | **detail** — guest bath furniture-toe vanity |
 | 15 | `03.jpg` | half-pair | 2400×1600 | **detail** — media wall, Shaker over open shelving |
 | 16 | `04.jpg` | full | 2400×1600 | **detail** — door stile-and-rail corner, finish quality |
-
-## Tier 3 — finishes the About page (2 shots)
-
-| # | File | Where it shows | Dimensions | Shot |
-|---|------|----------------|-----------|------|
-| 17 | `public/images/shop.jpg` | About, full width under the story | 2400×1600 | **shop** — the floor in honest working order: benches, casework mid-build, good light |
-| 18 | `public/images/portrait.jpg` | About, beside "Luke Eigsti, Principal" | 1600×2000 (4:5 portrait) | **portrait** — Luke in the shop, natural light, no posing |
 
 `public/og.jpg` (the 1200×630 share image) is generated from the logo by
 `scripts/generate-brand-assets.mjs` — no photograph needed.

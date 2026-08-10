@@ -1,19 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
-import Pic from '../components/Pic.astro';
 ---
 
 <!--
-  ═══════════════════════════ DRAFT ═══════════════════════════
-  All copy on this page is a first draft in the brand voice,
-  written for Luke to rework. Facts to verify before launch:
-  founding story, years, and the beliefs wording.
-  ═════════════════════════════════════════════════════════════
+  DRAFT — the story copy below is a first draft in the brand voice,
+  for Luke to rework before launch.
 -->
 
 <Base
   title="About — Reveal Cabinet Co | Phoenix, AZ"
-  description="The Phoenix cabinet shop behind Reveal — who we are, what we believe, and how we work with luxury general contractors, remodelers, and interior designers."
+  description="The Phoenix cabinet shop named for the detail a trained eye checks first — the narrow, even gap between two doors."
 >
   <section class="section">
     <div class="container">
@@ -22,56 +18,6 @@ import Pic from '../components/Pic.astro';
 
       <div class="about-copy">
         <p>The reveal is the narrow, even gap between two cabinet doors. It's the first thing a trained eye checks, and it can't be bought off a shelf. We named the shop for it because it's the standard we hold everything else to.</p>
-        <p>We build custom cabinetry in Phoenix for luxury general contractors, remodelers, and interior designers. No showroom, no retail line — just commissioned work, built to drawings your client has signed.</p>
-      </div>
-
-      <div class="about-photo">
-        <Pic
-          src="/images/shop.jpg"
-          alt="The Reveal Cabinet Co shop floor, Phoenix"
-          sizes="(min-width: 1300px) 1200px, 94vw"
-        />
-      </div>
-
-      <div class="beliefs">
-        <span class="label">What We Believe</span>
-        <p class="credo">We make others look good.</p>
-        <ul>
-          <li>
-            We communicate promptly.
-            <small class="muted">We don't delay good or hard conversations.</small>
-          </li>
-          <li>
-            We keep our word.
-            <small class="muted">We don't make promises we can't keep.</small>
-          </li>
-          <li>
-            We own everything.
-            <small class="muted">We don't make excuses.</small>
-          </li>
-          <li>
-            We strive for excellence in all things.
-            <small class="muted">We don't let mistakes past us, and we never stagnate.</small>
-          </li>
-          <li>
-            We put others before ourselves.
-            <small class="muted">We don't act selfishly.</small>
-          </li>
-        </ul>
-      </div>
-
-      <div class="people">
-        <div class="portrait">
-          <Pic
-            src="/images/portrait.jpg"
-            alt="Luke Eigsti, principal of Reveal Cabinet Co"
-            sizes="(min-width: 900px) 360px, 94vw"
-          />
-        </div>
-        <div class="people-copy">
-          <p class="who">Luke Eigsti<br /><span class="muted">Principal</span></p>
-          <p class="muted">Luke runs the shop floor and prices every bid himself. If you call, you get him.</p>
-        </div>
       </div>
 
       <div class="page-end">
@@ -89,88 +35,6 @@ import Pic from '../components/Pic.astro';
 
   .about-copy {
     max-width: var(--measure);
-    margin-bottom: clamp(2.5rem, 5vw, 4rem);
-  }
-
-  .about-photo {
-    margin-bottom: var(--space-section);
-  }
-
-  .beliefs {
-    margin-bottom: var(--space-section);
-  }
-
-  .credo {
-    font-family: var(--font-display);
-    font-size: clamp(1.9rem, 1.1rem + 2.6vw, 2.6rem);
-    font-weight: var(--weight-display);
-    line-height: 1.2;
-    margin: 0 0 2.5rem;
-  }
-
-  .beliefs ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    max-width: var(--measure);
-  }
-
-  .beliefs li {
-    font-family: var(--font-display);
-    font-size: var(--text-xl);
-    font-weight: var(--weight-display);
-    line-height: 1.4;
-    padding: 1.4rem 0;
-    border-top: 1px solid var(--stone);
-  }
-
-  .beliefs li:last-child {
-    border-bottom: 1px solid var(--stone);
-  }
-
-  .beliefs small {
-    display: block;
-    font-family: var(--font-body);
-    font-size: var(--text-sm);
-    font-weight: 400;
-    line-height: 1.6;
-    margin-top: 0.4rem;
-  }
-
-  .people {
-    display: grid;
-    gap: 2rem;
-    max-width: var(--measure);
-  }
-
-  .portrait {
-    max-width: 360px;
-  }
-
-  .who {
-    font-family: var(--font-display);
-    font-size: var(--text-xl);
-    font-weight: var(--weight-display);
-    line-height: 1.3;
-    margin-bottom: 0.75rem;
-  }
-
-  .who .muted {
-    font-family: var(--font-body);
-    font-size: var(--text-sm);
-    font-weight: 400;
-  }
-
-  .people-copy p:last-child {
-    font-size: var(--text-sm);
-    max-width: 44ch;
-  }
-
-  @media (min-width: 900px) {
-    .people {
-      grid-template-columns: 360px 1fr;
-      align-items: end;
-    }
   }
 
   .page-end {

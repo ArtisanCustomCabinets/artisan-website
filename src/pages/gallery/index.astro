@@ -10,9 +10,7 @@ import { projects, specLine, photoSrc } from '../../lib/projects';
 >
   <section class="section">
     <div class="container">
-      <span class="label">Gallery</span>
-      <h1>The work speaks quietly.</h1>
-      <p class="muted intro">Recent projects for Phoenix's luxury general contractors, remodelers, and interior designers. Projects are shown anonymously.</p>
+      <h1>Gallery</h1>
 
       <div class="work-grid">
         {projects.map((p) => (
@@ -34,7 +32,7 @@ import { projects, specLine, photoSrc } from '../../lib/projects';
 </Base>
 
 <style>
-  .intro {
+  h1 {
     margin-bottom: calc(var(--space-section) * 0.6);
   }
 

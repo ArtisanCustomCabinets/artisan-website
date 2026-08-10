@@ -4,22 +4,26 @@ import Base from '../layouts/Base.astro';
 
 <Base
   title="Our Process — Reveal Cabinet Co | Phoenix, AZ"
-  description="Three gates before fabrication, sample and drawing sign-offs, lead times quoted by project size and held. The process that keeps Phoenix luxury builds on schedule."
+  description="Three gates before fabrication, sample and drawing sign-offs, and lead times quoted by project size. The process that keeps Phoenix luxury builds on schedule."
 >
   <section class="section">
     <div class="container">
       <span class="label">Our Process</span>
       <h1>How we work.</h1>
-      <p class="page-lede muted">The risk in custom cabinetry isn't quality. It's chaos. Everything below exists to keep it off your schedule.</p>
 
       <div class="process-block">
-        <span class="label">The Three Gates</span>
+        <span class="label">Our Goal</span>
+        <p class="statement">Our goal is simple: make homes more beautiful for the people living in them, and simplify the process for the contractors who build them.</p>
+      </div>
+
+      <div class="process-block">
+        <span class="label">How We Work</span>
         <p class="statement">Fabrication never begins without three things.</p>
         <ol class="gates">
           <li>
             <span class="gate-num" aria-hidden="true">01</span>
             <span>
-              An approved door sample.
+              An approved color sample.
               <small class="gate-sub muted">Your client signs off on the physical sample — finish arguments end before they start.</small>
             </span>
           </li>
@@ -40,7 +44,7 @@ import Base from '../layouts/Base.astro';
 
       <div class="process-block">
         <span class="label">Lead Times</span>
-        <p class="statement">Quoted by project size. Held.</p>
+        <p class="statement">Quoted by project size.</p>
         <table class="lead-times">
           <caption class="visually-hidden">Lead times by project size</caption>
           <tbody>
@@ -58,13 +62,7 @@ import Base from '../layouts/Base.astro';
             </tr>
           </tbody>
         </table>
-        <p class="why muted">Measured from the day the third gate clears. We'd rather quote you ten weeks and hit it than promise six and slip.</p>
-      </div>
-
-      <div class="process-block">
-        <span class="label">How We Communicate</span>
-        <p class="statement">Problems are flagged early, with a fix attached.</p>
-        <p class="why muted">You always know status without asking. If a slab is backordered or a site condition changes the drawings, you hear it from us first — with the revised plan, not just the problem.</p>
+        <p class="why muted">Measured from the day all three gates clear.</p>
       </div>
 
       <div class="process-end">
@@ -77,11 +75,6 @@ import Base from '../layouts/Base.astro';
 
 <style>
   h1 {
-    margin-bottom: 1.5rem;
-  }
-
-  .page-lede {
-    max-width: 52ch;
     margin-bottom: calc(var(--space-section) * 0.6);
   }
 
