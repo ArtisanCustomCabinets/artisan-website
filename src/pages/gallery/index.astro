@@ -5,18 +5,18 @@ import { projects, specLine, photoSrc } from '../../lib/projects';
 ---
 
 <Base
-  title="Selected Work — Reveal Cabinet Co | Phoenix, AZ"
-  description="Selected custom cabinetry projects for Phoenix luxury builds — whole homes, kitchens, studies, and guest houses in white oak, walnut, and painted maple."
+  title="Gallery — Reveal Cabinet Co | Phoenix, AZ"
+  description="Custom cabinetry projects for Phoenix luxury builds — whole homes, kitchens, studies, and guest houses in white oak, walnut, and painted maple."
 >
   <section class="section">
     <div class="container">
-      <span class="label">Selected Work</span>
+      <span class="label">Gallery</span>
       <h1>The work speaks quietly.</h1>
       <p class="muted intro">Recent projects for Phoenix luxury general contractors and interior designers. Projects are shown anonymously.</p>
 
       <div class="work-grid">
         {projects.map((p) => (
-          <a href={`/work/${p.slug}/`} class="card reveal">
+          <a href={`/gallery/${p.slug}/`} class="card">
             <div class="card-media">
               <Pic
                 src={photoSrc(p, p.photos[0])}

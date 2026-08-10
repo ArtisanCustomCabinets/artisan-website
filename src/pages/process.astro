@@ -3,35 +3,42 @@ import Base from '../layouts/Base.astro';
 ---
 
 <Base
-  title="How We Work — Reveal Cabinet Co | Phoenix, AZ"
-  description="The three gates before fabrication, lead times by project size, and how we communicate. The process that keeps Phoenix luxury builds on schedule."
+  title="Our Process — Reveal Cabinet Co | Phoenix, AZ"
+  description="Three gates before fabrication, sample and drawing sign-offs, lead times quoted by project size and held. The process that keeps Phoenix luxury builds on schedule."
 >
   <section class="section">
     <div class="container">
-      <span class="label">Process</span>
+      <span class="label">Our Process</span>
       <h1>How we work.</h1>
+      <p class="page-lede muted">The risk in custom cabinetry isn't quality. It's chaos. Everything below exists to keep it off your schedule.</p>
 
-      <div class="process-block reveal">
+      <div class="process-block">
         <span class="label">The Three Gates</span>
         <p class="statement">Fabrication never begins without three things.</p>
         <ol class="gates">
           <li>
             <span class="gate-num" aria-hidden="true">01</span>
-            <span>An approved door sample.</span>
+            <span>
+              An approved door sample.
+              <small class="gate-sub muted">Your client signs off on the physical sample — finish arguments end before they start.</small>
+            </span>
           </li>
           <li>
             <span class="gate-num" aria-hidden="true">02</span>
-            <span>Signed shop drawings.</span>
+            <span>
+              Signed shop drawings.
+              <small class="gate-sub muted">Redlines resolved and initialed before anything is cut.</small>
+            </span>
           </li>
           <li>
             <span class="gate-num" aria-hidden="true">03</span>
             <span>The deposit.</span>
           </li>
         </ol>
-        <p class="why muted">Why: it protects the schedule. A project that clears the gates doesn't stall in the shop, and a finish approved on a physical sample doesn't get argued about at install.</p>
+        <p class="why muted">A project that clears the gates doesn't stall in the shop.</p>
       </div>
 
-      <div class="process-block reveal">
+      <div class="process-block">
         <span class="label">Lead Times</span>
         <p class="statement">Quoted by project size. Held.</p>
         <table class="lead-times">
@@ -51,16 +58,16 @@ import Base from '../layouts/Base.astro';
             </tr>
           </tbody>
         </table>
-        <p class="why muted">Measured from the day the third gate clears.</p>
+        <p class="why muted">Measured from the day the third gate clears. We'd rather quote you ten weeks and hit it than promise six and slip.</p>
       </div>
 
-      <div class="process-block reveal">
+      <div class="process-block">
         <span class="label">How We Communicate</span>
         <p class="statement">Problems are flagged early, with a fix attached.</p>
-        <p class="why muted">The GC always knows status without asking. If a slab is backordered or a site condition changes the drawings, you hear it from us first — with the revised plan, not just the problem.</p>
+        <p class="why muted">You always know status without asking. If a slab is backordered or a site condition changes the drawings, you hear it from us first — with the revised plan, not just the problem.</p>
       </div>
 
-      <div class="process-end reveal">
+      <div class="process-end">
         <hr class="hairline" />
         <a class="btn" href="/request-a-bid/">Request a Bid</a>
       </div>
@@ -70,6 +77,11 @@ import Base from '../layouts/Base.astro';
 
 <style>
   h1 {
+    margin-bottom: 1.5rem;
+  }
+
+  .page-lede {
+    max-width: 52ch;
     margin-bottom: calc(var(--space-section) * 0.6);
   }
 
@@ -113,6 +125,15 @@ import Base from '../layouts/Base.astro';
     font-weight: 500;
     letter-spacing: 0.12em;
     color: var(--walnut);
+  }
+
+  .gate-sub {
+    display: block;
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 400;
+    line-height: 1.6;
+    margin-top: 0.4rem;
   }
 
   .why {

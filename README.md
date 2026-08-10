@@ -33,7 +33,9 @@ nav), `public/favicon-{32,192,512}.png`, `public/apple-touch-icon.png`,
 ## Launch day (rebrand cut-over)
 
 The site is deployed but must not be indexed under the new name before
-launch. Two steps:
+launch. Before or on launch day, also rework the **DRAFT** About copy —
+it's marked with a DRAFT comment block at the top of
+`src/pages/about.astro`. Two cut-over steps:
 
 1. **Remove the noindex — one line.** In `src/layouts/Base.astro`, delete the
    line `<meta name="robots" content="noindex, nofollow" />` (it has a
@@ -115,8 +117,8 @@ Field notes:
 - **slug** must match the folder name in `public/work/`.
 - **name / location** — projects are anonymous: neighborhood, never client
   or GC names ("Whole-Home, North Scottsdale").
-- **featured** — `true` puts it in the three Selected Work slots on the home
-  page (the first three featured projects by `order`).
+- **featured** — `true` puts it in the three "From the Gallery" slots on the
+  home page (the first three featured projects by `order`).
 - **order** — sort position on the Work index (lowest first).
 - **photos[0]** is the card image and the story page's lead image.
 - **layout** — `"full"` spans the page; two consecutive `"half"` photos sit

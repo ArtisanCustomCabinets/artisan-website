@@ -5,10 +5,11 @@ interface Props {
 const { overlay = false } = Astro.props;
 
 const links = [
-  { href: '/work/', text: 'Work' },
-  { href: '/process/', text: 'Process' },
+  { href: '/', text: 'Home' },
+  { href: '/about/', text: 'About' },
+  { href: '/gallery/', text: 'Gallery' },
+  { href: '/process/', text: 'Our Process' },
   { href: '/request-a-bid/', text: 'Request a Bid' },
-  { href: '#contact', text: 'Contact' },
 ];
 ---
 
@@ -93,7 +94,7 @@ const links = [
 
   .nav-links {
     display: flex;
-    gap: 2.25rem;
+    gap: 1.9rem;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -180,7 +181,7 @@ const links = [
     color: var(--ink);
   }
 
-  @media (max-width: 720px) {
+  @media (max-width: 860px) {
     .nav-links {
       display: none;
     }

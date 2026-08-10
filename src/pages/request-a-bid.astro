@@ -12,7 +12,7 @@ import { SITE } from '../config';
       <div class="form-col">
         <span class="label">Request a Bid</span>
         <h1>Tell us about the project.</h1>
-        <p class="muted intro">Plans help. You'll hear from us within two business days.</p>
+        <p class="muted intro">For general contractors and interior designers. Send your plans — you'll hear from us within two business days.</p>
 
         <form id="bid-form" novalidate>
           <div class="field">
@@ -69,6 +69,15 @@ import { SITE } from '../config';
         <div class="form-success" id="form-success" tabindex="-1" hidden>
           <p class="success-line">Received.</p>
           <p class="muted">You'll hear from us within two business days.</p>
+        </div>
+
+        <div class="direct">
+          <hr class="hairline" />
+          <p class="muted">
+            Prefer to start with a call?<br />
+            <a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a> ·
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          </p>
         </div>
       </div>
     </div>
@@ -144,6 +153,16 @@ import { SITE } from '../config';
     border-left: 2px solid var(--walnut);
     padding-left: 1rem;
     max-width: var(--measure);
+  }
+
+  .direct {
+    margin-top: var(--space-section);
+  }
+
+  .direct p {
+    margin: 2rem 0 0;
+    font-size: var(--text-sm);
+    line-height: 2;
   }
 
   .form-success .success-line {

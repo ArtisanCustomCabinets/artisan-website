@@ -32,7 +32,7 @@ const schema = {
   '@type': 'CreativeWork',
   name: project.name,
   description: project.description,
-  url: new URL(`/work/${project.slug}/`, Astro.site).href,
+  url: new URL(`/gallery/${project.slug}/`, Astro.site).href,
   creator: { '@id': `${SITE.url}/#business` },
   locationCreated: { '@type': 'Place', name: `${project.location}, Arizona` },
   image: project.photos.map((photo) => ({
@@ -52,11 +52,11 @@ const schema = {
 >
   <article class="section">
     <div class="container">
-      <a class="back-link" href="/work/">Selected Work</a>
+      <a class="back-link" href="/gallery/">Gallery</a>
       <h1>{project.name}</h1>
       <p class="lede muted">{specLine(project)}</p>
 
-      <div class="lead-image reveal">
+      <div class="lead-image">
         <Pic
           src={photoSrc(project, lead)}
           alt={lead.alt}
@@ -66,7 +66,7 @@ const schema = {
         />
       </div>
 
-      <dl class="spec-block reveal">
+      <dl class="spec-block">
         <div><dt>Species</dt><dd>{project.specs.species}</dd></div>
         <div><dt>Door style</dt><dd>{project.specs.doorStyle}</dd></div>
         <div><dt>Finish</dt><dd>{project.specs.finish}</dd></div>
@@ -76,7 +76,7 @@ const schema = {
       <div class="photo-flow">
         {rows.map((row) =>
           row.kind === 'full' ? (
-            <figure class="reveal">
+            <figure>
               <Pic
                 src={photoSrc(project, row.photo)}
                 alt={row.photo.alt}
@@ -87,7 +87,7 @@ const schema = {
           ) : (
             <div class="pair">
               {row.photos.map((photo) => (
-                <figure class="reveal">
+                <figure>
                   <Pic
                     src={photoSrc(project, photo)}
                     alt={photo.alt}
@@ -103,7 +103,7 @@ const schema = {
 
       <div class="article-end">
         <hr class="hairline" />
-        <a class="more-link" href="/work/">More selected work</a>
+        <a class="more-link" href="/gallery/">More from the gallery</a>
       </div>
     </div>
   </article>

@@ -2,7 +2,7 @@
 import { SITE } from '../config';
 ---
 
-<footer id="contact">
+<footer>
   <div class="container">
     <hr class="hairline" />
     <div class="footer-grid">
@@ -21,9 +21,9 @@ import { SITE } from '../config';
       </address>
       <p>
         <a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a><br />
-        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        {SITE.roc}
       </p>
-      <p class="roc">{SITE.roc}</p>
+      <p><a class="footer-cta" href="/request-a-bid/">Request a Bid</a></p>
     </div>
   </div>
 </footer>
@@ -59,7 +59,10 @@ import { SITE } from '../config';
     line-height: 1.8;
   }
 
-  .roc {
-    letter-spacing: 0.06em;
+  .footer-cta {
+    font-size: var(--text-label);
+    font-weight: 500;
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
   }
 </style>

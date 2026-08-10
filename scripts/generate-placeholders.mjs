@@ -63,6 +63,24 @@ await writeJpg(
   }),
 );
 
+// About page: shop floor (3:2) and principal portrait (4:5).
+await writeJpg(
+  path.join(ROOT, 'public', 'images', 'shop.jpg'),
+  photoSvg({
+    w: 2400, h: 1600, tone: '#CFC9BE',
+    line1: 'PLACEHOLDER SHOP',
+    line2: 'Replace with a shop-floor photograph — see PHOTOS_NEEDED.md',
+  }),
+);
+await writeJpg(
+  path.join(ROOT, 'public', 'images', 'portrait.jpg'),
+  photoSvg({
+    w: 1600, h: 2000, tone: '#D3CCC0',
+    line1: 'PLACEHOLDER PORTRAIT',
+    line2: 'Replace with a portrait — see PHOTOS_NEEDED.md',
+  }),
+);
+
 // og.jpg is a brand asset — generated from the master logo by
 // scripts/generate-brand-assets.mjs, not here.
 

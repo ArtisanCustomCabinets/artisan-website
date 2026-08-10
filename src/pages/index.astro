@@ -30,17 +30,17 @@ import { featuredProjects, specLine, photoSrc } from '../lib/projects';
       />
       <h1>Custom cabinetry for luxury builders.<br />Phoenix, Arizona.</h1>
     </div>
-    <a class="scroll-cue" href="#selected-work">Scroll</a>
+    <a class="scroll-cue" href="#gallery-preview">Scroll</a>
   </section>
 
-  <section class="section" id="selected-work">
+  <section class="section" id="gallery-preview">
     <div class="container">
-      <h2 class="label">Selected Work</h2>
+      <h2 class="label">From the Gallery</h2>
       <div class="featured-grid">
         {featuredProjects.map((p, i) => (
           <a
-            href={`/work/${p.slug}/`}
-            class:list={['card', 'reveal', { 'featured-lead': i === 0 }]}
+            href={`/gallery/${p.slug}/`}
+            class:list={['card', { 'featured-lead': i === 0 }]}
           >
             <div class="card-media">
               <Pic
@@ -54,26 +54,24 @@ import { featuredProjects, specLine, photoSrc } from '../lib/projects';
           </a>
         ))}
       </div>
+      <a class="gallery-link" href="/gallery/">View the full gallery</a>
     </div>
   </section>
 
   <section class="section how-teaser">
     <div class="container">
       <hr class="hairline" />
-      <div class="teaser-body reveal">
-        <span class="label">How We Work</span>
-        <ul class="teaser-lines">
-          <li>Fabrication never begins without an approved door sample, signed shop drawings, and the deposit.</li>
-          <li>Lead times quoted by project size — six to ten-plus weeks — and held.</li>
-          <li>Problems flagged early, with a fix attached. You always know status without asking.</li>
-        </ul>
-        <a class="teaser-link" href="/process/">The full process</a>
+      <div class="teaser-body">
+        <span class="label">The Shop</span>
+        <p class="teaser-statement">Run on gates and systems.</p>
+        <p class="teaser-copy muted">Fabrication doesn't start until the door sample is approved, the drawings are signed, and the deposit clears. That's why our dates hold.</p>
+        <a class="teaser-link" href="/process/">Our process</a>
       </div>
     </div>
   </section>
 
   <section class="section cta-band">
-    <div class="container reveal">
+    <div class="container">
       <hr class="hairline" />
       <div class="cta-inner">
         <h2>Have a project?</h2>
@@ -159,31 +157,37 @@ import { featuredProjects, specLine, photoSrc } from '../lib/projects';
     }
   }
 
-  /* ---- How-we-work teaser ---- */
+  .gallery-link {
+    display: inline-block;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    font-size: var(--text-label);
+    font-weight: 500;
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+  }
+
+  /* ---- Shop differentiator ---- */
   .how-teaser .teaser-body {
     padding-top: var(--space-section);
   }
 
-  .teaser-lines {
-    list-style: none;
-    margin: 0 0 2.5rem;
-    padding: 0;
-    display: grid;
-    gap: 1.5rem;
+  .teaser-statement {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 1rem + 2.2vw, 2.4rem);
+    font-weight: var(--weight-display);
+    line-height: 1.25;
+    margin: 0 0 1.25rem;
   }
 
-  .teaser-lines li {
-    font-family: var(--font-display);
-    font-size: var(--text-xl);
-    font-weight: var(--weight-display);
-    line-height: 1.4;
-    max-width: 34em;
+  .teaser-copy {
+    margin: 0 0 2rem;
+    max-width: 52ch;
   }
 
   .teaser-link {
     font-size: var(--text-label);
     font-weight: 500;
-    letter-spacing: 0.12em;
+    letter-spacing: var(--track-caps);
     text-transform: uppercase;
   }
 
