@@ -2,10 +2,9 @@
  * Bid-request intake endpoint (the Artisan app). The form posts
  * multipart/form-data (fields + files) to this URL.
  *
- * TODO: replace with the real intake endpoint URL when it ships —
- * this is the ONLY place it lives.
+ * This is the ONLY place it lives.
  */
-export const SUBMIT_URL = 'https://app.artisan-cc.com/api/bid-intake';
+export const SUBMIT_URL = 'https://us-central1-artisan-job-tracker.cloudfunctions.net/submitWebBidRequest';
 
 export const SITE = {
   name: 'Artisan Custom Cabinets',

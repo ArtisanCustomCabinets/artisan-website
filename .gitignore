@@ -3,3 +3,5 @@ dist/
 .astro/
 .vercel/
 src/data/image-manifest.json
+
+.vercel
