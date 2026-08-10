@@ -1,34 +1,10 @@
 /* ============================================================
-   Artisan Custom Cabinets — design system
-   Parchment / Ink / Walnut / Stone / Slate. Nothing else.
+   Reveal Cabinet Co — design system
+   Tokens live in tokens.css (source of truth:
+   brand/reveal-brand-identity.html). Nothing else.
    ============================================================ */
 
-:root {
-  --parchment: #F4F1EC;
-  --ink: #1A1A1A;
-  --walnut: #8A6240;
-  --stone: #CCCCCC;
-  --slate: #666666;
-
-  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
-
-  /* Modular scale, ~1.25 from 17px body */
-  --text-body: 1.0625rem;   /* 17px */
-  --text-sm: 0.875rem;      /* 14px */
-  --text-label: 0.78125rem; /* 12.5px */
-  --text-lg: 1.328rem;      /* 21.25px */
-  --text-xl: 1.66rem;       /* 26.5px */
-  --text-2xl: 2.075rem;     /* 33px  */
-  --text-3xl: 2.594rem;     /* 41.5px */
-
-  --space-section: clamp(4.5rem, 6vw + 2.5rem, 9.5rem); /* 72–152px */
-  --space-gutter: clamp(1.25rem, 4vw, 3rem);
-  --content-max: 1200px;
-  --measure: 68ch;
-
-  --nav-h: 4.25rem;
-}
+@import './tokens.css';
 
 *,
 *::before,
@@ -55,7 +31,7 @@ body {
 
 h1, h2, h3 {
   font-family: var(--font-display);
-  font-weight: 300;
+  font-weight: var(--weight-display);
   line-height: 1.12;
   margin: 0 0 0.6em;
   text-wrap: balance;
@@ -63,7 +39,7 @@ h1, h2, h3 {
 
 h1 {
   font-size: clamp(2.5rem, 1.2rem + 4.6vw, 4.25rem); /* 40–68px */
-  letter-spacing: 0.005em;
+  letter-spacing: 0.01em;
 }
 
 h2 {
@@ -72,7 +48,6 @@ h2 {
 
 h3 {
   font-size: var(--text-xl);
-  font-weight: 400;
 }
 
 p {
@@ -205,7 +180,7 @@ main.offset-nav {
 .card .card-title {
   font-family: var(--font-display);
   font-size: var(--text-xl);
-  font-weight: 400;
+  font-weight: var(--weight-display);
   line-height: 1.12;
   margin: 1.4rem 0 0.3rem;
 }

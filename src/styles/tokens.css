@@ -1,0 +1,40 @@
+/* ============================================================
+   Reveal Cabinet Co — design tokens
+   Source of truth: brand/reveal-brand-identity.html (v1.1).
+   Every color, face, and tracking value the site uses lives here.
+   ============================================================ */
+
+:root {
+  /* Color. Parchment carries the field, Ink the type. Walnut is an
+     accent — deliberately, never everywhere. Stone rules, Slate
+     secondary text. Nothing else; no pure white, no pure black. */
+  --parchment: #F4F1EC;
+  --ink: #1A1A1A;
+  --walnut: #8A6240;
+  --stone: #CCCCCC;
+  --slate: #666666;
+
+  /* Type. Cormorant Garamond is the display voice — medium 500,
+     never bolded, never condensed. Inter carries everything
+     functional at 400/500/600. */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --weight-display: 500;
+  --track-caps: 0.12em; /* wide-tracked caps for labels and buttons */
+
+  /* Modular scale, ~1.25 from 17px body */
+  --text-body: 1.0625rem;   /* 17px */
+  --text-sm: 0.875rem;      /* 14px */
+  --text-label: 0.78125rem; /* 12.5px */
+  --text-lg: 1.328rem;      /* 21.25px */
+  --text-xl: 1.66rem;       /* 26.5px */
+  --text-2xl: 2.075rem;     /* 33px  */
+  --text-3xl: 2.594rem;     /* 41.5px */
+
+  --space-section: clamp(4.5rem, 6vw + 2.5rem, 9.5rem); /* 72–152px */
+  --space-gutter: clamp(1.25rem, 4vw, 3rem);
+  --content-max: 1200px;
+  --measure: 68ch;
+
+  --nav-h: 4.25rem;
+}

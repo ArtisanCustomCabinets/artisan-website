@@ -4,7 +4,7 @@ import { SITE } from '../config';
 ---
 
 <Base
-  title="Request a Bid — Artisan Custom Cabinets | Phoenix, AZ"
+  title="Request a Bid — Reveal Cabinet Co | Phoenix, AZ"
   description="Send plans and project details for a custom cabinetry bid. Phoenix luxury general contractors and interior designers — you'll hear from us within two business days."
 >
   <section class="section">
@@ -149,7 +149,7 @@ import { SITE } from '../config';
   .form-success .success-line {
     font-family: var(--font-display);
     font-size: var(--text-3xl);
-    font-weight: 300;
+    font-weight: var(--weight-display);
     margin-bottom: 0.5rem;
   }
 </style>
@@ -164,6 +164,7 @@ import { SITE } from '../config';
   const plans = document.getElementById('f-plans') as HTMLInputElement;
 
   const MAX_TOTAL = 25 * 1024 * 1024;
+  // REVIEW: switches to the new-domain address on rebrand launch day.
   const FALLBACK = 'info@artisan-cc.com';
 
   function showError(message: string) {

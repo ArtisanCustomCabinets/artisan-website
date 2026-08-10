@@ -14,7 +14,23 @@ const links = [
 
 <header class:list={['site-nav', { 'nav-overlay': overlay }]} id="site-nav">
   <div class="nav-inner container">
-    <a class="wordmark" href="/">Artisan Custom Cabinets</a>
+    <a class="wordmark" href="/" aria-label="Reveal Cabinet Co — home">
+      <img
+        class="logo-dark"
+        src="/brand/logo-header.png"
+        alt="Reveal Cabinet Co"
+        width="540"
+        height="134"
+      />
+      <img
+        class="logo-light"
+        src="/brand/logo-header-light.png"
+        alt=""
+        width="540"
+        height="134"
+        aria-hidden="true"
+      />
+    </a>
     <nav aria-label="Primary">
       <ul class="nav-links">
         {links.map((l) => (
@@ -61,16 +77,18 @@ const links = [
   }
 
   .wordmark {
-    font-family: var(--font-display);
-    font-size: 1.35rem;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    color: var(--ink);
-    white-space: nowrap;
+    display: block;
+    flex-shrink: 0;
   }
 
-  .wordmark:hover {
-    text-decoration: none;
+  .wordmark img {
+    display: block;
+    width: 168px;
+    height: auto;
+  }
+
+  .wordmark .logo-light {
+    display: none;
   }
 
   .nav-links {
@@ -112,10 +130,17 @@ const links = [
     border-bottom-color: transparent;
   }
 
-  .nav-overlay:not(.scrolled) .wordmark,
   .nav-overlay:not(.scrolled) .nav-links a,
   .nav-overlay:not(.scrolled) .menu-toggle {
     color: var(--parchment);
+  }
+
+  .nav-overlay:not(.scrolled) .logo-dark {
+    display: none;
+  }
+
+  .nav-overlay:not(.scrolled) .logo-light {
+    display: block;
   }
 
   .nav-overlay:not(.scrolled) .nav-links a:hover {
@@ -151,7 +176,7 @@ const links = [
   .mobile-menu a {
     font-family: var(--font-display);
     font-size: var(--text-2xl);
-    font-weight: 300;
+    font-weight: var(--weight-display);
     color: var(--ink);
   }
 

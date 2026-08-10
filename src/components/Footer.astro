@@ -6,7 +6,15 @@ import { SITE } from '../config';
   <div class="container">
     <hr class="hairline" />
     <div class="footer-grid">
-      <p class="footer-name">Artisan Custom Cabinets</p>
+      <p class="footer-name">
+        <img
+          src="/brand/logo-header.png"
+          alt="Reveal Cabinet Co"
+          width="540"
+          height="134"
+          loading="lazy"
+        />
+      </p>
       <address>
         {SITE.address.street}<br />
         {SITE.address.city}, {SITE.address.state} {SITE.address.zip}
@@ -35,11 +43,10 @@ import { SITE } from '../config';
     color: var(--slate);
   }
 
-  .footer-name {
-    font-family: var(--font-display);
-    font-size: var(--text-lg);
-    font-weight: 400;
-    color: var(--ink);
+  .footer-name img {
+    display: block;
+    width: 150px;
+    height: auto;
   }
 
   address {

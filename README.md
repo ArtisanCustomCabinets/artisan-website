@@ -1,4 +1,4 @@
-# Artisan Custom Cabinets — artisan-cc.com
+# Reveal Cabinet Co — marketing site
 
 Static site built with [Astro](https://astro.build). Every page is prerendered
 to plain HTML — no servers, no client framework. Hosted on Vercel.
@@ -9,6 +9,47 @@ npm run dev        # local dev at http://localhost:4321
 npm run build      # production build into dist/ (also regenerates image variants)
 npm run preview    # serve the production build locally
 ```
+
+---
+
+## Brand
+
+The identity source of truth is **`brand/reveal-brand-identity.html`** and the
+master logo **`brand/reveal-logo.png`**. Site-wide design tokens (palette,
+faces, weights, tracking) live in one file: **`src/styles/tokens.css`** —
+change brand values there and nowhere else.
+
+Derived assets (header logo, favicons, OG share image) are generated from the
+master PNG — never redrawn, never retyped:
+
+```bash
+node scripts/generate-brand-assets.mjs
+```
+
+Outputs: `public/brand/logo-header.png` (+ `-light` for the transparent hero
+nav), `public/favicon-{32,192,512}.png`, `public/apple-touch-icon.png`,
+`public/og.jpg`.
+
+## Launch day (rebrand cut-over)
+
+The site is deployed but must not be indexed under the new name before
+launch. Two steps:
+
+1. **Remove the noindex — one line.** In `src/layouts/Base.astro`, delete the
+   line `<meta name="robots" content="noindex, nofollow" />` (it has a
+   comment pointing here).
+2. **Switch the old-identity leftovers.** Everything that changes on launch
+   day is marked with a `REVIEW` comment — find them all with:
+
+   ```bash
+   grep -rn "REVIEW" src astro.config.mjs public/robots.txt
+   ```
+
+   That's the domain (`site` in `astro.config.mjs`, `SITE.url` in
+   `src/config.ts`, the Sitemap line in `public/robots.txt`) and the
+   `info@artisan-cc.com` email (`src/config.ts`, plus the form-fallback in
+   `src/pages/request-a-bid.astro`). Point the new domain at the Vercel
+   project (Settings → Domains), then `npm run build && vercel --prod`.
 
 ---
 
@@ -95,21 +136,22 @@ That's it. No layout code is touched.
 
 ### Replacing the placeholder projects
 
-The three shipped projects (`north-scottsdale-whole-home`,
-`paradise-valley-kitchen-study`, `arcadia-guest-house`) use generated
-placeholder images. Replace the files in `public/work/<slug>/` with real
-photography (same filenames), update the JSON if the specs differ, delete the
-stale `*.w480/w800/...` variant files in those folders, and rebuild. Also
-replace `public/images/hero.jpg` (the home hero — pick the best full-bleed
-photograph you have) and `public/og.jpg` (the 1200×630 share image).
+Every placeholder slot, its dimensions, and the shot that belongs there is
+catalogued in **`PHOTOS_NEEDED.md`** — that file is the photography shot
+list. Replace the files in `public/work/<slug>/` with real photography (same
+filenames), update the JSON if the specs differ, delete the stale
+`*.w480/w800/...` variant files in those folders, and rebuild. Also replace
+`public/images/hero.jpg` (the home hero — pick the best full-bleed
+photograph you have).
 
 ---
 
 ## The bid-request form
 
 The form on `/request-a-bid/` posts `multipart/form-data` (fields + files) to
-the Artisan app intake endpoint. The URL lives in **one place**:
-`src/config.ts` → `SUBMIT_URL`. Update it there when the endpoint ships.
+the shop-app intake endpoint. The URL lives in **one place**:
+`src/config.ts` → `SUBMIT_URL`. The endpoint keeps its existing
+(pre-rebrand) hostname — do not rename it from this repo.
 It includes a `website` honeypot field servers should treat as spam when
 filled.
 
@@ -117,14 +159,13 @@ Business details (address, phone, email, ROC) also live in `src/config.ts`.
 
 ## Deploying to Vercel
 
-First time:
+The repo is already linked to the Vercel project (`.vercel/`). Deploy with:
 
 ```bash
-npm i -g vercel
-vercel          # link: create new project "artisan-website", accept detected Astro defaults
+npm run build
 vercel --prod
 ```
 
-After that, `vercel --prod` after any change. The build is fully static
-(`dist/`); Vercel auto-detects Astro. Point the artisan-cc.com domain at the
-project in the Vercel dashboard (Settings → Domains).
+The build is fully static (`dist/`); Vercel auto-detects Astro. The
+production `*.vercel.app` URL stays unlinked from any domain until launch
+day (see **Launch day** above).

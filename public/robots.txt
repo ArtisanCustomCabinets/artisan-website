@@ -1,4 +1,7 @@
+# Pre-launch: every page also carries <meta name="robots" content="noindex, nofollow">
+# (set in src/layouts/Base.astro). Crawling stays allowed so the noindex is seen.
 User-agent: *
 Allow: /
 
+# REVIEW: switches to https://revealcabinetco.com on rebrand launch day.
 Sitemap: https://artisan-cc.com/sitemap-index.xml

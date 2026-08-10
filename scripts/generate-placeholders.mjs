@@ -1,6 +1,6 @@
 /**
  * Generates tasteful neutral placeholder photography for the three
- * placeholder projects, the home hero, and the OG share image.
+ * placeholder projects and the home hero.
  * These are stand-ins: replace them with real project photography
  * (same filenames, or update the project JSON) — see README.md.
  */
@@ -63,13 +63,7 @@ await writeJpg(
   }),
 );
 
-// OG share image, 1200x630 — parchment card with the wordmark.
-const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-  <rect width="1200" height="630" fill="#F4F1EC"/>
-  <rect x="48" y="48" width="1104" height="534" fill="none" stroke="#CCCCCC" stroke-width="1"/>
-  <text x="50%" y="300" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="400" fill="#1A1A1A" text-anchor="middle">Artisan Custom Cabinets</text>
-  <text x="50%" y="386" font-family="Arial, Helvetica, sans-serif" font-size="19" letter-spacing="4" fill="#8A6240" text-anchor="middle">CUSTOM CABINETRY FOR LUXURY BUILDERS — PHOENIX, ARIZONA</text>
-</svg>`;
-await writeJpg(path.join(ROOT, 'public', 'og.jpg'), og);
+// og.jpg is a brand asset — generated from the master logo by
+// scripts/generate-brand-assets.mjs, not here.
 
 console.log('done');

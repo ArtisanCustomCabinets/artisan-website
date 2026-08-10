@@ -5,7 +5,7 @@ import { featuredProjects, specLine, photoSrc } from '../lib/projects';
 ---
 
 <Base
-  title="Artisan Custom Cabinets — Custom Cabinetry for Luxury Builders | Phoenix, AZ"
+  title="Reveal Cabinet Co — Custom Cabinetry for Luxury Builders | Phoenix, AZ"
   description="Custom cabinetry for Phoenix luxury general contractors and interior designers. Approved samples, signed drawings, held lead times. ROC #347969."
   navOverlay={true}
   preloadImage="/images/hero.jpg"
@@ -21,7 +21,13 @@ import { featuredProjects, specLine, photoSrc } from '../lib/projects';
     />
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="hero-content">
-      <p class="hero-wordmark">Artisan Custom Cabinets</p>
+      <img
+        class="hero-logo"
+        src="/brand/logo-header-light.png"
+        alt="Reveal Cabinet Co"
+        width="540"
+        height="134"
+      />
       <h1>Custom cabinetry for luxury builders.<br />Phoenix, Arizona.</h1>
     </div>
     <a class="scroll-cue" href="#selected-work">Scroll</a>
@@ -110,13 +116,10 @@ import { featuredProjects, specLine, photoSrc } from '../lib/projects';
     padding-inline: var(--space-gutter);
   }
 
-  .hero-wordmark {
-    font-size: var(--text-label);
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin: 0 0 1.75rem;
-    max-width: none;
+  .hero-logo {
+    width: clamp(180px, 26vw, 250px);
+    height: auto;
+    margin: 0 auto 2rem;
   }
 
   .hero h1 {
@@ -172,7 +175,7 @@ import { featuredProjects, specLine, photoSrc } from '../lib/projects';
   .teaser-lines li {
     font-family: var(--font-display);
     font-size: var(--text-xl);
-    font-weight: 400;
+    font-weight: var(--weight-display);
     line-height: 1.4;
     max-width: 34em;
   }
