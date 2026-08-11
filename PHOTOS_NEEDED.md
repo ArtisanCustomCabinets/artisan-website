@@ -19,11 +19,12 @@ JSON: `"[species] [door style] [room], [finish] — Phoenix custom cabinetry"`.
 
 ---
 
-## Tier 1 — unlocks Home + all three Gallery category cards (4 shots)
+## Tier 1 — unlocks Home + all three Gallery category cards (5 shots)
 
 | # | File | Where it shows | Dimensions | Shot |
 |---|------|----------------|-----------|------|
-| 1 | `public/images/hero.jpg` | Home full-screen hero — the first thing every visitor sees (Luke is purchasing a professional shot for this slot) | 2560×1707+ (crops to viewport; keep subject centered, darker frames carry the parchment headline best) | **project hero** — the single best full-bleed kitchen or great room |
+| 1 | `public/images/hero.jpg` | Home full-screen hero, desktop — the first thing every visitor sees (Luke is purchasing a professional shot for this slot) | 2560×1707+ (crops to viewport; keep subject centered, darker frames carry the parchment headline best) | **project hero** — the single best full-bleed kitchen or great room |
+| 1b | `public/images/hero-mobile.jpg` | Home hero at PHONE widths (art-directed portrait slot) | 1440×2160+ portrait (2:3) — a portrait CROP of the hero shot works; darker frames carry the parchment headline | **project hero** — same scene as the hero, framed for a vertical screen |
 | 2 | `public/gallery/kitchens/01.jpg` | Kitchens category card + grid lead | 2400×1600 | **project hero** — the best kitchen, wide and composed |
 | 3 | `public/gallery/bathrooms/01.jpg` | Bathrooms category card + grid lead | 2400×1600 | **project hero** — the best bath vanity or full bath |
 | 4 | `public/gallery/functional-spaces/01.jpg` | Functional Spaces category card + grid lead | 2400×1600 | **project hero** — office built-ins, pantry, or mudroom, wide |

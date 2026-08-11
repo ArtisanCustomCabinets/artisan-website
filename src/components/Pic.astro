@@ -3,11 +3,15 @@
  * Responsive <picture> backed by the build-time image manifest
  * (scripts/optimize-images.mjs): avif + webp sources with a jpg
  * fallback, explicit width/height from the original file.
+ *
+ * Art direction: pass `mobileSrc` to serve a different image below
+ * the breakpoint (e.g. the portrait hero crop on phones).
  */
 import manifest from '../data/image-manifest.json';
 
 interface Props {
   src: string; // public path of the original, e.g. /gallery/kitchens/01.jpg
+  mobileSrc?: string; // optional art-directed source served at phone widths
   alt: string;
   sizes?: string;
   loading?: 'lazy' | 'eager';
@@ -17,6 +21,7 @@ interface Props {
 
 const {
   src,
+  mobileSrc,
   alt,
   sizes = '100vw',
   loading = 'lazy',
@@ -24,17 +29,35 @@ const {
   class: className,
 } = Astro.props;
 
-const entry = (manifest as Record<string, { width: number; height: number; widths: number[] }>)[src];
+export const MOBILE_MEDIA = '(max-width: 700px)';
+
+type Entry = { width: number; height: number; widths: number[] };
+const entry = (manifest as Record<string, Entry>)[src];
 if (!entry) {
   throw new Error(`Pic: "${src}" not in image manifest — run \`npm run images\`.`);
 }
+const mEntry = mobileSrc ? (manifest as Record<string, Entry>)[mobileSrc] : undefined;
+if (mobileSrc && !mEntry) {
+  throw new Error(`Pic: "${mobileSrc}" not in image manifest — run \`npm run images\`.`);
+}
 
+const srcsetFor = (path: string, e: Entry, ext: string) => {
+  const base = path.replace(/\.(jpe?g|png)$/i, '');
+  return e.widths.map((w) => `${base}.w${w}.${ext} ${w}w`).join(', ');
+};
 const base = src.replace(/\.(jpe?g|png)$/i, '');
-const srcset = (ext: string) => entry.widths.map((w) => `${base}.w${w}.${ext} ${w}w`).join(', ');
+const srcset = (ext: string) => srcsetFor(src, entry, ext);
 const fallback = `${base}.w${entry.widths[entry.widths.length - 1]}.jpg`;
 ---
 
 <picture>
+  {mobileSrc && mEntry && (
+    <>
+      <source media={MOBILE_MEDIA} type="image/avif" srcset={srcsetFor(mobileSrc, mEntry, 'avif')} sizes={sizes} />
+      <source media={MOBILE_MEDIA} type="image/webp" srcset={srcsetFor(mobileSrc, mEntry, 'webp')} sizes={sizes} />
+      <source media={MOBILE_MEDIA} type="image/jpeg" srcset={srcsetFor(mobileSrc, mEntry, 'jpg')} sizes={sizes} />
+    </>
+  )}
   <source type="image/avif" srcset={srcset('avif')} sizes={sizes} />
   <source type="image/webp" srcset={srcset('webp')} sizes={sizes} />
   <img

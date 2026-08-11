@@ -95,6 +95,16 @@ await writeJpg(
   }),
 );
 
+// Mobile hero: the art-directed portrait crop served at phone widths.
+await writeJpg(
+  path.join(ROOT, 'public', 'images', 'hero-mobile.jpg'),
+  photoSvg({
+    w: 1440, h: 2160, tone: '#47423A', dark: true,
+    line1: 'PLACEHOLDER MOBILE HERO',
+    line2: 'Portrait crop of the hero shot — see README',
+  }),
+);
+
 // Team portraits: a dignified initials-on-parchment stand-in (brand tokens,
 // never a stock face) until the real portrait lands.
 function initialsSvg({ w, h, initials }) {

@@ -17,10 +17,12 @@ import quotes from '../../content/quotes.json';
   description="Custom cabinetry for Phoenix's luxury general contractors, remodelers, and interior designers. ROC #347969."
   navOverlay={true}
   preloadImage="/images/hero.jpg"
+  preloadImageMobile="/images/hero-mobile.jpg"
 >
   <section class="hero">
     <Pic
       src="/images/hero.jpg"
+      mobileSrc="/images/hero-mobile.jpg"
       alt="Rift-sawn white oak slab kitchen, natural matte finish — Phoenix custom cabinetry"
       sizes="100vw"
       loading="eager"
@@ -31,12 +33,7 @@ import quotes from '../../content/quotes.json';
     <div class="hero-content">
       <h1>Custom cabinetry for Phoenix's luxury builders.</h1>
     </div>
-  </section>
-
-  <section class="section see-work">
-    <div class="container">
-      <a class="btn" href="/gallery/">See Our Work</a>
-    </div>
+    <a class="btn hero-btn" href="/gallery/">See Our Work</a>
   </section>
 
   {quotes.length > 0 && (
@@ -59,18 +56,9 @@ import quotes from '../../content/quotes.json';
   <div class="container">
     <hr class="hairline" />
     <p class="trust-band muted">
-      Phoenix, Arizona · {SITE.roc} · Luxury general contractors, remodelers, and designers
+      Phoenix, Arizona · {SITE.roc} · Luxury general contractors and designers
     </p>
   </div>
-
-  <section class="section cta-band">
-    <div class="container">
-      <div class="cta-inner">
-        <h2>Have a project?</h2>
-        <a class="btn" href="/request-a-bid/">Request a Bid</a>
-      </div>
-    </div>
-  </section>
 </Base>
 
 <style>
@@ -111,9 +99,21 @@ import quotes from '../../content/quotes.json';
     max-width: 16em;
   }
 
-  /* ---- See Our Work ---- */
-  .see-work {
-    text-align: center;
+  /* Quiet over the image, bottom-right, legible on the scrim. */
+  .hero-btn {
+    position: absolute;
+    right: clamp(1.25rem, 4vw, 3rem);
+    bottom: clamp(1.5rem, 5vh, 3rem);
+    color: var(--parchment);
+    border-color: var(--parchment);
+  }
+
+  .hero-btn:hover {
+    color: var(--parchment);
+    border-color: var(--parchment);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
   }
 
   /* ---- Testimonials (renders only with real content) ---- */
@@ -147,14 +147,5 @@ import quotes from '../../content/quotes.json';
     font-size: var(--text-sm);
     letter-spacing: 0.04em;
     max-width: none;
-  }
-
-  /* ---- CTA band ---- */
-  .cta-inner {
-    text-align: center;
-  }
-
-  .cta-inner h2 {
-    margin-bottom: 1.75rem;
   }
 </style>

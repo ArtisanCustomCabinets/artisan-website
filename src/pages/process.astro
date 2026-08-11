@@ -13,7 +13,7 @@ import team from '../../content/team.json';
 >
   <section class="section">
     <div class="container">
-      <h1 class="goal">Our goal is to make homes more beautiful for the people living in them, and simplify the process for the contractors who build them.</h1>
+      <h1 class="goal">We make homes more beautiful for the people living in them, and simplify the process for the contractors who build them.</h1>
 
       <div class="flow-block">
         <h2 class="subheading">We do that by requiring the following three approvals before any lead times begin.</h2>
@@ -78,10 +78,6 @@ import team from '../../content/team.json';
         </div>
       </div>
 
-      <div class="process-end">
-        <hr class="hairline" />
-        <a class="btn" href="/request-a-bid/">Request a Bid</a>
-      </div>
     </div>
   </section>
 </Base>
@@ -89,17 +85,22 @@ import team from '../../content/team.json';
 <style>
   /* Two-tier flow: the goal heading leads the page, subheadings sit clearly
      under it and clearly above body — generous space between blocks,
-     tighter within. */
+     tighter within. Section rhythm lives in ONE variable: adjust
+     --section-gap and the whole page follows. */
+  .section {
+    --section-gap: calc(var(--space-section) * 0.67);
+  }
+
   .goal {
     font-size: clamp(2.1rem, 1.3rem + 2.6vw, 3.2rem);
     line-height: 1.18;
     max-width: 24em;
-    margin-bottom: var(--space-section);
+    margin-bottom: var(--section-gap);
   }
 
   .flow-block {
     max-width: var(--measure);
-    margin-bottom: var(--space-section);
+    margin-bottom: var(--section-gap);
   }
 
   .subheading {
@@ -185,7 +186,7 @@ import team from '../../content/team.json';
 
   .process-block {
     max-width: var(--measure);
-    margin-bottom: var(--space-section);
+    margin-bottom: 0;
   }
 
   .team-grid {
@@ -211,13 +212,5 @@ import team from '../../content/team.json';
   .member-title {
     font-size: var(--text-sm);
     margin: 0;
-  }
-
-  .process-end .btn {
-    margin-top: var(--space-section);
-  }
-
-  .process-end {
-    text-align: left;
   }
 </style>

@@ -5,14 +5,13 @@ import { SITE } from '../config';
 
 <Base
   title="Request a Bid — Reveal Cabinet Co | Phoenix, AZ"
-  description="Request a custom cabinetry bid — helping designers and builders keep residential projects flowing smoothly. Phoenix, Arizona."
+  description="Request a custom cabinetry bid — Reveal Cabinet Co, Phoenix, Arizona."
 >
   <section class="section">
     <div class="container">
       <div class="form-col">
         <span class="label">Request a Bid</span>
         <h1>Tell us about the project.</h1>
-        <p class="muted intro">Helping designers and builders keep residential projects flowing smoothly.</p>
 
         <form id="bid-form" novalidate>
           <div class="field">
@@ -147,7 +146,7 @@ import { SITE } from '../config';
 
         <div class="form-success" id="form-success" tabindex="-1" hidden>
           <p class="success-line">Received.</p>
-          <p class="muted">You'll hear from us within two business days.</p>
+          <p class="muted">You'll hear from us soon.</p>
         </div>
 
         <div class="direct">
@@ -164,12 +163,13 @@ import { SITE } from '../config';
 </Base>
 
 <style>
-  .form-col {
-    max-width: 40rem;
+  /* Bottom of page holds the same rhythm as the form itself. */
+  .section {
+    padding-bottom: 3.5rem;
   }
 
-  .intro {
-    margin-bottom: 3.5rem;
+  .form-col {
+    max-width: 40rem;
   }
 
   .field {
@@ -265,7 +265,7 @@ import { SITE } from '../config';
   }
 
   .direct {
-    margin-top: var(--space-section);
+    margin-top: 3.5rem;
   }
 
   .direct p {

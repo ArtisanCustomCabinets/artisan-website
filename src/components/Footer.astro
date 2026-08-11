@@ -23,7 +23,7 @@ import { SITE } from '../config';
         <a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a><br />
         {SITE.roc}
       </p>
-      <p><a class="footer-cta" href="/request-a-bid/">Request a Bid</a></p>
+      <p class="footer-cta-row"><a class="footer-cta" href="/request-a-bid/">Request a Bid</a></p>
     </div>
   </div>
 </footer>
@@ -64,5 +64,13 @@ import { SITE } from '../config';
     font-weight: 500;
     letter-spacing: var(--track-caps);
     text-transform: uppercase;
+  }
+
+  /* Phone: the CTA sits on the right edge for thumb reach. Desktop unchanged. */
+  @media (max-width: 640px) {
+    .footer-cta-row {
+      margin-left: auto;
+      text-align: right;
+    }
   }
 </style>

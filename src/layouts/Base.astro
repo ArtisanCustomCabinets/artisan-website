@@ -16,6 +16,7 @@ interface Props {
   ogType?: 'website' | 'article';
   navOverlay?: boolean;
   preloadImage?: string; // public path of a manifest image to preload (hero)
+  preloadImageMobile?: string; // art-directed phone-width variant of preloadImage
   schema?: object; // extra JSON-LD alongside LocalBusiness
 }
 
@@ -25,6 +26,7 @@ const {
   ogType = 'website',
   navOverlay = false,
   preloadImage,
+  preloadImageMobile,
   schema,
 } = Astro.props;
 
@@ -57,15 +59,22 @@ const localBusiness = {
   areaServed: 'Phoenix, Arizona',
 };
 
-let preload: { srcset: string; href: string } | undefined;
-if (preloadImage) {
-  const entry = (manifest as Record<string, { widths: number[] }>)[preloadImage];
-  const base = preloadImage.replace(/\.(jpe?g|png)$/i, '');
-  preload = {
+// Mirrors Pic.astro's art-direction breakpoint so the preload always
+// matches the source the <picture> will actually pick.
+const MOBILE_MEDIA = '(max-width: 700px)';
+const DESKTOP_MEDIA = '(min-width: 700.02px)';
+
+function preloadFor(path: string): { srcset: string; href: string } {
+  const entry = (manifest as Record<string, { widths: number[] }>)[path];
+  const base = path.replace(/\.(jpe?g|png)$/i, '');
+  return {
     srcset: entry.widths.map((w) => `${base}.w${w}.avif ${w}w`).join(', '),
     href: `${base}.w${entry.widths[entry.widths.length - 1]}.avif`,
   };
 }
+
+const preload = preloadImage ? preloadFor(preloadImage) : undefined;
+const preloadMobile = preloadImageMobile ? preloadFor(preloadImageMobile) : undefined;
 ---
 
 <!doctype html>
@@ -106,6 +115,19 @@ if (preloadImage) {
         href={preload.href}
         imagesrcset={preload.srcset}
         imagesizes="100vw"
+        media={preloadMobile ? DESKTOP_MEDIA : undefined}
+        fetchpriority="high"
+      />
+    )}
+    {preloadMobile && (
+      <link
+        rel="preload"
+        as="image"
+        type="image/avif"
+        href={preloadMobile.href}
+        imagesrcset={preloadMobile.srcset}
+        imagesizes="100vw"
+        media={MOBILE_MEDIA}
         fetchpriority="high"
       />
     )}
