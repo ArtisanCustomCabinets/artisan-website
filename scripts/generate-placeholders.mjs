@@ -54,6 +54,22 @@ for (const { slug, label, count } of galleries) {
   }
 }
 
+// Cabinet style tiles — square, matching content/styles.json.
+const cabinetStyles = [
+  { file: 'full-access.jpg', label: 'FULL ACCESS CABINETRY' },
+  { file: 'integrated-pull.jpg', label: 'INTEGRATED PULL FULL ACCESS' },
+];
+for (const [i, { file, label }] of cabinetStyles.entries()) {
+  await writeJpg(
+    path.join(ROOT, 'public', 'images', 'styles', file),
+    photoSvg({
+      w: 1200, h: 1200, tone: TONES[i % TONES.length],
+      line1: label,
+      line2: 'Placeholder — replace with cabinet photography',
+    }),
+  );
+}
+
 // Door profile tiles — square, matching content/profiles.json.
 const PROFILE_COUNT = 7;
 for (let i = 1; i <= PROFILE_COUNT; i++) {

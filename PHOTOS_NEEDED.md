@@ -61,27 +61,37 @@ JSON: `"[species] [door style] [room], [finish] — Phoenix custom cabinetry"`.
 Categories hold any number of photos — shoot more than the slots above and
 add them with a file drop + one content line each.
 
-## Tier 3 — door profile tiles, /products/ (7 shots, one light-box session)
+## Tier 3 — /products/ tiles (9 shots)
 
-Luke's light-box door sample shoot. **Square 1:1, minimum 1200×1200,
-consistent lighting and framing across all seven** — the tiles sit in one
-grid and read as a set. Same door position, same distance, same light.
+**Cabinet styles** (`public/images/styles/`) — square 1:1, minimum
+1200×1200, the two tiles sit side by side and should match in lighting
+and framing:
 
 | # | File | Tile |
 |---|------|------|
-| 18 | `public/images/profiles/profile-01.jpg` | Profile 01 (rename in `content/profiles.json` when real names land) |
-| 19 | `public/images/profiles/profile-02.jpg` | Profile 02 |
-| 20 | `public/images/profiles/profile-03.jpg` | Profile 03 |
-| 21 | `public/images/profiles/profile-04.jpg` | Profile 04 |
-| 22 | `public/images/profiles/profile-05.jpg` | Profile 05 |
-| 23 | `public/images/profiles/profile-06.jpg` | Profile 06 |
-| 24 | `public/images/profiles/profile-07.jpg` | Profile 07 |
+| 18 | `public/images/styles/full-access.jpg` | Full Access Cabinetry |
+| 19 | `public/images/styles/integrated-pull.jpg` | Integrated Pull Full Access Cabinetry |
+
+**Door profiles** (`public/images/profiles/`) — Luke's light-box door
+sample shoot. **Square 1:1, minimum 1200×1200, consistent lighting and
+framing across all seven** — the tiles sit in one grid and read as a set.
+Same door position, same distance, same light.
+
+| # | File | Tile |
+|---|------|------|
+| 20 | `public/images/profiles/profile-01.jpg` | Profile 01 (rename in `content/profiles.json` when real names land) |
+| 21 | `public/images/profiles/profile-02.jpg` | Profile 02 |
+| 22 | `public/images/profiles/profile-03.jpg` | Profile 03 |
+| 23 | `public/images/profiles/profile-04.jpg` | Profile 04 |
+| 24 | `public/images/profiles/profile-05.jpg` | Profile 05 |
+| 25 | `public/images/profiles/profile-06.jpg` | Profile 06 |
+| 26 | `public/images/profiles/profile-07.jpg` | Profile 07 |
 
 ## Team — Our Process page (1 shot)
 
 | # | File | Where it shows | Dimensions | Shot |
 |---|------|----------------|-----------|------|
-| 25 | `public/images/team-luke.jpg` | "Our Team" on /process/ | 1200×1500 (4:5 portrait, larger fine) | **portrait** — crisp professional portrait of Luke, neutral background (current stand-in is initials on parchment, never a stock face) |
+| 27 | `public/images/team-luke.jpg` | "Our Team" on /process/ | 1200×1500 (4:5 portrait, larger fine) | **portrait** — crisp professional portrait of Luke, neutral background (current stand-in is initials on parchment, never a stock face) |
 
 `public/og.jpg` (the 1200×630 share image) is generated from the logo by
 `scripts/generate-brand-assets.mjs` — no photograph needed.

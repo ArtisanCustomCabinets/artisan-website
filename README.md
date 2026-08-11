@@ -78,13 +78,16 @@ line:
 `photos[0]` is the category's card image on /gallery/. Category `order`
 sets card position (lowest first). No layout code is touched.
 
-### Door profiles (/products/)
+### Products page tiles (/products/)
 
-The seven square tiles render from **`content/profiles.json`** (name + file)
-with images in `public/images/profiles/`. Swapping in Luke's real profile
-names and light-box shots is a content edit: replace the image file
-(square, 1200×1200+), update the `name`, rebuild. Same drill for adding or
-removing a tile — the grid follows the JSON.
+The square tiles render from content files: cabinet styles from
+**`content/styles.json`** (images in `public/images/styles/`) and door
+profiles from **`content/profiles.json`** (images in
+`public/images/profiles/`). Swapping in real names and shots is a content
+edit: replace the image file (square, 1200×1200+), update the `name`,
+rebuild. Same drill for adding or removing a tile — each grid follows its
+JSON. The Custom Colors copy is Luke's verbatim wording in
+`src/pages/products.astro` — don't rephrase it.
 
 ### Replacing the placeholder photos
 

@@ -10,10 +10,12 @@ untrue or unowned in front of the trade.
       photography (`PHOTOS_NEEDED.md` is the shot list; README covers the
       swap — a photo is a file drop in `public/gallery/<category>/` plus
       one line in `content/galleries/<category>.json`).
-- [ ] **Door profile tiles made real.** The seven tiles on /products/ are
-      placeholder names ("Profile 01"…) and placeholder images. Luke's
-      real profile names and light-box shots go into
-      `content/profiles.json` + `public/images/profiles/`.
+- [ ] **Products tiles made real.** The seven door-profile tiles on
+      /products/ are placeholder names ("Profile 01"…) and placeholder
+      images — Luke's real profile names and light-box shots go into
+      `content/profiles.json` + `public/images/profiles/`. The two cabinet
+      style tiles need real photos in `public/images/styles/`
+      (`content/styles.json` holds the names).
 - [ ] **Hero replaced with Luke's purchased shot**
       (`public/images/hero.jpg` swap, then rebuild).
 - [ ] **Real GC quotes added** to `content/quotes.json`

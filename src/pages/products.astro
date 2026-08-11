@@ -2,31 +2,56 @@
 import Base from '../layouts/Base.astro';
 import Pic from '../components/Pic.astro';
 
-// Profile names and photos render from content/profiles.json — Luke's real
-// profile names and light-box shots drop in later as content edits.
+// Style and profile names/photos render from content files — Luke's real
+// names and light-box shots drop in later as content edits.
+import styles from '../../content/styles.json';
 import profiles from '../../content/profiles.json';
 ---
 
 <Base
   title="Products — Reveal Cabinet Co | Phoenix, AZ"
-  description="Door profiles from Reveal Cabinet Co — custom cabinetry for Phoenix luxury builds."
+  description="Cabinet styles, door profiles, and custom color matching — Reveal Cabinet Co, Phoenix custom cabinetry."
 >
   <section class="section">
     <div class="container">
-      <span class="label">Products</span>
-      <h1>Door Profiles</h1>
+      <h1>Products</h1>
 
-      <div class="profile-grid">
-        {profiles.map((p: { name: string; file: string }) => (
-          <div class="tile">
-            <Pic
-              src={`/images/profiles/${p.file}`}
-              alt={`${p.name} cabinet door profile — Reveal Cabinet Co`}
-              sizes="(min-width: 900px) 280px, 46vw"
-            />
-            <p class="tile-name">{p.name}</p>
-          </div>
-        ))}
+      <div class="product-block">
+        <h2 class="label">Our Custom Cabinet Styles</h2>
+        <div class="tile-grid">
+          {styles.map((s: { name: string; file: string }) => (
+            <div class="tile">
+              <Pic
+                src={`/images/styles/${s.file}`}
+                alt={`${s.name} — Reveal Cabinet Co`}
+                sizes="(min-width: 900px) 280px, 46vw"
+              />
+              <p class="tile-name">{s.name}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="product-block">
+        <h2 class="label">Our Custom Door Profiles</h2>
+        <div class="tile-grid">
+          {profiles.map((p: { name: string; file: string }) => (
+            <div class="tile">
+              <Pic
+                src={`/images/profiles/${p.file}`}
+                alt={`${p.name} cabinet door profile — Reveal Cabinet Co`}
+                sizes="(min-width: 900px) 280px, 46vw"
+              />
+              <p class="tile-name">{p.name}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="product-block">
+        <h2 class="label">Our Custom Colors</h2>
+        <p class="color-block">We custom color match to Sherwin Williams, Dunn Edwards, Farrow and Ball, and other paint colors with the highest quality finish on the market, a 2K polyurethane.</p>
+        <p class="color-block">Stains we have 30 custom colors and can color match to any stain.</p>
       </div>
 
       <div class="page-end">
@@ -42,20 +67,24 @@ import profiles from '../../content/profiles.json';
     margin-bottom: calc(var(--space-section) * 0.6);
   }
 
-  .profile-grid {
+  .product-block {
+    margin-bottom: var(--space-section);
+  }
+
+  .tile-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: clamp(1.5rem, 3vw, 2.5rem);
   }
 
   @media (min-width: 700px) {
-    .profile-grid {
+    .tile-grid {
       grid-template-columns: repeat(3, 1fr);
     }
   }
 
   @media (min-width: 1100px) {
-    .profile-grid {
+    .tile-grid {
       grid-template-columns: repeat(4, 1fr);
     }
   }
@@ -65,6 +94,15 @@ import profiles from '../../content/profiles.json';
     font-size: var(--text-lg);
     font-weight: var(--weight-display);
     margin: 0.9rem 0 0;
+  }
+
+  .color-block {
+    max-width: var(--measure);
+    margin: 0 0 1.5rem;
+  }
+
+  .color-block:last-of-type {
+    margin-bottom: 0;
   }
 
   .page-end .btn {
