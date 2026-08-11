@@ -15,9 +15,9 @@ project frames (projects are anonymous). Alt-text convention when updating
 JSON: `"[species] [door style] [room], [finish] — Phoenix custom cabinetry"`.
 
 **Shot types:** `project hero` (the room, wide, composed) · `detail` (tight
-on joinery, grain, reveals, hardware). No shop/crew/portrait slots exist on
-the site right now — if you shoot them while the photographer is booked,
-they keep for a future About expansion.
+on joinery, grain, reveals, hardware) · `portrait` (people). No shop/crew
+slots exist on the site right now — if you shoot them while the
+photographer is booked, they keep for future use.
 
 ---
 
@@ -58,6 +58,12 @@ they keep for a future About expansion.
 | 14 | `02.jpg` | half-pair | 2400×1600 | **detail** — guest bath furniture-toe vanity |
 | 15 | `03.jpg` | half-pair | 2400×1600 | **detail** — media wall, Shaker over open shelving |
 | 16 | `04.jpg` | full | 2400×1600 | **detail** — door stile-and-rail corner, finish quality |
+
+## Team — Our Process page (1 shot)
+
+| # | File | Where it shows | Dimensions | Shot |
+|---|------|----------------|-----------|------|
+| 17 | `public/images/team-luke.jpg` | "Our Team" on /process/ | 1200×1500 (4:5 portrait, larger fine) | **portrait** — crisp professional portrait of Luke, neutral background (current stand-in is initials on parchment, never a stock face) |
 
 `public/og.jpg` (the 1200×630 share image) is generated from the logo by
 `scripts/generate-brand-assets.mjs` — no photograph needed.

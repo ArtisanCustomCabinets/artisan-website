@@ -63,6 +63,21 @@ await writeJpg(
   }),
 );
 
+// Team portraits: a dignified initials-on-parchment stand-in (brand tokens,
+// never a stock face) until the real portrait lands.
+function initialsSvg({ w, h, initials }) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">
+  <rect width="${w}" height="${h}" fill="#F4F1EC"/>
+  <rect x="${Math.round(w * 0.04)}" y="${Math.round(w * 0.04)}" width="${w - Math.round(w * 0.08)}" height="${h - Math.round(w * 0.08)}" fill="none" stroke="#CCCCCC" stroke-width="2"/>
+  <text x="50%" y="50%" dy="0.35em" font-family="Georgia, 'Times New Roman', serif" font-size="${Math.round(w / 3.4)}" letter-spacing="${Math.round(w / 60)}" fill="#8A6240" text-anchor="middle">${initials}</text>
+</svg>`;
+}
+
+await writeJpg(
+  path.join(ROOT, 'public', 'images', 'team-luke.jpg'),
+  initialsSvg({ w: 1200, h: 1500, initials: 'LE' }),
+);
+
 // og.jpg is a brand asset — generated from the master logo by
 // scripts/generate-brand-assets.mjs, not here.
 

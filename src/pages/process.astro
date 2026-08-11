@@ -1,5 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+
+// Team members render from content/team.json — adding crew later is a
+// content edit, not a build change. Card shows portrait, name, title only.
+import team from '../../content/team.json';
 ---
 
 <Base
@@ -63,6 +68,23 @@ import Base from '../layouts/Base.astro';
           </tbody>
         </table>
         <p class="why muted">Measured from the day all three gates clear.</p>
+      </div>
+
+      <div class="process-block">
+        <span class="label">Our Team</span>
+        <div class="team-grid">
+          {team.map((m: { name: string; title: string; photo: string }) => (
+            <div class="member">
+              <Pic
+                src={m.photo}
+                alt={`${m.name}, ${m.title} — Reveal Cabinet Co`}
+                sizes="(min-width: 900px) 280px, 94vw"
+              />
+              <p class="member-name">{m.name}</p>
+              <p class="member-title muted">{m.title}</p>
+            </div>
+          ))}
+        </div>
       </div>
 
       <div class="process-end">
@@ -164,6 +186,31 @@ import Base from '../layouts/Base.astro';
     letter-spacing: 0.04em;
     padding: 1.4rem 0;
     white-space: nowrap;
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: 900px) {
+    .team-grid {
+      grid-template-columns: repeat(auto-fill, 280px);
+      gap: 3rem;
+    }
+  }
+
+  .member-name {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: var(--weight-display);
+    margin: 1.1rem 0 0.15rem;
+  }
+
+  .member-title {
+    font-size: var(--text-sm);
+    margin: 0;
   }
 
   .process-end .btn {
