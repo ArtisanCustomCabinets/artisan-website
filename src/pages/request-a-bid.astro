@@ -292,8 +292,9 @@ import { SITE } from '../config';
   const plans = document.getElementById('f-plans') as HTMLInputElement;
 
   const MAX_TOTAL = 25 * 1024 * 1024;
-  // REVIEW: switches to the new-domain address on rebrand launch day.
-  const FALLBACK = 'info@artisan-cc.com';
+  // Display address only — the inbox behind it is unchanged. Shown in the two
+  // failure messages, so it must match the domain the visitor is standing on.
+  const FALLBACK = 'info@revealcabinetco.com';
 
   // Required controls, in page order. Email additionally checks format —
   // an unreachable address is a missed lead, same as a missing one.
