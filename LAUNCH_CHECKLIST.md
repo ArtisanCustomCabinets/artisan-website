@@ -1,4 +1,4 @@
-# Launch checklist — the honesty gate
+# Launch checklist — the honesty bar
 
 The site does not go public (noindex does not come off) until every box is
 checked. Each item exists because shipping it unfinished would put something

@@ -9,7 +9,7 @@ import team from '../../content/team.json';
 
 <Base
   title="Our Process — Reveal Cabinet Co | Phoenix, AZ"
-  description="Three gates before fabrication, sample and drawing sign-offs, and lead times quoted by project size. The process that keeps Phoenix luxury builds on schedule."
+  description="Three approvals before fabrication, sample and drawing sign-offs, and lead times quoted by project size. The process that keeps Phoenix luxury builds on schedule."
 >
   <section class="section">
     <div class="container">
@@ -22,32 +22,33 @@ import team from '../../content/team.json';
       </div>
 
       <div class="process-block">
-        <span class="label">How We Work</span>
-        <p class="statement">Fabrication never begins without three things.</p>
-        <ol class="gates">
+        <span class="label">The Three Approvals</span>
+        <p class="statement">Before we build anything.</p>
+        <ol class="approvals">
           <li>
-            <span class="gate-num" aria-hidden="true">01</span>
+            <span class="approval-num" aria-hidden="true">01</span>
             <span>
               An approved color sample.
-              <small class="gate-sub muted">Your client signs off on the physical sample — finish arguments end before they start.</small>
+              <small class="approval-sub muted">Your client signs off on the physical sample — finish arguments end before they start.</small>
             </span>
           </li>
           <li>
-            <span class="gate-num" aria-hidden="true">02</span>
+            <span class="approval-num" aria-hidden="true">02</span>
             <span>
               Signed shop drawings.
-              <small class="gate-sub muted">Redlines resolved and initialed before anything is cut.</small>
+              <small class="approval-sub muted">Redlines resolved and initialed before anything is cut.</small>
             </span>
           </li>
           <li>
-            <span class="gate-num" aria-hidden="true">03</span>
+            <span class="approval-num" aria-hidden="true">03</span>
             <span>The deposit.</span>
           </li>
         </ol>
-        <p class="why muted">A project that clears the gates doesn't stall in the shop.</p>
+        <p class="why muted">A project with all three approvals doesn't stall in the shop.</p>
       </div>
 
       <div class="process-block">
+        <p class="bridge muted">Cleared approvals are what make these dates real.</p>
         <span class="label">Lead Times</span>
         <p class="statement">Quoted by project size.</p>
         <table class="lead-times">
@@ -67,7 +68,7 @@ import team from '../../content/team.json';
             </tr>
           </tbody>
         </table>
-        <p class="why muted">Measured from the day all three gates clear.</p>
+        <p class="why muted">Measured from the day the third approval clears.</p>
       </div>
 
       <div class="process-block">
@@ -113,13 +114,13 @@ import team from '../../content/team.json';
     margin: 0 0 2rem;
   }
 
-  .gates {
+  .approvals {
     list-style: none;
     margin: 0 0 2rem;
     padding: 0;
   }
 
-  .gates li {
+  .approvals li {
     display: flex;
     align-items: baseline;
     gap: 1.5rem;
@@ -130,11 +131,11 @@ import team from '../../content/team.json';
     font-weight: var(--weight-display);
   }
 
-  .gates li:last-child {
+  .approvals li:last-child {
     border-bottom: 1px solid var(--stone);
   }
 
-  .gate-num {
+  .approval-num {
     font-family: var(--font-body);
     font-size: var(--text-label);
     font-weight: 500;
@@ -142,7 +143,7 @@ import team from '../../content/team.json';
     color: var(--walnut);
   }
 
-  .gate-sub {
+  .approval-sub {
     display: block;
     font-family: var(--font-body);
     font-size: var(--text-sm);
@@ -154,6 +155,11 @@ import team from '../../content/team.json';
   .why {
     font-size: var(--text-sm);
     margin: 0;
+  }
+
+  .bridge {
+    font-size: var(--text-sm);
+    margin: 0 0 1.1rem;
   }
 
   .lead-times {
