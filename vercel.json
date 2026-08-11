@@ -1,6 +1,12 @@
 {
   "redirects": [
     { "source": "/about", "destination": "/", "permanent": false },
-    { "source": "/about/", "destination": "/", "permanent": false }
+    { "source": "/about/", "destination": "/", "permanent": false },
+    { "source": "/gallery/north-scottsdale-whole-home", "destination": "/gallery/", "permanent": false },
+    { "source": "/gallery/north-scottsdale-whole-home/", "destination": "/gallery/", "permanent": false },
+    { "source": "/gallery/paradise-valley-kitchen-study", "destination": "/gallery/", "permanent": false },
+    { "source": "/gallery/paradise-valley-kitchen-study/", "destination": "/gallery/", "permanent": false },
+    { "source": "/gallery/arcadia-guest-house", "destination": "/gallery/", "permanent": false },
+    { "source": "/gallery/arcadia-guest-house/", "destination": "/gallery/", "permanent": false }
   ]
 }

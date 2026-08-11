@@ -1,5 +1,5 @@
 /**
- * Build-time image pipeline. Scans public/work and public/images for
+ * Build-time image pipeline. Scans public/gallery and public/images for
  * original photos (.jpg/.jpeg/.png), generates responsive avif/webp/jpg
  * variants alongside them (photo.jpg -> photo.w800.avif, ...), and writes
  * src/data/image-manifest.json with intrinsic dimensions so every <img>
@@ -14,7 +14,7 @@ import path from 'node:path';
 
 const ROOT = process.cwd();
 const PUBLIC = path.join(ROOT, 'public');
-const SCAN_DIRS = ['work', 'images'];
+const SCAN_DIRS = ['gallery', 'images'];
 const WIDTHS = [480, 800, 1200, 1800];
 const FORMATS = [
   ['avif', (img) => img.avif({ quality: 55, effort: 3 })],

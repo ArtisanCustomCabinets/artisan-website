@@ -4,11 +4,16 @@ The site does not go public (noindex does not come off) until every box is
 checked. Each item exists because shipping it unfinished would put something
 untrue or unowned in front of the trade.
 
-- [ ] **Gallery placeholder projects replaced with real projects.** The
-      three shipped projects — North Scottsdale, Paradise Valley, Arcadia —
-      are **FICTIONAL**, with generated placeholder images and invented
-      specs. Replace with real projects, real photos, real specs
-      (`PHOTOS_NEEDED.md` is the shot list; README covers the swap).
+- [ ] **Room category galleries populated with real photos.** Every image
+      in the three category galleries — Kitchens, Bathrooms, Functional
+      Spaces — is a generated placeholder. Replace with real project
+      photography (`PHOTOS_NEEDED.md` is the shot list; README covers the
+      swap — a photo is a file drop in `public/gallery/<category>/` plus
+      one line in `content/galleries/<category>.json`).
+- [ ] **Door profile tiles made real.** The seven tiles on /products/ are
+      placeholder names ("Profile 01"…) and placeholder images. Luke's
+      real profile names and light-box shots go into
+      `content/profiles.json` + `public/images/profiles/`.
 - [ ] **Hero replaced with Luke's purchased shot**
       (`public/images/hero.jpg` swap, then rebuild).
 - [ ] **Real GC quotes added** to `content/quotes.json`

@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+
+// Profile names and photos render from content/profiles.json — Luke's real
+// profile names and light-box shots drop in later as content edits.
+import profiles from '../../content/profiles.json';
+---
+
+<Base
+  title="Products — Reveal Cabinet Co | Phoenix, AZ"
+  description="Door profiles from Reveal Cabinet Co — custom cabinetry for Phoenix luxury builds."
+>
+  <section class="section">
+    <div class="container">
+      <span class="label">Products</span>
+      <h1>Door Profiles</h1>
+
+      <div class="profile-grid">
+        {profiles.map((p: { name: string; file: string }) => (
+          <div class="tile">
+            <Pic
+              src={`/images/profiles/${p.file}`}
+              alt={`${p.name} cabinet door profile — Reveal Cabinet Co`}
+              sizes="(min-width: 900px) 280px, 46vw"
+            />
+            <p class="tile-name">{p.name}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="page-end">
+        <hr class="hairline" />
+        <a class="btn" href="/request-a-bid/">Request a Bid</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  h1 {
+    margin-bottom: calc(var(--space-section) * 0.6);
+  }
+
+  .profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  @media (min-width: 700px) {
+    .profile-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .profile-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .tile-name {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: var(--weight-display);
+    margin: 0.9rem 0 0;
+  }
+
+  .page-end .btn {
+    margin-top: var(--space-section);
+  }
+</style>

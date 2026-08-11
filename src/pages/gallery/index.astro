@@ -1,29 +1,28 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Pic from '../../components/Pic.astro';
-import { projects, specLine, photoSrc } from '../../lib/projects';
+import { categories, photoSrc } from '../../lib/galleries';
 ---
 
 <Base
   title="Gallery — Reveal Cabinet Co | Phoenix, AZ"
-  description="Custom cabinetry projects for Phoenix luxury builds — whole homes, kitchens, studies, and guest houses in white oak, walnut, and painted maple."
+  description="Custom cabinetry by room — kitchens, bathrooms, and functional spaces from Phoenix luxury builds."
 >
   <section class="section">
     <div class="container">
       <h1>Gallery</h1>
 
       <div class="work-grid">
-        {projects.map((p) => (
-          <a href={`/gallery/${p.slug}/`} class="card">
+        {categories.map((c) => (
+          <a href={`/gallery/${c.slug}/`} class="card">
             <div class="card-media">
               <Pic
-                src={photoSrc(p, p.photos[0])}
-                alt={p.photos[0].alt}
+                src={photoSrc(c, c.photos[0])}
+                alt={c.photos[0].alt}
                 sizes="(min-width: 900px) 580px, 94vw"
               />
             </div>
-            <h2 class="card-title">{p.name}</h2>
-            <p class="spec">{specLine(p)}</p>
+            <h2 class="card-title">{c.name}</h2>
           </a>
         ))}
       </div>

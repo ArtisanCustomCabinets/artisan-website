@@ -52,95 +52,47 @@ until every box is checked.** The mechanical steps:
 
 ---
 
-## Adding a project (no code required)
+## Adding a gallery photo (no code required)
 
-A project is **one JSON file + one folder of photos**. The build picks it up
-automatically — index page, story page, sitemap, and schema included.
+The gallery is organized by room category — **Kitchens · Bathrooms ·
+Functional Spaces**. Each category is one JSON file
+(`content/galleries/<category>.json`) plus one folder of photos
+(`public/gallery/<category>/`). Adding a photo is a file drop + one content
+line:
 
-### 1. Add the photos
+1. Drop the photo into the category folder, e.g.
+   `public/gallery/kitchens/07.jpg`. Use large originals — **2400px wide or
+   more, 3:2 aspect ratio** (the site's grid ratio). The build generates all
+   responsive avif/webp/jpg sizes automatically; never resize by hand.
+2. Add one line to that category's JSON `photos` array:
 
-Create a folder in `public/work/` named after the project's URL slug and drop
-in the photos as `.jpg` (or `.png`):
+   ```json
+   { "file": "07.jpg", "alt": "Rift-sawn white oak slab kitchen, natural matte finish — Phoenix custom cabinetry" }
+   ```
 
-```
-public/work/silverleaf-primary-suite/
-  01.jpg
-  02.jpg
-  03.jpg
-  ...
-```
+   **alt** is required. Follow the house convention:
+   `"[species] [door style] [room], [finish] — Phoenix custom cabinetry"`.
+   Photos stay anonymous — no client or GC names.
+3. `npm run build && vercel --prod`.
 
-Use large originals — **2400px wide or more, 3:2 aspect ratio** (the site's
-grid ratio). The build generates all responsive avif/webp/jpg sizes
-automatically; never resize by hand. Filenames are up to you; the JSON refers
-to them.
+`photos[0]` is the category's card image on /gallery/. Category `order`
+sets card position (lowest first). No layout code is touched.
 
-### 2. Add the JSON file
+### Door profiles (/products/)
 
-Create `content/projects/silverleaf-primary-suite.json`:
+The seven square tiles render from **`content/profiles.json`** (name + file)
+with images in `public/images/profiles/`. Swapping in Luke's real profile
+names and light-box shots is a content edit: replace the image file
+(square, 1200×1200+), update the `name`, rebuild. Same drill for adding or
+removing a tile — the grid follows the JSON.
 
-```json
-{
-  "name": "Primary Suite, Silverleaf",
-  "slug": "silverleaf-primary-suite",
-  "location": "Silverleaf",
-  "featured": false,
-  "order": 4,
-  "description": "One or two sentences for search engines and link previews.",
-  "specs": {
-    "species": "Rift-sawn white oak",
-    "doorStyle": "Slab",
-    "finish": "Natural matte conversion varnish",
-    "scope": "Primary closet, bath, morning bar — 120 LF"
-  },
-  "photos": [
-    {
-      "file": "01.jpg",
-      "alt": "Rift-sawn white oak slab closet system, natural matte finish — Phoenix custom cabinetry",
-      "layout": "full"
-    },
-    {
-      "file": "02.jpg",
-      "alt": "Rift-sawn white oak slab bath vanity, natural matte finish — Phoenix custom cabinetry",
-      "caption": "Optional short factual caption.",
-      "layout": "half"
-    }
-  ]
-}
-```
-
-Field notes:
-
-- **slug** must match the folder name in `public/work/`.
-- **name / location** — projects are anonymous: neighborhood, never client
-  or GC names ("Whole-Home, North Scottsdale").
-- **featured** — `true` puts it in the three "From the Gallery" slots on the
-  home page (the first three featured projects by `order`).
-- **order** — sort position on the Work index (lowest first).
-- **photos[0]** is the card image and the story page's lead image.
-- **layout** — `"full"` spans the page; two consecutive `"half"` photos sit
-  side by side. Mix them for an editorial rhythm.
-- **alt** is required on every photo. Follow the house convention:
-  `"[species] [door style] [room], [finish] — Phoenix custom cabinetry"`.
-- **caption** is optional — short and factual, shown under the photo.
-
-### 3. Build & deploy
-
-```bash
-npm run build
-vercel --prod
-```
-
-That's it. No layout code is touched.
-
-### Replacing the placeholder projects
+### Replacing the placeholder photos
 
 Every placeholder slot, its dimensions, and the shot that belongs there is
 catalogued in **`PHOTOS_NEEDED.md`** — that file is the photography shot
-list. Replace the files in `public/work/<slug>/` with real photography (same
-filenames), update the JSON if the specs differ, delete the stale
-`*.w480/w800/...` variant files in those folders, and rebuild. Also replace
-`public/images/hero.jpg` (the home hero — pick the best full-bleed
+list. Replace files with real photography (same filenames), delete the
+stale `*.w480/w800/...` variant files in those folders, and rebuild. Also
+replace `public/images/hero.jpg` (the home hero — pick the best full-bleed
 photograph you have).
 
 ---

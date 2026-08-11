@@ -1,8 +1,8 @@
 /**
- * Generates tasteful neutral placeholder photography for the three
- * placeholder projects and the home hero.
- * These are stand-ins: replace them with real project photography
- * (same filenames, or update the project JSON) — see README.md.
+ * Generates tasteful neutral placeholder photography for the room category
+ * galleries, the door-profile tiles, and the home hero.
+ * These are stand-ins: replace them with real photography
+ * (same filenames, or update the content JSON) — see README.md.
  */
 import sharp from 'sharp';
 import { promises as fs } from 'node:fs';
@@ -30,27 +30,43 @@ async function writeJpg(file, svg) {
   console.log('wrote', path.relative(ROOT, file));
 }
 
-const projects = [
-  { slug: 'north-scottsdale-whole-home', count: 6 },
-  { slug: 'paradise-valley-kitchen-study', count: 5 },
-  { slug: 'arcadia-guest-house', count: 4 },
+// Room category galleries — counts match content/galleries/*.json.
+const galleries = [
+  { slug: 'kitchens', label: 'KITCHEN', count: 6 },
+  { slug: 'bathrooms', label: 'BATHROOM', count: 4 },
+  { slug: 'functional-spaces', label: 'FUNCTIONAL SPACE', count: 6 },
 ];
 
 const W = 2400, H = 1600; // 3:2, the site's grid ratio
 
-for (const { slug, count } of projects) {
+for (const { slug, label, count } of galleries) {
   for (let i = 1; i <= count; i++) {
     const n = String(i).padStart(2, '0');
     const tone = TONES[(i - 1) % TONES.length];
     await writeJpg(
-      path.join(ROOT, 'public', 'work', slug, `${n}.jpg`),
+      path.join(ROOT, 'public', 'gallery', slug, `${n}.jpg`),
       photoSvg({
         w: W, h: H, tone,
-        line1: `PLACEHOLDER PHOTO ${n}`,
+        line1: `PLACEHOLDER ${label} PHOTO ${n}`,
         line2: 'Replace with project photography — see README',
       }),
     );
   }
+}
+
+// Door profile tiles — square, matching content/profiles.json.
+const PROFILE_COUNT = 7;
+for (let i = 1; i <= PROFILE_COUNT; i++) {
+  const n = String(i).padStart(2, '0');
+  const tone = TONES[(i - 1) % TONES.length];
+  await writeJpg(
+    path.join(ROOT, 'public', 'images', 'profiles', `profile-${n}.jpg`),
+    photoSvg({
+      w: 1200, h: 1200, tone,
+      line1: `PROFILE ${n}`,
+      line2: 'Placeholder — replace with light-box door shot',
+    }),
+  );
 }
 
 // Hero: darker warm neutral so the parchment hero text reads.
@@ -77,8 +93,3 @@ await writeJpg(
   path.join(ROOT, 'public', 'images', 'team-luke.jpg'),
   initialsSvg({ w: 1200, h: 1500, initials: 'LE' }),
 );
-
-// og.jpg is a brand asset — generated from the master logo by
-// scripts/generate-brand-assets.mjs, not here.
-
-console.log('done');

@@ -1,0 +1,13 @@
+{
+  "name": "Functional Spaces",
+  "slug": "functional-spaces",
+  "order": 3,
+  "photos": [
+    { "file": "01.jpg", "alt": "Custom built-in cabinetry, Phoenix — placeholder image" },
+    { "file": "02.jpg", "alt": "Custom built-in cabinetry, Phoenix — placeholder image" },
+    { "file": "03.jpg", "alt": "Custom built-in cabinetry, Phoenix — placeholder image" },
+    { "file": "04.jpg", "alt": "Custom built-in cabinetry, Phoenix — placeholder image" },
+    { "file": "05.jpg", "alt": "Custom built-in cabinetry, Phoenix — placeholder image" },
+    { "file": "06.jpg", "alt": "Custom built-in cabinetry, Phoenix — placeholder image" }
+  ]
+}

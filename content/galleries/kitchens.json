@@ -1,0 +1,13 @@
+{
+  "name": "Kitchens",
+  "slug": "kitchens",
+  "order": 1,
+  "photos": [
+    { "file": "01.jpg", "alt": "Custom kitchen cabinetry, Phoenix — placeholder image" },
+    { "file": "02.jpg", "alt": "Custom kitchen cabinetry, Phoenix — placeholder image" },
+    { "file": "03.jpg", "alt": "Custom kitchen cabinetry, Phoenix — placeholder image" },
+    { "file": "04.jpg", "alt": "Custom kitchen cabinetry, Phoenix — placeholder image" },
+    { "file": "05.jpg", "alt": "Custom kitchen cabinetry, Phoenix — placeholder image" },
+    { "file": "06.jpg", "alt": "Custom kitchen cabinetry, Phoenix — placeholder image" }
+  ]
+}
