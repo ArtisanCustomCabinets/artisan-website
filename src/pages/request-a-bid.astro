@@ -5,55 +5,134 @@ import { SITE } from '../config';
 
 <Base
   title="Request a Bid — Reveal Cabinet Co | Phoenix, AZ"
-  description="Send plans and project details for a custom cabinetry bid. Phoenix luxury general contractors, remodelers, and interior designers — you'll hear from us within two business days."
+  description="Request a custom cabinetry bid — helping designers and builders keep residential projects flowing smoothly. Phoenix, Arizona."
 >
   <section class="section">
     <div class="container">
       <div class="form-col">
         <span class="label">Request a Bid</span>
         <h1>Tell us about the project.</h1>
-        <p class="muted intro">For general contractors, remodelers, and interior designers. Send your plans — you'll hear from us within two business days.</p>
+        <p class="muted intro">Helping designers and builders keep residential projects flowing smoothly.</p>
 
         <form id="bid-form" novalidate>
           <div class="field">
-            <label for="f-name">Name</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required />
+            <label for="f-first" data-req>First Name</label>
+            <input id="f-first" name="firstName" type="text" autocomplete="given-name" />
           </div>
 
           <div class="field">
-            <label for="f-company">Company</label>
+            <label for="f-last" data-req>Last Name</label>
+            <input id="f-last" name="lastName" type="text" autocomplete="family-name" />
+          </div>
+
+          <div class="field">
+            <label for="f-company" data-req>Company</label>
             <input id="f-company" name="company" type="text" autocomplete="organization" />
           </div>
 
           <div class="field">
-            <label for="f-email">Email</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" required />
+            <label for="f-buildergc">Builder / GC on this project</label>
+            <input id="f-buildergc" name="builderGc" type="text" autocomplete="off" />
           </div>
 
           <div class="field">
-            <label for="f-phone">Phone</label>
+            <label for="f-phone" data-req>Phone</label>
             <input id="f-phone" name="phone" type="tel" autocomplete="tel" />
           </div>
 
           <div class="field">
-            <label for="f-address">Project address</label>
-            <input id="f-address" name="address" type="text" autocomplete="off" />
+            <label for="f-email" data-req>Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" />
           </div>
 
           <div class="field">
-            <label for="f-plans">Plans <span class="hint">PDF or images · up to 25MB total</span></label>
+            <label for="f-location" data-req>Project Location (Address)</label>
+            <input id="f-location" name="location" type="text" autocomplete="off" />
+          </div>
+
+          <div class="field">
+            <label for="f-role" data-req>Your Role</label>
+            <select id="f-role" name="role">
+              <option value="" selected></option>
+              <option>Architect/Designer</option>
+              <option>Builder</option>
+              <option>Other (homeowner, client side PM etc.)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="f-projecttype" data-req>Project Type</label>
+            <select id="f-projecttype" name="projectType">
+              <option value="" selected></option>
+              <option>Single Family Residential</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="f-budget" data-req>Cabinetry Budget</label>
+            <select id="f-budget" name="budgetBracket">
+              <option value="" selected></option>
+              <option>Under $150K</option>
+              <option>Over $150K</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="f-stage" data-req>Current Project Stage</label>
+            <select id="f-stage" name="stage">
+              <option value="" selected></option>
+              <option>Pre-Design</option>
+              <option>Mid-Design</option>
+              <option>Pre-Construction/Builder Estimating</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="f-install" data-req>Installation Date</label>
+            <select id="f-install" name="installWindow">
+              <option value="" selected></option>
+              <option>Within 6 months</option>
+              <option>6-12 months</option>
+              <option>12+ months</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="f-quoteby">When do you need your quote by?</label>
+            <input id="f-quoteby" name="quoteByDate" type="date" autocomplete="off" />
+          </div>
+
+          <div class="field">
+            <label for="f-message">Message</label>
+            <textarea id="f-message" name="message" rows="5"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="f-doclink">Project Documentation <span class="hint">Link to files or upload below</span></label>
+            <input id="f-doclink" name="documentationLink" type="text" autocomplete="off" />
             <input
               id="f-plans"
               name="plans"
               type="file"
               multiple
               accept=".pdf,application/pdf,image/*"
+              aria-label="Upload project documentation"
             />
+            <p class="hint file-hint">PDF or images · up to 25MB total</p>
           </div>
 
           <div class="field">
-            <label for="f-notes">Notes</label>
-            <textarea id="f-notes" name="notes" rows="5"></textarea>
+            <label for="f-hearabout">How did you hear about us?</label>
+            <select id="f-hearabout" name="hearAbout">
+              <option value="" selected></option>
+              <option>GC referral</option>
+              <option>Designer referral</option>
+              <option>Google</option>
+              <option>Instagram</option>
+              <option>Jobsite sign</option>
+              <option>Other</option>
+            </select>
           </div>
 
           <div class="hp" aria-hidden="true">
@@ -104,14 +183,25 @@ import { SITE } from '../config';
     margin-bottom: 0.6rem;
   }
 
+  /* Missing-required signal: the label itself turns red, cleared on fill. */
+  label.missing {
+    color: #a4262c;
+  }
+
   .hint {
     font-weight: 400;
     color: var(--slate);
     margin-left: 0.5rem;
   }
 
+  .file-hint {
+    font-size: var(--text-sm);
+    margin: 0.6rem 0 0;
+  }
+
   input,
-  textarea {
+  textarea,
+  select {
     width: 100%;
     font: 400 var(--text-body) var(--font-body);
     color: var(--ink);
@@ -122,12 +212,31 @@ import { SITE } from '../config';
   }
 
   input:focus,
-  textarea:focus {
+  textarea:focus,
+  select:focus {
     outline: none;
     border-color: var(--walnut);
   }
 
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231A1A1A' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.75rem;
+    min-height: 3.2rem;
+    cursor: pointer;
+  }
+
+  input[type='date'] {
+    min-height: 3.2rem;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
   input[type='file'] {
+    margin-top: 0.75rem;
     padding: 0.85rem 1rem;
     font-size: var(--text-sm);
     color: var(--slate);
@@ -186,6 +295,34 @@ import { SITE } from '../config';
   // REVIEW: switches to the new-domain address on rebrand launch day.
   const FALLBACK = 'info@artisan-cc.com';
 
+  // Required controls, in page order. Email additionally checks format —
+  // an unreachable address is a missed lead, same as a missing one.
+  const REQUIRED = ['f-first', 'f-last', 'f-company', 'f-phone', 'f-email', 'f-location', 'f-role', 'f-projecttype', 'f-budget', 'f-stage', 'f-install'];
+  const EMAIL_OK = /^\S+@\S+\.\S+$/;
+
+  type Field = HTMLInputElement | HTMLSelectElement;
+
+  function labelFor(el: Field): HTMLLabelElement | null {
+    return document.querySelector(`label[for="${el.id}"]`);
+  }
+
+  function fieldOk(el: Field): boolean {
+    const v = el.value.trim();
+    if (!v) return false;
+    if (el.id === 'f-email') return EMAIL_OK.test(v);
+    return true;
+  }
+
+  // Red clears the moment the field is filled — per-field, live.
+  for (const id of REQUIRED) {
+    const el = document.getElementById(id) as Field;
+    const clear = () => {
+      if (fieldOk(el)) labelFor(el)?.classList.remove('missing');
+    };
+    el.addEventListener('input', clear);
+    el.addEventListener('change', clear);
+  }
+
   function showError(message: string) {
     errorEl.textContent = message;
     errorEl.hidden = false;
@@ -200,16 +337,28 @@ import { SITE } from '../config';
     e.preventDefault();
     clearError();
 
-    // Native validity (required fields, email format) with visible reporting.
-    if (!form.checkValidity()) {
-      form.reportValidity();
+    // Luke's validation spec: no browser popups. Every missing required
+    // label turns red; the page scrolls to the FIRST missing field.
+    let first: Field | null = null;
+    for (const id of REQUIRED) {
+      const el = document.getElementById(id) as Field;
+      if (!fieldOk(el)) {
+        labelFor(el)?.classList.add('missing');
+        if (!first) first = el;
+      } else {
+        labelFor(el)?.classList.remove('missing');
+      }
+    }
+    if (first) {
+      first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      first.focus({ preventScroll: true });
       return;
     }
 
     const files = Array.from(plans.files ?? []);
     const total = files.reduce((sum, f) => sum + f.size, 0);
     if (total > MAX_TOTAL) {
-      showError(`Plans total ${(total / 1024 / 1024).toFixed(1)}MB — the limit is 25MB. Remove a file or two, or email them to ${FALLBACK}.`);
+      showError(`Files total ${(total / 1024 / 1024).toFixed(1)}MB — the limit is 25MB. Remove a file or two, or email them to ${FALLBACK}.`);
       return;
     }
 
