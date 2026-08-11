@@ -9,21 +9,14 @@ import team from '../../content/team.json';
 
 <Base
   title="Our Process — Reveal Cabinet Co | Phoenix, AZ"
-  description="Three approvals before fabrication, sample and drawing sign-offs, and lead times quoted by project size. The process that keeps Phoenix luxury builds on schedule."
+  description="Three approvals before any lead times begin, standard delivery timelines, and the team — custom cabinetry for Phoenix luxury builds."
 >
   <section class="section">
     <div class="container">
-      <span class="label">Our Process</span>
-      <h1>How we work.</h1>
+      <h1 class="goal">Our goal is to make homes more beautiful for the people living in them, and simplify the process for the contractors who build them.</h1>
 
-      <div class="process-block">
-        <span class="label">Our Goal</span>
-        <p class="statement">Our goal is simple: make homes more beautiful for the people living in them, and simplify the process for the contractors who build them.</p>
-      </div>
-
-      <div class="process-block">
-        <span class="label">The Three Approvals</span>
-        <p class="statement">Before we build anything.</p>
+      <div class="flow-block">
+        <h2 class="subheading">We do that by requiring the following three approvals before any lead times begin.</h2>
         <ol class="approvals">
           <li>
             <span class="approval-num" aria-hidden="true">01</span>
@@ -36,7 +29,7 @@ import team from '../../content/team.json';
             <span class="approval-num" aria-hidden="true">02</span>
             <span>
               Signed shop drawings.
-              <small class="approval-sub muted">Redlines resolved and initialed before anything is cut.</small>
+              <small class="approval-sub muted">Redlines resolved before anything is cut.</small>
             </span>
           </li>
           <li>
@@ -44,31 +37,28 @@ import team from '../../content/team.json';
             <span>The deposit.</span>
           </li>
         </ol>
-        <p class="why muted">A project with all three approvals doesn't stall in the shop.</p>
       </div>
 
-      <div class="process-block">
-        <p class="bridge muted">Cleared approvals are what make these dates real.</p>
-        <span class="label">Lead Times</span>
-        <p class="statement">Quoted by project size.</p>
+      <div class="flow-block">
+        <h2 class="subheading">A project with all three approvals guarantees an on schedule delivery every time. Our team will work with you to set the install date. Below are our standard timelines.</h2>
         <table class="lead-times">
-          <caption class="visually-hidden">Lead times by project size</caption>
+          <caption class="visually-hidden">Standard timelines by project size</caption>
           <tbody>
             <tr>
               <th scope="row">Under $50K</th>
-              <td>6–8 weeks</td>
+              <td>5–7 weeks</td>
             </tr>
             <tr>
               <th scope="row">$50–100K</th>
-              <td>8–10 weeks</td>
+              <td>7–9 weeks</td>
             </tr>
             <tr>
               <th scope="row">$100K+</th>
-              <td>10+ weeks</td>
+              <td>9+ weeks</td>
             </tr>
           </tbody>
         </table>
-        <p class="why muted">Measured from the day the third approval clears.</p>
+        <p class="note muted">Note* Delivery dates can vary based on project complexity, material lead times, and schedule capacity. Our team will communicate if the lead time is different than stated above.</p>
       </div>
 
       <div class="process-block">
@@ -97,26 +87,30 @@ import team from '../../content/team.json';
 </Base>
 
 <style>
-  h1 {
-    margin-bottom: calc(var(--space-section) * 0.6);
+  /* Two-tier flow: the goal heading leads the page, subheadings sit clearly
+     under it and clearly above body — generous space between blocks,
+     tighter within. */
+  .goal {
+    font-size: clamp(2.1rem, 1.3rem + 2.6vw, 3.2rem);
+    line-height: 1.18;
+    max-width: 24em;
+    margin-bottom: var(--space-section);
   }
 
-  .process-block {
+  .flow-block {
     max-width: var(--measure);
     margin-bottom: var(--space-section);
   }
 
-  .statement {
-    font-family: var(--font-display);
-    font-size: clamp(1.7rem, 1rem + 2.2vw, 2.4rem);
-    font-weight: var(--weight-display);
-    line-height: 1.25;
+  .subheading {
+    font-size: clamp(1.45rem, 0.95rem + 1.6vw, 2.05rem);
+    line-height: 1.3;
     margin: 0 0 2rem;
   }
 
   .approvals {
     list-style: none;
-    margin: 0 0 2rem;
+    margin: 0;
     padding: 0;
   }
 
@@ -152,16 +146,6 @@ import team from '../../content/team.json';
     margin-top: 0.4rem;
   }
 
-  .why {
-    font-size: var(--text-sm);
-    margin: 0;
-  }
-
-  .bridge {
-    font-size: var(--text-sm);
-    margin: 0 0 1.1rem;
-  }
-
   .lead-times {
     width: 100%;
     max-width: 34rem;
@@ -192,6 +176,16 @@ import team from '../../content/team.json';
     letter-spacing: 0.04em;
     padding: 1.4rem 0;
     white-space: nowrap;
+  }
+
+  .note {
+    font-size: var(--text-sm);
+    margin: 0;
+  }
+
+  .process-block {
+    max-width: var(--measure);
+    margin-bottom: var(--space-section);
   }
 
   .team-grid {
