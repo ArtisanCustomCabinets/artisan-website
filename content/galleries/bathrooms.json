@@ -3,9 +3,7 @@
   "slug": "bathrooms",
   "order": 2,
   "photos": [
-    { "file": "01.jpg", "alt": "Custom bathroom vanity cabinetry, Phoenix — placeholder image" },
-    { "file": "02.jpg", "alt": "Custom bathroom vanity cabinetry, Phoenix — placeholder image" },
-    { "file": "03.jpg", "alt": "Custom bathroom vanity cabinetry, Phoenix — placeholder image" },
-    { "file": "04.jpg", "alt": "Custom bathroom vanity cabinetry, Phoenix — placeholder image" }
+    { "file": "01.jpg", "alt": "White oak double vanity with quartz top and chevron tile floor — Phoenix custom cabinetry" },
+    { "file": "02.jpg", "alt": "Curved floating white oak powder bath vanity with marble top — Phoenix custom cabinetry" }
   ]
 }

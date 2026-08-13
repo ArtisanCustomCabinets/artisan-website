@@ -1,8 +1,9 @@
 /**
- * Generates tasteful neutral placeholder photography for the room category
- * galleries, the door-profile tiles, and the home hero.
- * These are stand-ins: replace them with real photography
- * (same filenames, or update the content JSON) — see README.md.
+ * Generates tasteful neutral placeholders for the slots that still lack
+ * real photography: the /products/ tiles (door profiles + cabinet styles)
+ * and the team portrait. GALLERY AND HERO SLOTS ARE REAL PHOTOS NOW —
+ * this script deliberately no longer touches public/gallery/ or the hero
+ * images, so re-running it can never overwrite purchased photography.
  */
 import sharp from 'sharp';
 import { promises as fs } from 'node:fs';
@@ -28,30 +29,6 @@ async function writeJpg(file, svg) {
   await fs.mkdir(path.dirname(file), { recursive: true });
   await sharp(Buffer.from(svg)).jpeg({ quality: 82, mozjpeg: true }).toFile(file);
   console.log('wrote', path.relative(ROOT, file));
-}
-
-// Room category galleries — counts match content/galleries/*.json.
-const galleries = [
-  { slug: 'kitchens', label: 'KITCHEN', count: 6 },
-  { slug: 'bathrooms', label: 'BATHROOM', count: 4 },
-  { slug: 'functional-spaces', label: 'FUNCTIONAL SPACE', count: 6 },
-];
-
-const W = 2400, H = 1600; // 3:2, the site's grid ratio
-
-for (const { slug, label, count } of galleries) {
-  for (let i = 1; i <= count; i++) {
-    const n = String(i).padStart(2, '0');
-    const tone = TONES[(i - 1) % TONES.length];
-    await writeJpg(
-      path.join(ROOT, 'public', 'gallery', slug, `${n}.jpg`),
-      photoSvg({
-        w: W, h: H, tone,
-        line1: `PLACEHOLDER ${label} PHOTO ${n}`,
-        line2: 'Replace with project photography — see README',
-      }),
-    );
-  }
 }
 
 // Cabinet style tiles — square, matching content/styles.json.
@@ -84,26 +61,6 @@ for (let i = 1; i <= PROFILE_COUNT; i++) {
     }),
   );
 }
-
-// Hero: darker warm neutral so the parchment hero text reads.
-await writeJpg(
-  path.join(ROOT, 'public', 'images', 'hero.jpg'),
-  photoSvg({
-    w: 2560, h: 1707, tone: '#47423A', dark: true,
-    line1: 'PLACEHOLDER HERO',
-    line2: 'Replace with a full-bleed project photograph — see README',
-  }),
-);
-
-// Mobile hero: the art-directed portrait crop served at phone widths.
-await writeJpg(
-  path.join(ROOT, 'public', 'images', 'hero-mobile.jpg'),
-  photoSvg({
-    w: 1440, h: 2160, tone: '#47423A', dark: true,
-    line1: 'PLACEHOLDER MOBILE HERO',
-    line2: 'Portrait crop of the hero shot — see README',
-  }),
-);
 
 // Team portraits: a dignified initials-on-parchment stand-in (brand tokens,
 // never a stock face) until the real portrait lands.

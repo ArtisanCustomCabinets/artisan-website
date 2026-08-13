@@ -3,11 +3,7 @@
   "slug": "kitchens",
   "order": 1,
   "photos": [
-    { "file": "01.jpg", "alt": "Custom kitchen cabinetry, Phoenix — placeholder image" },
-    { "file": "02.jpg", "alt": "Custom kitchen cabinetry, Phoenix — placeholder image" },
-    { "file": "03.jpg", "alt": "Custom kitchen cabinetry, Phoenix — placeholder image" },
-    { "file": "04.jpg", "alt": "Custom kitchen cabinetry, Phoenix — placeholder image" },
-    { "file": "05.jpg", "alt": "Custom kitchen cabinetry, Phoenix — placeholder image" },
-    { "file": "06.jpg", "alt": "Custom kitchen cabinetry, Phoenix — placeholder image" }
+    { "file": "01.jpg", "alt": "White oak kitchen with double islands, reeded fronts, and marble counters — Phoenix custom cabinetry" },
+    { "file": "02.jpg", "alt": "Reeded white oak island doors with brass knobs, marble top detail — Phoenix custom cabinetry" }
   ]
 }
