@@ -1,6 +1,6 @@
 /* ============================================================
    Reveal Cabinet Co — design system
-   Tokens live in tokens.css (source of truth:
+   Tokens live in tokens.css (mirrors
    brand/reveal-brand-identity.html). Nothing else.
    ============================================================ */
 
@@ -22,8 +22,9 @@ body {
   background: var(--parchment);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: var(--text-body);
+  font-size: var(--size-body);
   font-weight: var(--weight-body);
+  font-variant-numeric: lining-nums;
   line-height: 1.65;
 }
 
@@ -38,20 +39,27 @@ h1, h2, h3, h4, h5, h6 {
 /* Role: headline. */
 h1, h2 {
   font-family: var(--font-headline);
+  font-size: var(--size-headline);
   font-weight: var(--weight-headline);
 }
 
 /* Role: subhead. */
 h3, h4, h5, h6 {
   font-family: var(--font-subhead);
+  font-size: var(--size-subhead);
   font-weight: var(--weight-subhead);
   color: var(--color-subhead);
 }
 
-/* Role: UI — nav, buttons, form controls and their labels. */
-button, input, select, textarea, label {
+/* Role: UI — nav, buttons, form labels. Typed field text is lighter. */
+button, label {
   font-family: var(--font-ui);
   font-weight: var(--weight-ui);
+}
+
+input, select, textarea {
+  font-family: var(--font-ui);
+  font-weight: var(--weight-ui-input);
 }
 
 /* No bold cut is loaded; emphasis uses the subhead weight, never faux bold. */
@@ -60,16 +68,7 @@ b, strong {
 }
 
 h1 {
-  font-size: clamp(2.5rem, 1.2rem + 4.6vw, 4.25rem); /* 40–68px */
   letter-spacing: 0.01em;
-}
-
-h2 {
-  font-size: clamp(1.9rem, 1.1rem + 2.6vw, 2.6rem);
-}
-
-h3 {
-  font-size: var(--text-xl);
 }
 
 p {
@@ -103,9 +102,9 @@ img {
 /* Small-caps section marker — the site's one editorial device. */
 .label {
   font-family: var(--font-subhead);
-  font-size: var(--text-label);
+  font-size: var(--size-small);
   font-weight: var(--weight-subhead);
-  letter-spacing: 0.12em;
+  letter-spacing: var(--track-caps);
   text-transform: uppercase;
   color: var(--color-subhead);
   display: block;
@@ -148,9 +147,9 @@ main.offset-nav {
 .btn {
   display: inline-block;
   font-family: var(--font-ui);
-  font-size: var(--text-label);
+  font-size: var(--size-ui);
   font-weight: var(--weight-ui);
-  letter-spacing: 0.12em;
+  letter-spacing: var(--track-caps);
   text-transform: uppercase;
   color: var(--ink);
   background: transparent;
@@ -191,17 +190,11 @@ main.offset-nav {
 
 .card .card-title {
   font-family: var(--font-subhead);
-  font-size: var(--text-xl);
+  font-size: var(--size-subhead);
   font-weight: var(--weight-subhead);
   color: var(--color-subhead);
   line-height: 1.12;
   margin: 1.4rem 0 0.3rem;
-}
-
-.card .spec {
-  font-size: var(--text-sm);
-  color: var(--slate);
-  margin: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

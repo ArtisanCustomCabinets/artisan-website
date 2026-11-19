@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Reveal Cabinet Co — Brand Identity</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --walnut:#8A6240; --parchment:#F4F1EC; --ink:#1A1A1A; --stone:#CCCCCC; --slate:#666666;
     --maxw:1060px;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
-  body{background:var(--parchment);color:var(--ink);font-family:'Inter',sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  body{background:var(--parchment);color:var(--ink);font-family:'Inter',sans-serif;font-weight:300;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
   .eyebrow{font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--slate);font-weight:500;display:flex;align-items:center;gap:14px;}
   .eyebrow::after{content:"";height:1px;flex:1;background:var(--stone);}
@@ -24,11 +24,11 @@
   .hero img.logo{width:min(88vw,760px);opacity:0;transition:opacity 1.4s ease;}
   body.open .hero img.logo{opacity:1;}
   .hero-note{margin-top:auto;padding-top:64px;max-width:470px;color:var(--slate);font-size:14px;}
-  .hero-note strong{color:var(--ink);font-weight:600;}
+  .hero-note strong{color:var(--ink);font-weight:500;}
   @media (prefers-reduced-motion: reduce){.hero img.logo{transition:none;opacity:1;}}
 
   .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:44px;align-items:center;}
-  .story-copy h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:34px;line-height:1.2;margin-bottom:18px;}
+  .story-copy h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:34px;line-height:1.2;margin-bottom:18px;}
   .story-copy p{color:var(--slate);max-width:44ch;}
   .story-copy p + p{margin-top:14px;}
   .doors{display:flex;gap:6px;height:300px;background:var(--ink);padding:6px;}
@@ -51,12 +51,12 @@
 
   .rule-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;margin-top:44px;}
   .rule-card{border-top:2px solid var(--ink);padding-top:18px;}
-  .rule-card h3{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;margin-bottom:8px;}
+  .rule-card h3{font-family:'Inter',sans-serif;font-size:18px;font-weight:500;color:var(--walnut);margin-bottom:8px;}
   .rule-card p{color:var(--slate);font-size:14px;}
 
   .swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--stone);border:1px solid var(--stone);margin-top:44px;}
   .swatch{aspect-ratio:3/4.4;padding:16px 14px;display:flex;flex-direction:column;justify-content:flex-end;}
-  .swatch .nm{font-weight:600;font-size:13px;}
+  .swatch .nm{font-weight:500;font-size:13px;}
   .swatch .hx{font-size:11px;letter-spacing:0.08em;opacity:.75;}
   .swatch .role{font-size:10px;margin-top:6px;letter-spacing:.05em;opacity:.65;}
   .s-walnut{background:var(--walnut);color:var(--parchment);}
@@ -66,8 +66,12 @@
   .s-slate{background:var(--slate);color:var(--parchment);}
 
   .type-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:44px;}
-  .type-card .big{font-family:'Cormorant Garamond',serif;font-size:64px;font-weight:500;line-height:1.05;}
-  .type-card .big.inter{font-family:'Inter',sans-serif;font-size:44px;font-weight:500;letter-spacing:-0.01em;}
+  .type-card .big{font-family:'Cormorant Garamond',serif;font-size:64px;font-weight:300;line-height:1.05;}
+  .type-card .big.inter{font-family:'Inter',sans-serif;font-size:44px;font-weight:300;letter-spacing:-0.01em;}
+  .type-card .big.inter.medium{font-weight:500;}
+  .type-card .big.inter.walnut{color:var(--walnut);}
+  .type-grid .type-card{min-width:0;}
+  .type-scale{margin-top:44px;color:var(--slate);font-size:14px;max-width:70ch;}
   .type-card .meta{margin-top:14px;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--walnut);font-weight:500;}
   .type-card p{margin-top:10px;color:var(--slate);font-size:14px;max-width:40ch;}
 
@@ -76,7 +80,7 @@
   .bizcard{aspect-ratio:1.75/1;background:var(--parchment);border:1px solid var(--stone);box-shadow:0 18px 40px -22px rgba(26,26,26,.35);padding:26px 30px;display:flex;flex-direction:column;justify-content:space-between;}
   .bizcard img.logo{width:190px;}
   .bizcard .who{font-size:12px;line-height:1.5;}
-  .bizcard .who b{font-weight:600;display:block;}
+  .bizcard .who b{font-weight:500;display:block;}
   .bizcard .who span{color:var(--slate);}
   .bizcard .foot{display:flex;justify-content:space-between;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--slate);}
   .stamp-scene{aspect-ratio:1.75/1;background:var(--walnut);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;}
@@ -196,15 +200,27 @@
     <div class="type-grid">
       <div class="type-card">
         <div class="big">Cormorant Garamond</div>
-        <div class="meta">Display · Medium 500</div>
-        <p>The voice of the wordmark and headlines. Set with generous letterspacing, never bolded, never condensed.</p>
+        <div class="meta">Headlines · Light 300 · Ink</div>
+        <p>The voice of the wordmark and headlines. Set light, never bolded, never condensed.</p>
+      </div>
+      <div class="type-card">
+        <div class="big inter medium walnut">Inter</div>
+        <div class="meta">Subheaders · Medium 500 · Walnut</div>
+        <p>Subheaders, card titles, eyebrows, and wide-tracked caps labels. Walnut on Parchment; on a photo or dark field the color follows the field.</p>
       </div>
       <div class="type-card">
         <div class="big inter">Inter</div>
-        <div class="meta">Body &amp; utility · 400 / 500 / 600</div>
-        <p>Everything functional: body copy, specifications, labels, and the Cabinet Co descriptor in wide-tracked caps.</p>
+        <div class="meta">Body · Light 300 · Ink</div>
+        <p>Paragraphs, descriptions, specifications, and fine print.</p>
+      </div>
+      <div class="type-card">
+        <div class="big inter medium">Inter</div>
+        <div class="meta">UI · Medium 500</div>
+        <p>Navigation, buttons, and form labels. Text typed into form fields is Regular 400.</p>
       </div>
     </div>
+    <p class="type-scale">Sizes follow a golden-ratio scale from an 18px base (ratio 1.618): hero 76, headline 47, subheader 29, body 18. Phones drop one step: hero 47, headline 29, subheader 18, body 18. Small labels hold at a fixed 12px.</p>
+    <p class="type-scale" style="margin-top:14px;">Numbers are always Cormorant Garamond lining figures, one step bolder than the text around them: Medium 500 in body text, SemiBold 600 in subheaders, Regular 400 in headlines. Navigation, buttons, and form fields stay pure Inter.</p>
   </div>
 </section>
 
@@ -248,7 +264,7 @@
 
 <footer>
   <div class="wrap">
-    <span>Reveal Cabinet Co · Brand Identity v1.1</span>
+    <span>Reveal Cabinet Co · Brand Identity v1.2</span>
     <span>Pending trademark clearance · Not for production</span>
   </div>
 </footer>

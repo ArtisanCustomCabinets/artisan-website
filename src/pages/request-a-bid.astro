@@ -178,7 +178,7 @@ import { SITE } from '../config';
 
   label {
     display: block;
-    font-size: var(--text-sm);
+    font-size: var(--size-ui-label);
     margin-bottom: 0.6rem;
   }
 
@@ -189,13 +189,13 @@ import { SITE } from '../config';
 
   .hint {
     font-family: var(--font-body);
+    font-size: var(--size-small);
     font-weight: var(--weight-body);
     color: var(--slate);
     margin-left: 0.5rem;
   }
 
   .file-hint {
-    font-size: var(--text-sm);
     margin: 0.6rem 0 0;
   }
 
@@ -203,7 +203,7 @@ import { SITE } from '../config';
   textarea,
   select {
     width: 100%;
-    font-size: var(--text-body);
+    font-size: var(--size-ui-input);
     color: var(--ink);
     background: var(--parchment);
     border: 1px solid var(--stone);
@@ -238,7 +238,7 @@ import { SITE } from '../config';
   input[type='file'] {
     margin-top: 0.75rem;
     padding: 0.85rem 1rem;
-    font-size: var(--text-sm);
+    font-size: var(--size-ui-label);
     color: var(--slate);
   }
 
@@ -257,7 +257,6 @@ import { SITE } from '../config';
   }
 
   .form-error {
-    font-size: var(--text-sm);
     color: var(--ink);
     border-left: 2px solid var(--walnut);
     padding-left: 1rem;
@@ -270,13 +269,12 @@ import { SITE } from '../config';
 
   .direct p {
     margin: 2rem 0 0;
-    font-size: var(--text-sm);
     line-height: 2;
   }
 
   .form-success .success-line {
     font-family: var(--font-headline);
-    font-size: var(--text-3xl);
+    font-size: var(--size-headline);
     font-weight: var(--weight-headline);
     margin-bottom: 0.5rem;
   }

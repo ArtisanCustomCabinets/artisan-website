@@ -5,6 +5,8 @@ import '@fontsource/inter/300.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '../styles/global.css';
+import tokensCss from '../styles/tokens.css?raw';
+import { existsSync } from 'node:fs';
 
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
@@ -74,6 +76,44 @@ function preloadFor(path: string): { srcset: string; href: string } {
   };
 }
 
+// ---- Composite numeral faces -------------------------------------------
+// Digits and $ render in Cormorant Garamond inside body, subhead, and
+// headline text. @font-face can't read CSS variables, so the rules are
+// built here from the tokens in styles/tokens.css: each role's text weight
+// maps to that role's (heavier) digit weight.
+function token(name: string): string {
+  const m = tokensCss.match(new RegExp(`--${name}:\\s*([^;]+);`));
+  if (!m) throw new Error(`tokens.css is missing --${name}`);
+  return m[1].trim();
+}
+
+function numeralFile(weight: string): string {
+  const file = `fonts/cormorant-garamond-numerals-${weight}.woff2`;
+  if (!existsSync(new URL(`../../public/${file}`, import.meta.url))) {
+    throw new Error(`No digit file for Cormorant Garamond ${weight} (public/${file}). Available: 300–700.`);
+  }
+  return `/${file}`;
+}
+
+const NUM_RANGE = 'U+0030-0039, U+0024'; // 0–9 and $
+const adjust = parseFloat(token('num-size-adjust')) / 100;
+// Inter's own line metrics, so swapping digit faces never moves a line.
+const INTER_ASCENT = 96.875;
+const INTER_DESCENT = 24.12;
+
+function numeralFace(family: string, textWeight: string, digitWeight: string, sized: boolean): string {
+  const metrics = sized
+    ? `size-adjust:${(adjust * 100).toFixed(1)}%;ascent-override:${(INTER_ASCENT / adjust).toFixed(2)}%;descent-override:${(INTER_DESCENT / adjust).toFixed(2)}%;line-gap-override:0%;`
+    : '';
+  return `@font-face{font-family:'${family}';font-style:normal;font-weight:${textWeight};font-display:swap;src:url('${numeralFile(digitWeight)}') format('woff2');unicode-range:${NUM_RANGE};${metrics}}`;
+}
+
+const numeralCss = [
+  numeralFace('Reveal Numerals', token('weight-body'), token('weight-num-body'), true),
+  numeralFace('Reveal Numerals', token('weight-subhead'), token('weight-num-subhead'), true),
+  numeralFace('Reveal Headline Numerals', token('weight-headline'), token('weight-num-headline'), false),
+].join('');
+
 const preload = preloadImage ? preloadFor(preloadImage) : undefined;
 const preloadMobile = preloadImageMobile ? preloadFor(preloadImageMobile) : undefined;
 ---
@@ -132,6 +172,8 @@ const preloadMobile = preloadImageMobile ? preloadFor(preloadImageMobile) : unde
         fetchpriority="high"
       />
     )}
+
+    <style is:inline set:html={numeralCss}></style>
 
     <script type="application/ld+json" set:html={JSON.stringify(localBusiness)} />
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}

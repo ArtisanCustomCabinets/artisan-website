@@ -16,20 +16,20 @@ import team from '../../content/team.json';
       <h1 class="goal">We make homes more beautiful for the people living in them, and simplify the process for the contractors who build them.</h1>
 
       <div class="flow-block">
-        <h2 class="subheading">We do that by requiring the following three approvals before any lead times begin.</h2>
+        <p class="intro">We do that by requiring the following three approvals before any lead times begin.</p>
         <ol class="approvals">
           <li>
             <span class="approval-num" aria-hidden="true">01</span>
             <span>
               An approved color sample.
-              <small class="approval-sub muted">Your client signs off on the physical sample — finish arguments end before they start.</small>
+              <small class="approval-sub">Your client signs off on the physical sample — finish arguments end before they start.</small>
             </span>
           </li>
           <li>
             <span class="approval-num" aria-hidden="true">02</span>
             <span>
               Signed shop drawings.
-              <small class="approval-sub muted">Redlines resolved before anything is cut.</small>
+              <small class="approval-sub">Redlines resolved before anything is cut.</small>
             </span>
           </li>
           <li>
@@ -40,7 +40,7 @@ import team from '../../content/team.json';
       </div>
 
       <div class="flow-block">
-        <h2 class="subheading">A project with all three approvals guarantees an on schedule delivery every time. Our team will work with you to set the install date. Below are our standard timelines.</h2>
+        <p class="intro">A project with all three approvals guarantees an on schedule delivery every time. Our team will work with you to set the install date. Below are our standard timelines.</p>
         <table class="lead-times">
           <caption class="visually-hidden">Standard timelines by project size</caption>
           <tbody>
@@ -58,7 +58,7 @@ import team from '../../content/team.json';
             </tr>
           </tbody>
         </table>
-        <p class="note muted">Note* Delivery dates can vary based on project complexity, material lead times, and schedule capacity. Our team will communicate if the lead time is different than stated above.</p>
+        <p class="note">Note* Delivery dates can vary based on project complexity, material lead times, and schedule capacity. Our team will communicate if the lead time is different than stated above.</p>
       </div>
 
       <div class="process-block">
@@ -83,16 +83,14 @@ import team from '../../content/team.json';
 </Base>
 
 <style>
-  /* Two-tier flow: the goal heading leads the page, subheadings sit clearly
-     under it and clearly above body — generous space between blocks,
-     tighter within. Section rhythm lives in ONE variable: adjust
-     --section-gap and the whole page follows. */
+  /* The goal headline leads the page; everything under it is body copy
+     — generous space between blocks, tighter within. Section rhythm lives
+     in ONE variable: adjust --section-gap and the whole page follows. */
   .section {
     --section-gap: calc(var(--space-section) * 0.67);
   }
 
   .goal {
-    font-size: clamp(2.1rem, 1.3rem + 2.6vw, 3.2rem);
     line-height: 1.18;
     max-width: 24em;
     margin-bottom: var(--section-gap);
@@ -103,9 +101,7 @@ import team from '../../content/team.json';
     margin-bottom: var(--section-gap);
   }
 
-  .subheading {
-    font-size: clamp(1.45rem, 0.95rem + 1.6vw, 2.05rem);
-    line-height: 1.3;
+  .intro {
     margin: 0 0 2rem;
   }
 
@@ -122,7 +118,7 @@ import team from '../../content/team.json';
     padding: 1.4rem 0;
     border-top: 1px solid var(--stone);
     font-family: var(--font-headline);
-    font-size: var(--text-xl);
+    font-size: var(--size-headline-minor);
     font-weight: var(--weight-headline);
   }
 
@@ -132,16 +128,16 @@ import team from '../../content/team.json';
 
   .approval-num {
     font-family: var(--font-subhead);
-    font-size: var(--text-label);
+    font-size: var(--size-small);
     font-weight: var(--weight-subhead);
-    letter-spacing: 0.12em;
+    letter-spacing: var(--track-caps);
     color: var(--color-subhead);
   }
 
   .approval-sub {
     display: block;
     font-family: var(--font-body);
-    font-size: var(--text-sm);
+    font-size: var(--size-body);
     font-weight: var(--weight-body);
     line-height: 1.6;
     margin-top: 0.4rem;
@@ -151,6 +147,7 @@ import team from '../../content/team.json';
     width: 100%;
     max-width: 34rem;
     border-collapse: collapse;
+    font-variant-numeric: lining-nums tabular-nums; /* columns align */
     margin-bottom: 2rem;
   }
 
@@ -164,23 +161,21 @@ import team from '../../content/team.json';
 
   .lead-times th {
     text-align: left;
-    font-family: var(--font-headline);
-    font-size: var(--text-xl);
-    font-weight: var(--weight-headline);
+    font-family: var(--font-subhead);
+    font-size: var(--size-subhead);
+    font-weight: var(--weight-subhead);
+    color: var(--color-subhead);
     padding: 1.4rem 0;
   }
 
   .lead-times td {
     text-align: right;
-    font-size: var(--text-sm);
-    color: var(--slate);
-    letter-spacing: 0.04em;
+    font-size: var(--size-body);
     padding: 1.4rem 0;
     white-space: nowrap;
   }
 
   .note {
-    font-size: var(--text-sm);
     margin: 0;
   }
 
@@ -204,14 +199,13 @@ import team from '../../content/team.json';
 
   .member-name {
     font-family: var(--font-subhead);
-    font-size: var(--text-lg);
+    font-size: var(--size-subhead);
     font-weight: var(--weight-subhead);
     color: var(--color-subhead);
     margin: 1.1rem 0 0.15rem;
   }
 
   .member-title {
-    font-size: var(--text-sm);
     margin: 0;
   }
 </style>
