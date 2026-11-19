@@ -179,7 +179,6 @@ import { SITE } from '../config';
   label {
     display: block;
     font-size: var(--text-sm);
-    font-weight: 500;
     margin-bottom: 0.6rem;
   }
 
@@ -189,7 +188,8 @@ import { SITE } from '../config';
   }
 
   .hint {
-    font-weight: 400;
+    font-family: var(--font-body);
+    font-weight: var(--weight-body);
     color: var(--slate);
     margin-left: 0.5rem;
   }
@@ -203,7 +203,7 @@ import { SITE } from '../config';
   textarea,
   select {
     width: 100%;
-    font: 400 var(--text-body) var(--font-body);
+    font-size: var(--text-body);
     color: var(--ink);
     background: var(--parchment);
     border: 1px solid var(--stone);
@@ -275,9 +275,9 @@ import { SITE } from '../config';
   }
 
   .form-success .success-line {
-    font-family: var(--font-display);
+    font-family: var(--font-headline);
     font-size: var(--text-3xl);
-    font-weight: var(--weight-display);
+    font-weight: var(--weight-headline);
     margin-bottom: 0.5rem;
   }
 </style>

@@ -23,18 +23,40 @@ body {
   color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--text-body);
-  font-weight: 400;
+  font-weight: var(--weight-body);
   line-height: 1.65;
 }
 
 /* ---- Type ---- */
 
-h1, h2, h3 {
-  font-family: var(--font-display);
-  font-weight: var(--weight-display);
+h1, h2, h3, h4, h5, h6 {
   line-height: 1.12;
   margin: 0 0 0.6em;
   text-wrap: balance;
+}
+
+/* Role: headline. */
+h1, h2 {
+  font-family: var(--font-headline);
+  font-weight: var(--weight-headline);
+}
+
+/* Role: subhead. */
+h3, h4, h5, h6 {
+  font-family: var(--font-subhead);
+  font-weight: var(--weight-subhead);
+  color: var(--color-subhead);
+}
+
+/* Role: UI — nav, buttons, form controls and their labels. */
+button, input, select, textarea, label {
+  font-family: var(--font-ui);
+  font-weight: var(--weight-ui);
+}
+
+/* No bold cut is loaded; emphasis uses the subhead weight, never faux bold. */
+b, strong {
+  font-weight: var(--weight-subhead);
 }
 
 h1 {
@@ -80,12 +102,12 @@ img {
 
 /* Small-caps section marker — the site's one editorial device. */
 .label {
-  font-family: var(--font-body);
+  font-family: var(--font-subhead);
   font-size: var(--text-label);
-  font-weight: 500;
+  font-weight: var(--weight-subhead);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--walnut);
+  color: var(--color-subhead);
   display: block;
   margin: 0 0 1.75rem;
 }
@@ -125,9 +147,9 @@ main.offset-nav {
 
 .btn {
   display: inline-block;
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   font-size: var(--text-label);
-  font-weight: 500;
+  font-weight: var(--weight-ui);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink);
@@ -168,9 +190,10 @@ main.offset-nav {
 }
 
 .card .card-title {
-  font-family: var(--font-display);
+  font-family: var(--font-subhead);
   font-size: var(--text-xl);
-  font-weight: var(--weight-display);
+  font-weight: var(--weight-subhead);
+  color: var(--color-subhead);
   line-height: 1.12;
   margin: 1.4rem 0 0.3rem;
 }

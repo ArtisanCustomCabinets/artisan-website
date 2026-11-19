@@ -14,12 +14,26 @@
   --stone: #CCCCCC;
   --slate: #666666;
 
-  /* Type. Cormorant Garamond is the display voice — medium 500,
-     never bolded, never condensed. Inter carries everything
-     functional at 400/500/600. */
-  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  /* Type roles (Luke, 2026-11-19 — supersedes the weights in the brand
+     identity doc). The roles live HERE and nowhere else: every page and
+     component reads these tokens, never a literal face or weight.
+       headline — h1, h2, hero line, page/section titles, display-size lines
+       subhead  — h3–h6, letter-spaced labels, eyebrows, card titles;
+                  always --color-subhead (Walnut)
+       body     — paragraphs, descriptions, bios, footer, helper text
+       ui       — nav, buttons, form inputs, form labels (Light is too
+                  thin to read at small UI sizes)
+     Only these weights are loaded (see layouts/Base.astro):
+     Cormorant Garamond 300; Inter 300, 400, 500. */
+  --font-headline: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --weight-headline: 300;
+  --font-subhead: 'Inter', system-ui, -apple-system, sans-serif;
+  --weight-subhead: 500;
+  --color-subhead: var(--walnut); /* subheaders on parchment; 4.78:1 */
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;
-  --weight-display: 500;
+  --weight-body: 300;
+  --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+  --weight-ui: 400;
   --track-caps: 0.12em; /* wide-tracked caps for labels and buttons */
 
   /* Modular scale, ~1.25 from 17px body */
