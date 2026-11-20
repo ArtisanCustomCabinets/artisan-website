@@ -108,10 +108,21 @@ function numeralFace(family: string, textWeight: string, digitWeight: string, si
   return `@font-face{font-family:'${family}';font-style:normal;font-weight:${textWeight};font-display:swap;src:url('${numeralFile(digitWeight)}') format('woff2');unicode-range:${NUM_RANGE};${metrics}}`;
 }
 
+// Letters in the subhead numeral face, for a word that must match the
+// digits beside it (--font-num-word). Same weight token, same size-adjust.
+function wordFace(weight: string): string {
+  const file = `fonts/cormorant-garamond-letters-${weight}.woff2`;
+  if (!existsSync(new URL(`../../public/${file}`, import.meta.url))) {
+    throw new Error(`No letters file for Cormorant Garamond ${weight} (public/${file}). Available: 300–700.`);
+  }
+  return `@font-face{font-family:'Reveal Numeral Word';font-style:normal;font-weight:${weight};font-display:swap;src:url('/${file}') format('woff2');unicode-range:U+0041-005A, U+0061-007A;size-adjust:${(adjust * 100).toFixed(1)}%;ascent-override:${(INTER_ASCENT / adjust).toFixed(2)}%;descent-override:${(INTER_DESCENT / adjust).toFixed(2)}%;line-gap-override:0%;}`;
+}
+
 const numeralCss = [
   numeralFace('Reveal Numerals', token('weight-body'), token('weight-num-body'), true),
   numeralFace('Reveal Numerals', token('weight-subhead'), token('weight-num-subhead'), true),
   numeralFace('Reveal Headline Numerals', token('weight-headline'), token('weight-num-headline'), false),
+  wordFace(token('weight-num-subhead')),
 ].join('');
 
 const preload = preloadImage ? preloadFor(preloadImage) : undefined;

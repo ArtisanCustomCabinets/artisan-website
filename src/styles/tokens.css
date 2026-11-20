@@ -40,6 +40,9 @@
   --weight-num-body: 500;      /* digits inside Inter Light body text */
   --weight-num-subhead: 600;   /* digits inside Inter Medium subheaders */
   --weight-num-headline: 400;  /* digits inside Cormorant Light headlines */
+  /* A word set to match the subhead digits beside it ("Under $50K"):
+     same face, same --weight-num-subhead, same size-adjust. Letters only. */
+  --font-num-word: 'Reveal Numeral Word', 'Reveal Numerals', 'Inter', system-ui, -apple-system, sans-serif;
   --num-size-adjust: 116%;     /* lifts Garamond lining figures to Inter's figure height */
   --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
   --weight-ui: 500;

@@ -45,7 +45,7 @@ import team from '../../content/team.json';
           <caption class="visually-hidden">Standard timelines by project size</caption>
           <tbody>
             <tr>
-              <th scope="row">Under $50K</th>
+              <th scope="row"><span class="num-word">Under</span> $50K</th>
               <td>5–7 weeks</td>
             </tr>
             <tr>
@@ -166,6 +166,12 @@ import team from '../../content/team.json';
     font-weight: var(--weight-subhead);
     color: var(--color-subhead);
     padding: 1.4rem 0;
+  }
+
+  /* "Under" matches the numerals beside it. */
+  .lead-times .num-word {
+    font-family: var(--font-num-word);
+    font-weight: var(--weight-num-subhead);
   }
 
   .lead-times td {
