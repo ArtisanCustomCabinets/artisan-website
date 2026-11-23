@@ -42,7 +42,7 @@ import team from '../../content/team.json';
         </ol>
       </div>
 
-      <div class="flow-block">
+      <div class="flow-block flow-block-last">
         <p class="intro intro-timelines">A project with all three approvals guarantees an on schedule delivery every time. Our team will work with you to set the install date. Below are our standard timelines.</p>
         <table class="lead-times">
           <caption class="visually-hidden">Standard timelines by project size</caption>
@@ -108,6 +108,11 @@ import team from '../../content/team.json';
   .flow-block {
     max-width: var(--measure);
     margin: 0 auto var(--section-gap);
+  }
+
+  /* The team starts a full section gap below the delivery note. */
+  .flow-block-last {
+    margin-bottom: var(--space-section);
   }
 
   .intro {
