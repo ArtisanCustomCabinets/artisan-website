@@ -127,6 +127,21 @@ img {
   padding-block: var(--space-section);
 }
 
+/* Inner pages (Gallery, Our Process, Products, Request a Bid): the first
+   section sits closer to the nav, and the content column is as wide as its
+   widest block and centered in the page. Text stays left-aligned inside the
+   column. The home page does not use this class. */
+.section-page {
+  padding-top: var(--space-gutter);
+}
+
+@media (min-width: 768px) {
+  .section-page > .container {
+    width: fit-content;
+    max-width: var(--content-max);
+  }
+}
+
 .hairline {
   border: 0;
   border-top: 1px solid var(--stone);

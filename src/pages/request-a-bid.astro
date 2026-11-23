@@ -7,7 +7,7 @@ import { SITE } from '../config';
   title="Request a Bid — Reveal Cabinet Co | Phoenix, AZ"
   description="Request a custom cabinetry bid — Reveal Cabinet Co, Phoenix, Arizona."
 >
-  <section class="section">
+  <section class="section section-page">
     <div class="container">
       <div class="form-col">
         <span class="label">Request a Bid</span>
@@ -168,8 +168,11 @@ import { SITE } from '../config';
     padding-bottom: 3.5rem;
   }
 
+  /* A set width (not just a cap) so the centered page column keeps the
+     form at 40rem instead of shrinking to its shortest content. */
   .form-col {
-    max-width: 40rem;
+    width: 40rem;
+    max-width: 100%;
   }
 
   .field {
