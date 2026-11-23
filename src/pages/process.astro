@@ -61,7 +61,7 @@ import team from '../../content/team.json';
             </tr>
           </tbody>
         </table>
-        <p class="note">Note* Delivery dates can vary based on project complexity, material lead times, and schedule capacity. Our team will communicate if the lead time is different than stated above.</p>
+        <p class="note"><span class="note-label">Note</span> Delivery dates can vary based on project complexity, material lead times, and schedule capacity. Our team will communicate if the lead time is different than stated above.</p>
       </div>
 
       <div class="process-block">
@@ -192,8 +192,19 @@ import team from '../../content/team.json';
     white-space: nowrap;
   }
 
+  /* Small body text, led by a Walnut caps label on the same baseline. */
   .note {
     margin: 0;
+    font-size: var(--size-ui-label);
+  }
+
+  .note-label {
+    font-family: var(--font-subhead);
+    font-size: var(--size-body);
+    font-weight: var(--weight-subhead);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+    color: var(--color-subhead);
   }
 
   .process-block {
