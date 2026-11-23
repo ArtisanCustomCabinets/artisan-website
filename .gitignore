@@ -5,3 +5,4 @@ dist/
 src/data/image-manifest.json
 
 .vercel
+automation/
