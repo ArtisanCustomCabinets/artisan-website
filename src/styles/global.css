@@ -188,11 +188,8 @@ main.offset-nav {
   object-fit: cover;
 }
 
+/* Type comes from .label (small caps); this only sets the spacing under the photo. */
 .card .card-title {
-  font-family: var(--font-subhead);
-  font-size: var(--size-subhead);
-  font-weight: var(--weight-subhead);
-  color: var(--color-subhead);
   line-height: 1.12;
   margin: 1.4rem 0 0.3rem;
 }
