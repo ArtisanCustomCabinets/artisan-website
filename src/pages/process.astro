@@ -93,19 +93,26 @@ import team from '../../content/team.json';
     --section-gap: calc(var(--space-section) * 0.67);
   }
 
+  /* Centered page (Erica, Nov 23). Blocks are centered in the column;
+     the listed text is centered; the approvals list and the timelines
+     table keep their left/right inner layout and share one width (the
+     .flow-block, max --measure). Page-scoped: other inner pages keep
+     their left-aligned text. */
   .goal {
     line-height: 1.18;
     max-width: 24em;
-    margin-bottom: var(--section-gap);
+    margin: 0 auto var(--section-gap);
+    text-align: center;
   }
 
   .flow-block {
     max-width: var(--measure);
-    margin-bottom: var(--section-gap);
+    margin: 0 auto var(--section-gap);
   }
 
   .intro {
     margin: 0 0 2rem;
+    text-align: center;
   }
 
   /* "A project with all three approvals..." sits evenly between step 03
@@ -161,8 +168,7 @@ import team from '../../content/team.json';
   }
 
   .lead-times {
-    width: 100%;
-    max-width: 34rem;
+    width: 100%; /* same width as the approvals list */
     border-collapse: collapse;
     font-variant-numeric: lining-nums tabular-nums; /* columns align */
     margin-bottom: var(--section-gap); /* the note sits a --section-gap below */
@@ -203,6 +209,7 @@ import team from '../../content/team.json';
   .note {
     margin: 0;
     font-size: var(--size-ui-label);
+    text-align: center;
   }
 
   .note-label {
@@ -216,13 +223,22 @@ import team from '../../content/team.json';
 
   .process-block {
     max-width: var(--measure);
-    margin-bottom: 0;
+    margin: 0 auto;
+  }
+
+  .process-block .label {
+    text-align: center;
   }
 
   .team-grid {
     display: grid;
     grid-template-columns: 1fr;
+    justify-content: center;
     gap: 2.5rem;
+  }
+
+  .member {
+    text-align: center;
   }
 
   @media (min-width: 900px) {
