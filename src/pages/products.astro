@@ -84,6 +84,12 @@ import profiles from '../../content/profiles.json';
     }
   }
 
+  /* Tile names keep the .label look, but digits ("Profile 01") match the
+     letters: Inter's own figures from the numerals setup in tokens.css. */
+  .tile-name {
+    font-family: var(--font-text);
+  }
+
   .color-block {
     max-width: var(--measure);
     margin: 0 0 1.5rem;
