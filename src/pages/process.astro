@@ -43,7 +43,7 @@ import team from '../../content/team.json';
       </div>
 
       <div class="flow-block">
-        <p class="intro">A project with all three approvals guarantees an on schedule delivery every time. Our team will work with you to set the install date. Below are our standard timelines.</p>
+        <p class="intro intro-timelines">A project with all three approvals guarantees an on schedule delivery every time. Our team will work with you to set the install date. Below are our standard timelines.</p>
         <table class="lead-times">
           <caption class="visually-hidden">Standard timelines by project size</caption>
           <tbody>
@@ -108,6 +108,12 @@ import team from '../../content/team.json';
     margin: 0 0 2rem;
   }
 
+  /* "A project with all three approvals..." sits evenly between step 03
+     and the timelines table: the same --section-gap above and below. */
+  .intro-timelines {
+    margin-bottom: var(--section-gap);
+  }
+
   .approvals {
     list-style: none;
     margin: 0;
@@ -159,7 +165,7 @@ import team from '../../content/team.json';
     max-width: 34rem;
     border-collapse: collapse;
     font-variant-numeric: lining-nums tabular-nums; /* columns align */
-    margin-bottom: 2rem;
+    margin-bottom: var(--section-gap); /* the note sits a --section-gap below */
   }
 
   .lead-times tr {
