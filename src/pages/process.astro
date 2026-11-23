@@ -212,7 +212,7 @@ import team from '../../content/team.json';
 
   /* Small body text, led by a Walnut caps label on the same baseline. */
   .note {
-    margin: 0;
+    margin: 0 auto; /* its --measure is narrower at this size; center it */
     font-size: var(--size-ui-label);
     text-align: center;
   }
@@ -248,7 +248,7 @@ import team from '../../content/team.json';
 
   @media (min-width: 900px) {
     .team-grid {
-      grid-template-columns: repeat(auto-fill, 280px);
+      grid-template-columns: repeat(auto-fit, 280px); /* empty tracks collapse, so the photos center */
       gap: 3rem;
     }
   }
