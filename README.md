@@ -19,6 +19,18 @@ master logo **`brand/reveal-logo.png`**. Site-wide design tokens (palette,
 faces, weights, tracking) live in one file: **`src/styles/tokens.css`** —
 change brand values there and nowhere else.
 
+### Type roles
+
+- **Headline**: Cormorant Garamond Light 300. h1, h2, the hero line, page titles.
+- **Subheader**: Inter Medium 500. h3 to h6, card titles, eyebrows, caps labels.
+  Subheaders can be Ink or Walnut. Walnut is the default (`--color-subhead`);
+  Ink (`--ink`) is allowed where a page calls for it, such as the section
+  titles on Products.
+- **Body**: Inter Light 300. Paragraphs, descriptions, bios, footer, helper text.
+- **UI**: Inter Medium 500. Navigation, buttons, form labels; typed field text is Regular 400.
+
+The faces, weights and sizes for each role live in `src/styles/tokens.css`.
+
 ### Numerals
 
 Numbers, `$` and `%` inside running body text (paragraphs, the line under
