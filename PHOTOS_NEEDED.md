@@ -2,7 +2,7 @@
 
 **2026-08-13: the purchased photography is IN.** Both hero slots and all
 three gallery categories now carry real photos. What remains below is the
-/products/ tile shoot (door profiles + cabinet styles), Luke's portrait,
+/products/ cabinet styles shoot, Luke's portrait,
 and optional gallery fill — the galleries hold any number of photos, so
 more shots are always a file drop + one content line each.
 
@@ -34,7 +34,7 @@ preferred, no people or client-identifying items in project frames
 | Functional Spaces 03 | `public/gallery/functional-spaces/03.jpg` | #3 Functional |
 | Functional Spaces 04 | `public/gallery/functional-spaces/04.jpg` | #83 Functional |
 
-## STILL NEEDED — /products/ tiles (9 shots)
+## STILL NEEDED — /products/ tiles (2 shots)
 
 **Cabinet styles** (`public/images/styles/`) — square 1:1, minimum
 1200×1200, the two tiles sit side by side and should match in lighting
@@ -44,21 +44,6 @@ and framing:
 |---|------|------|
 | 1 | `public/images/styles/full-access.jpg` | Full Access Cabinetry |
 | 2 | `public/images/styles/integrated-pull.jpg` | Integrated Pull Full Access Cabinetry |
-
-**Door profiles** (`public/images/profiles/`) — Luke's light-box door
-sample shoot. **Square 1:1, minimum 1200×1200, consistent lighting and
-framing across all seven** — the tiles sit in one grid and read as a set.
-Same door position, same distance, same light.
-
-| # | File | Tile |
-|---|------|------|
-| 3 | `public/images/profiles/profile-01.jpg` | Profile 01 (rename in `content/profiles.json` when real names land) |
-| 4 | `public/images/profiles/profile-02.jpg` | Profile 02 |
-| 5 | `public/images/profiles/profile-03.jpg` | Profile 03 |
-| 6 | `public/images/profiles/profile-04.jpg` | Profile 04 |
-| 7 | `public/images/profiles/profile-05.jpg` | Profile 05 |
-| 8 | `public/images/profiles/profile-06.jpg` | Profile 06 |
-| 9 | `public/images/profiles/profile-07.jpg` | Profile 07 |
 
 ## STILL NEEDED — team portrait (1 shot)
 

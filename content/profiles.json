@@ -1,9 +1,9 @@
 [
-  { "name": "Profile 01", "file": "profile-01.jpg" },
-  { "name": "Profile 02", "file": "profile-02.jpg" },
-  { "name": "Profile 03", "file": "profile-03.jpg" },
-  { "name": "Profile 04", "file": "profile-04.jpg" },
-  { "name": "Profile 05", "file": "profile-05.jpg" },
-  { "name": "Profile 06", "file": "profile-06.jpg" },
-  { "name": "Profile 07", "file": "profile-07.jpg" }
+  { "name": "Flat Face", "file": "flat-face.jpg" },
+  { "name": "Shaker", "file": "shaker.jpg" },
+  { "name": "Slim Shaker", "file": "slim-shaker.jpg" },
+  { "name": "Chamfered Micro Shaker", "file": "chamfered-micro-shaker.jpg" },
+  { "name": "Shaker with Trim", "file": "shaker-with-trim.jpg" },
+  { "name": "Reed", "file": "reed.jpg" },
+  { "name": "Reed Trim Shaker", "file": "reed-trim-shaker.jpg" }
 ]
