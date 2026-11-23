@@ -23,14 +23,6 @@ const links = [
         width="540"
         height="134"
       />
-      <img
-        class="logo-light"
-        src="/brand/logo-header-light.png"
-        alt=""
-        width="540"
-        height="134"
-        aria-hidden="true"
-      />
     </a>
     <nav aria-label="Primary">
       <ul class="nav-links">
@@ -88,10 +80,6 @@ const links = [
     height: auto;
   }
 
-  .wordmark .logo-light {
-    display: none;
-  }
-
   .nav-links {
     display: flex;
     gap: 1.9rem;
@@ -126,30 +114,11 @@ const links = [
     cursor: pointer;
   }
 
-  /* Transparent over the hero; parchment once scrolled. */
+  /* Transparent over the hero; parchment once scrolled. The logo, links
+     and Menu button keep their dark (Ink) look either way. */
   .nav-overlay:not(.scrolled) {
     background: transparent;
     border-bottom-color: transparent;
-  }
-
-  .nav-overlay:not(.scrolled) .nav-links a,
-  .nav-overlay:not(.scrolled) .menu-toggle {
-    color: var(--parchment);
-  }
-
-  .nav-overlay:not(.scrolled) .logo-dark {
-    display: none;
-  }
-
-  .nav-overlay:not(.scrolled) .logo-light {
-    display: block;
-  }
-
-  .nav-overlay:not(.scrolled) .nav-links a:hover {
-    color: var(--parchment);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.35em;
   }
 
   .mobile-menu[hidden] {
