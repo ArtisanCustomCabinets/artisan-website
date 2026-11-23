@@ -114,10 +114,15 @@ import team from '../../content/team.json';
     padding: 0;
   }
 
+  /* The number sits in a box exactly one title line tall, centered in it,
+     so it stays level with the first line when a title wraps.
+     --approval-leading ties the two together. */
   .approvals li {
+    --approval-leading: 1.65;
     display: flex;
-    align-items: baseline;
+    align-items: flex-start;
     gap: 1.5rem;
+    line-height: var(--approval-leading);
     padding: 1.4rem 0;
     border-top: 1px solid var(--stone);
     font-family: var(--font-headline);
@@ -130,11 +135,13 @@ import team from '../../content/team.json';
   }
 
   .approval-num {
+    flex-shrink: 0;
     font-family: var(--font-subhead);
-    font-size: var(--size-small);
+    font-size: var(--size-body);
     font-weight: var(--weight-subhead);
     letter-spacing: var(--track-caps);
     color: var(--color-subhead);
+    line-height: calc(var(--size-headline-minor) * var(--approval-leading));
   }
 
   .approval-sub {
@@ -143,6 +150,7 @@ import team from '../../content/team.json';
     font-size: var(--size-body);
     font-weight: var(--weight-body);
     line-height: 1.6;
+    color: var(--slate);
     margin-top: 0.4rem;
   }
 
