@@ -2,7 +2,8 @@
 /**
  * Responsive <picture> backed by the build-time image manifest
  * (scripts/optimize-images.mjs): avif + webp sources with a jpg
- * fallback, explicit width/height from the original file.
+ * fallback (png for transparent originals, manifest "alpha": true),
+ * explicit width/height from the original file.
  *
  * Art direction: pass `mobileSrc` to serve a different image below
  * the breakpoint (e.g. the portrait hero crop on phones).
@@ -31,7 +32,10 @@ const {
 
 export const MOBILE_MEDIA = '(max-width: 700px)';
 
-type Entry = { width: number; height: number; widths: number[] };
+type Entry = { width: number; height: number; widths: number[]; alpha?: boolean };
+// Fallback format: jpg, or png when the original is transparent.
+const fallbackExt = (e: Entry) => (e.alpha ? 'png' : 'jpg');
+const fallbackType = (e: Entry) => (e.alpha ? 'image/png' : 'image/jpeg');
 const entry = (manifest as Record<string, Entry>)[src];
 if (!entry) {
   throw new Error(`Pic: "${src}" not in image manifest — run \`npm run images\`.`);
@@ -47,7 +51,7 @@ const srcsetFor = (path: string, e: Entry, ext: string) => {
 };
 const base = src.replace(/\.(jpe?g|png)$/i, '');
 const srcset = (ext: string) => srcsetFor(src, entry, ext);
-const fallback = `${base}.w${entry.widths[entry.widths.length - 1]}.jpg`;
+const fallback = `${base}.w${entry.widths[entry.widths.length - 1]}.${fallbackExt(entry)}`;
 ---
 
 <picture>
@@ -55,14 +59,14 @@ const fallback = `${base}.w${entry.widths[entry.widths.length - 1]}.jpg`;
     <>
       <source media={MOBILE_MEDIA} type="image/avif" srcset={srcsetFor(mobileSrc, mEntry, 'avif')} sizes={sizes} />
       <source media={MOBILE_MEDIA} type="image/webp" srcset={srcsetFor(mobileSrc, mEntry, 'webp')} sizes={sizes} />
-      <source media={MOBILE_MEDIA} type="image/jpeg" srcset={srcsetFor(mobileSrc, mEntry, 'jpg')} sizes={sizes} />
+      <source media={MOBILE_MEDIA} type={fallbackType(mEntry)} srcset={srcsetFor(mobileSrc, mEntry, fallbackExt(mEntry))} sizes={sizes} />
     </>
   )}
   <source type="image/avif" srcset={srcset('avif')} sizes={sizes} />
   <source type="image/webp" srcset={srcset('webp')} sizes={sizes} />
   <img
     src={fallback}
-    srcset={srcset('jpg')}
+    srcset={srcset(fallbackExt(entry))}
     sizes={sizes}
     width={entry.width}
     height={entry.height}

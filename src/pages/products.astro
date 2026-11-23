@@ -34,7 +34,7 @@ import profiles from '../../content/profiles.json';
 
       <div class="product-block">
         <h2 class="label section-title">Our Custom Door Profiles</h2>
-        <div class="tile-grid">
+        <div class="tile-grid profile-grid">
           {profiles.map((p: { name: string; file: string }) => (
             <div class="tile">
               <Pic
@@ -58,6 +58,12 @@ import profiles from '../../content/profiles.json';
 </Base>
 
 <style>
+  /* Door profile tiles: Walnut behind the transparent cut-outs, at this
+     opacity. The one place to change it. */
+  .section {
+    --profile-tile-opacity: 75%;
+  }
+
   h1 {
     margin-bottom: calc(var(--space-section) * 0.6);
   }
@@ -82,6 +88,16 @@ import profiles from '../../content/profiles.json';
     .tile-grid {
       grid-template-columns: repeat(4, 1fr);
     }
+  }
+
+  /* Door profiles only: each transparent profile sits on a square tile
+     filled with Walnut at --profile-tile-opacity. Cabinet styles tiles
+     are untouched. */
+  .profile-grid :global(img) {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    object-fit: contain;
+    background-color: color-mix(in srgb, var(--walnut) var(--profile-tile-opacity), transparent);
   }
 
   /* Section titles: subheader role in Ink at subheader size, normal case.

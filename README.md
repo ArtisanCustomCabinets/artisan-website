@@ -111,7 +111,15 @@ profiles from **`content/profiles.json`** (images in
 `public/images/profiles/`). Swapping in real names and shots is a content
 edit: replace the image file (square, 1200×1200+), update the `name`,
 rebuild. Same drill for adding or removing a tile — each grid follows its
-JSON. The Custom Colors copy is Luke's verbatim wording in
+JSON.
+
+Door profiles are transparent PNG cut-outs (`flat-face.png`, ...). Each
+sits on a square Walnut tile; the tile opacity is `--profile-tile-opacity`
+at the top of the styles in `src/pages/products.astro` (75%). The image
+pipeline keeps transparency for any PNG original with an alpha channel:
+it makes avif/webp with alpha and a PNG fallback (no JPG) and marks the
+manifest entry `"alpha": true`, which `Pic.astro` reads. JPG originals are
+handled as before. The Custom Colors copy is Luke's verbatim wording in
 `src/pages/products.astro` — don't rephrase it.
 
 ### Replacing the placeholder photos
