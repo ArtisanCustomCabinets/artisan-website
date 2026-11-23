@@ -203,8 +203,16 @@ main.offset-nav {
   object-fit: cover;
 }
 
-/* Type comes from .label (small caps); this only sets the spacing under the photo. */
-.card .card-title {
+/* Gallery card grid and Products tile grid share one gap between items. */
+.work-grid,
+.tile-grid {
+  gap: clamp(3rem, 6vw, 5rem) clamp(2rem, 3.5vw, 3rem);
+}
+
+/* Type comes from .label (small caps); this only sets the spacing under the photo.
+   Products tile names (.tile .tile-name) use the same spacing. */
+.card .card-title,
+.tile .tile-name {
   line-height: 1.12;
   margin: 1.4rem 0 0.3rem;
 }

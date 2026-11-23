@@ -23,10 +23,10 @@ import profiles from '../../content/profiles.json';
             <div class="tile">
               <Pic
                 src={`/images/styles/${s.file}`}
-                alt={`${s.name} — Reveal Cabinet Co`}
+                alt={`${s.name} - Reveal Cabinet Co`}
                 sizes="(min-width: 900px) 280px, 46vw"
               />
-              <p class="tile-name">{s.name}</p>
+              <p class="label tile-name">{s.name}</p>
             </div>
           ))}
         </div>
@@ -39,10 +39,10 @@ import profiles from '../../content/profiles.json';
             <div class="tile">
               <Pic
                 src={`/images/profiles/${p.file}`}
-                alt={`${p.name} cabinet door profile — Reveal Cabinet Co`}
+                alt={`${p.name} cabinet door profile - Reveal Cabinet Co`}
                 sizes="(min-width: 900px) 280px, 46vw"
               />
-              <p class="tile-name">{p.name}</p>
+              <p class="label tile-name">{p.name}</p>
             </div>
           ))}
         </div>
@@ -66,10 +66,10 @@ import profiles from '../../content/profiles.json';
     margin-bottom: var(--space-section);
   }
 
+  /* Gap between tiles comes from the shared grid rule in global.css (same as Gallery). */
   .tile-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: clamp(1.5rem, 3vw, 2.5rem);
   }
 
   @media (min-width: 700px) {
@@ -82,14 +82,6 @@ import profiles from '../../content/profiles.json';
     .tile-grid {
       grid-template-columns: repeat(4, 1fr);
     }
-  }
-
-  .tile-name {
-    font-family: var(--font-subhead);
-    font-size: var(--size-subhead);
-    font-weight: var(--weight-subhead);
-    color: var(--color-subhead);
-    margin: 0.9rem 0 0;
   }
 
   .color-block {
