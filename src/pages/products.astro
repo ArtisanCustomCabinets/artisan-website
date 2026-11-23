@@ -17,7 +17,7 @@ import profiles from '../../content/profiles.json';
       <h1>Products</h1>
 
       <div class="product-block">
-        <h2 class="label">Our Custom Cabinet Styles</h2>
+        <h2 class="label section-title">Our Custom Cabinet Styles</h2>
         <div class="tile-grid">
           {styles.map((s: { name: string; file: string }) => (
             <div class="tile">
@@ -33,7 +33,7 @@ import profiles from '../../content/profiles.json';
       </div>
 
       <div class="product-block">
-        <h2 class="label">Our Custom Door Profiles</h2>
+        <h2 class="label section-title">Our Custom Door Profiles</h2>
         <div class="tile-grid">
           {profiles.map((p: { name: string; file: string }) => (
             <div class="tile">
@@ -49,7 +49,7 @@ import profiles from '../../content/profiles.json';
       </div>
 
       <div class="product-block">
-        <h2 class="label">Our Custom Colors</h2>
+        <h2 class="label section-title">Our Custom Colors</h2>
         <p class="color-block">We custom color match to Sherwin Williams, Dunn Edwards, Farrow and Ball, and other paint colors with the highest quality finish on the market, a 2K polyurethane.</p>
         <p class="color-block">We have hand picked 30 custom stain colors to choose from and can color match to any stain.</p>
       </div>
@@ -82,6 +82,15 @@ import profiles from '../../content/profiles.json';
     .tile-grid {
       grid-template-columns: repeat(4, 1fr);
     }
+  }
+
+  /* Section titles: subheader role in Ink at subheader size, normal case.
+     Spacing below still comes from .label. */
+  .section-title {
+    font-size: var(--size-subhead);
+    color: var(--ink);
+    text-transform: none;
+    letter-spacing: normal;
   }
 
   /* Tile names keep the .label look, but digits ("Profile 01") match the
