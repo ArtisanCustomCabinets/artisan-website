@@ -19,6 +19,19 @@ master logo **`brand/reveal-logo.png`**. Site-wide design tokens (palette,
 faces, weights, tracking) live in one file: **`src/styles/tokens.css`** —
 change brand values there and nowhere else.
 
+### Numerals
+
+Numbers, `$` and `%` inside running body text (paragraphs, the line under
+each process step, the delivery note, any body sentence) use the body font,
+Inter Light, the same weight as the words around them. Cormorant Garamond
+lining figures stay on headlines, subheaders (including the step numbers
+01, 02, 03), the timelines table on Our Process, standalone price labels,
+and the footer contact details: there each digit and `$` is one step bolder
+than the text around it. Body sentences use `--font-body` (plain Inter);
+body-weight text that keeps Cormorant figures uses `--font-figures`. Both
+live in `src/styles/tokens.css`; `src/layouts/Base.astro` builds the
+composite numeral faces from those tokens.
+
 Derived assets (header logo, favicons, OG share image) are generated from the
 master PNG — never redrawn, never retyped:
 

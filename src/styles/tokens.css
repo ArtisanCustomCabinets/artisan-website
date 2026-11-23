@@ -18,7 +18,8 @@
      component reads these tokens, never a literal face, weight, or size.
        headline — h1, h2, hero line, page titles, display-size lines
        subhead  — h3–h6, letter-spaced labels, eyebrows, card titles;
-                  always --color-subhead (Walnut)
+                  --color-subhead (Walnut) by default; Ink (--ink) is
+                  also allowed where a page calls for it
        body     — paragraphs, descriptions, bios, footer, helper text
        ui       — nav, buttons, form labels
      Only these weights are loaded (see layouts/Base.astro):
@@ -28,16 +29,24 @@
   --font-subhead: 'Reveal Numerals', 'Inter', system-ui, -apple-system, sans-serif;
   --weight-subhead: 500;
   --color-subhead: var(--walnut); /* subheaders on parchment; 4.78:1 */
-  --font-body: 'Reveal Numerals', 'Inter', system-ui, -apple-system, sans-serif;
+  /* Inter with its own digits. Body sentences use it, so numbers, $ and %
+     in running text match the words around them. */
+  --font-text: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: var(--font-text);
   --weight-body: 300;
+  /* Body-weight text whose figures stay Cormorant: the timelines values on
+     Our Process, standalone price labels, the footer contact details. */
+  --font-figures: 'Reveal Numerals', 'Inter', system-ui, -apple-system, sans-serif;
 
-  /* Numerals. Every digit and $ in headline, subhead, and body text is
-     Cormorant Garamond, one step bolder than the text around it. The two
+  /* Numerals. Digits and $ in headlines, subheads, and --font-figures
+     text are Cormorant Garamond, one step bolder than the text around
+     them. Inside body sentences (--font-body) they are Inter, the same
+     weight as the words. The two
      'Reveal … Numerals' families are composite faces (unicode-range
      0–9 and $ only) that layouts/Base.astro builds FROM THESE TOKENS at
      build time — change a number here and rebuild. Digit-only files for
      300/400/500/600/700 are in public/fonts/. The UI role stays pure Inter. */
-  --weight-num-body: 500;      /* digits inside Inter Light body text */
+  --weight-num-body: 500;      /* digits inside Inter Light --font-figures text */
   --weight-num-subhead: 600;   /* digits inside Inter Medium subheaders */
   --weight-num-headline: 400;  /* digits inside Cormorant Light headlines */
   /* A word set to match the subhead digits beside it ("Under $50K"):

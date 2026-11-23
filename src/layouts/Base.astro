@@ -77,8 +77,8 @@ function preloadFor(path: string): { srcset: string; href: string } {
 }
 
 // ---- Composite numeral faces -------------------------------------------
-// Digits and $ render in Cormorant Garamond inside body, subhead, and
-// headline text. @font-face can't read CSS variables, so the rules are
+// Digits and $ render in Cormorant Garamond inside subhead, headline, and
+// --font-figures text (body sentences use plain Inter, see tokens.css). @font-face can't read CSS variables, so the rules are
 // built here from the tokens in styles/tokens.css: each role's text weight
 // maps to that role's (heavier) digit weight.
 function token(name: string): string {
