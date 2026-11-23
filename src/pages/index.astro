@@ -23,7 +23,7 @@ import quotes from '../../content/quotes.json';
     <Pic
       src="/images/hero.jpg"
       mobileSrc="/images/hero-mobile.jpg"
-      alt="Rift-sawn white oak slab kitchen, natural matte finish — Phoenix custom cabinetry"
+      alt="Rift-sawn white oak slab cabinetry, natural matte finish - Phoenix custom cabinetry"
       sizes="100vw"
       loading="eager"
       fetchpriority="high"
@@ -32,8 +32,11 @@ import quotes from '../../content/quotes.json';
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="hero-content">
       <h1>Custom cabinetry for Phoenix's luxury builders.</h1>
+      <div class="hero-actions">
+        <a class="btn hero-btn" href="/gallery/">See Our Work</a>
+        <a class="btn hero-btn" href="/request-a-bid/">Request a Bid</a>
+      </div>
     </div>
-    <a class="btn hero-btn" href="/gallery/">See Our Work</a>
   </section>
 
   {quotes.length > 0 && (
@@ -100,11 +103,24 @@ import quotes from '../../content/quotes.json';
     max-width: 16em;
   }
 
-  /* Quiet over the image, bottom-right, legible on the scrim. */
+  /* Under the headline, centered with it. Side by side from tablet up;
+     stacked on phones, See Our Work first. */
+  .hero-actions {
+    margin-top: var(--space-gutter);
+    display: flex;
+    justify-content: center;
+    gap: var(--space-gutter);
+  }
+
+  @media (max-width: 767.98px) {
+    .hero-actions {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+
+  /* Quiet over the image, legible on the scrim. */
   .hero-btn {
-    position: absolute;
-    right: clamp(1.25rem, 4vw, 3rem);
-    bottom: clamp(1.5rem, 5vh, 3rem);
     color: var(--parchment);
     border-color: var(--parchment);
   }
