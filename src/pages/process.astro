@@ -64,7 +64,7 @@ import team from '../../content/team.json';
         <p class="note"><span class="note-label">Note</span> Delivery dates can vary based on project complexity, material lead times, and schedule capacity. Our team will communicate if the lead time is different than stated above.</p>
       </div>
 
-      <div class="process-block">
+      <div class="process-block team-block">
         <span class="label">Our Team</span>
         <div class="team-grid">
           {team.map((m: { name: string; title: string; photo: string }) => (
@@ -229,6 +229,12 @@ import team from '../../content/team.json';
   .process-block {
     max-width: var(--measure);
     margin: 0 auto;
+  }
+
+  /* The team row is wider than the text measure: it holds 280px cards
+     side by side, so it takes the full container width instead. */
+  .team-block {
+    max-width: none;
   }
 
   .process-block .label {

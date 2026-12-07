@@ -3,5 +3,15 @@
     "name": "Luke Eigsti",
     "title": "Owner/CEO",
     "photo": "/images/team-luke.jpg"
+  },
+  {
+    "name": "Reese Ehling",
+    "title": "Finisher/Installer",
+    "photo": "/images/team-reese.jpg"
+  },
+  {
+    "name": "John King",
+    "title": "Carpenter",
+    "photo": "/images/team-john.jpg"
   }
 ]
