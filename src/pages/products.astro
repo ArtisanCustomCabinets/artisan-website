@@ -6,6 +6,7 @@ import Pic from '../components/Pic.astro';
 // names and light-box shots drop in later as content edits.
 import styles from '../../content/styles.json';
 import profiles from '../../content/profiles.json';
+import colors from '../../content/colors.json';
 ---
 
 <Base
@@ -52,6 +53,18 @@ import profiles from '../../content/profiles.json';
         <h2 class="label section-title">Our Custom Colors</h2>
         <p class="color-block">We custom color match to Sherwin Williams, Dunn Edwards, Farrow and Ball, and other paint colors with the highest quality finish on the market, a 2K polyurethane.</p>
         <p class="color-block">We have hand picked 30 custom stain colors to choose from and can color match to any stain.</p>
+        <div class="tile-grid color-grid">
+          {colors.map((c: { name: string; file: string; caption: string }) => (
+            <div class="tile">
+              <Pic
+                src={`/images/swatches/${c.file}`}
+                alt={c.caption}
+                sizes="(min-width: 900px) 280px, 46vw"
+              />
+              <p class="label tile-name">{c.name}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   </section>
@@ -98,6 +111,19 @@ import profiles from '../../content/profiles.json';
     width: 100%;
     object-fit: contain;
     background-color: color-mix(in srgb, var(--walnut) var(--profile-tile-opacity), transparent);
+  }
+
+  /* Stain swatches: square tiles like the profiles; the portrait sample
+     photos are center-cropped to the square (originals untouched). The
+     space above the grid matches the space under each section title. */
+  .color-grid {
+    margin-top: 1.75rem;
+  }
+
+  .color-grid :global(img) {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    object-fit: cover;
   }
 
   /* Section titles: subheader role in Ink at subheader size, normal case.
