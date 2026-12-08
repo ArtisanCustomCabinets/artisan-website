@@ -23,5 +23,6 @@ export const SITE = {
     zip: '85027',
   },
   roc: 'ROC #347969',
+  instagramUrl: 'https://www.instagram.com/artisan_custom_cabinets/',
   geo: { lat: 33.6768, lng: -112.1093 },
 };
