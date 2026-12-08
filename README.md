@@ -105,13 +105,16 @@ sets card position (lowest first). No layout code is touched.
 
 ### Products page tiles (/products/)
 
-The square tiles render from content files: cabinet styles from
-**`content/styles.json`** (images in `public/images/styles/`) and door
-profiles from **`content/profiles.json`** (images in
-`public/images/profiles/`). Swapping in real names and shots is a content
+The square tiles render from content files: door profiles from
+**`content/profiles.json`** (images in `public/images/profiles/`; an
+optional `alt` field overrides the default caption) and stain swatches
+from **`content/colors.json`**. Swapping in real names and shots is a content
 edit: replace the image file (square, 1200×1200+), update the `name`,
 rebuild. Same drill for adding or removing a tile — each grid follows its
-JSON.
+JSON. The Our Materials list and its closing line live in
+**`content/materials.json`**. The cabinet styles section was removed on
+Dec 8, 2026; `content/styles.json` and `public/images/styles/` are kept
+but no longer shown.
 
 Door profiles are transparent PNG cut-outs (`flat-face.png`, ...). Each
 sits on a square Walnut tile; the tile opacity is `--profile-tile-opacity`

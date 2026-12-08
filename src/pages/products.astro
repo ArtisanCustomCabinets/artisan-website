@@ -2,11 +2,11 @@
 import Base from '../layouts/Base.astro';
 import Pic from '../components/Pic.astro';
 
-// Style and profile names/photos render from content files — Luke's real
-// names and light-box shots drop in later as content edits.
-import styles from '../../content/styles.json';
+// Profiles, materials and colors render from content files, so changes are
+// content edits. (content/styles.json is kept but no longer shown.)
 import profiles from '../../content/profiles.json';
 import colors from '../../content/colors.json';
+import materials from '../../content/materials.json';
 ---
 
 <Base
@@ -18,35 +18,27 @@ import colors from '../../content/colors.json';
       <h1>Products</h1>
 
       <div class="product-block">
-        <h2 class="label section-title">Our Custom Cabinet Styles</h2>
-        <div class="tile-grid">
-          {styles.map((s: { name: string; file: string }) => (
-            <div class="tile">
-              <Pic
-                src={`/images/styles/${s.file}`}
-                alt={`${s.name} - Reveal Cabinet Co`}
-                sizes="(min-width: 900px) 280px, 46vw"
-              />
-              <p class="label tile-name">{s.name}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div class="product-block">
         <h2 class="label section-title">Our Custom Door Profiles</h2>
         <div class="tile-grid profile-grid">
-          {profiles.map((p: { name: string; file: string }) => (
+          {profiles.map((p: { name: string; file: string; alt?: string }) => (
             <div class="tile">
               <Pic
                 src={`/images/profiles/${p.file}`}
-                alt={`${p.name} cabinet door profile - Reveal Cabinet Co`}
+                alt={p.alt ?? `${p.name} cabinet door profile - Reveal Cabinet Co`}
                 sizes="(min-width: 900px) 280px, 46vw"
               />
               <p class="label tile-name">{p.name}</p>
             </div>
           ))}
         </div>
+      </div>
+
+      <div class="product-block">
+        <h2 class="label section-title">Our Materials</h2>
+        <ul class="materials-list">
+          {materials.items.map((m: string) => <li>{m}</li>)}
+        </ul>
+        <p class="color-block">{materials.closing}</p>
       </div>
 
       <div class="product-block">
@@ -104,8 +96,7 @@ import colors from '../../content/colors.json';
   }
 
   /* Door profiles only: each transparent profile sits on a square tile
-     filled with Walnut at --profile-tile-opacity. Cabinet styles tiles
-     are untouched. */
+     filled with Walnut at --profile-tile-opacity. */
   .profile-grid :global(img) {
     aspect-ratio: 1 / 1;
     width: 100%;
@@ -139,6 +130,12 @@ import colors from '../../content/colors.json';
      letters: Inter's own figures from the numerals setup in tokens.css. */
   .tile-name {
     font-family: var(--font-text);
+  }
+
+  /* Materials list: body text, same width and bottom spacing as paragraphs. */
+  .materials-list {
+    max-width: var(--measure);
+    margin: 0 0 1.2em;
   }
 
   .color-block {

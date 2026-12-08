@@ -5,5 +5,6 @@
   { "name": "Chamfered Micro Shaker", "file": "chamfered-micro-shaker.png" },
   { "name": "Shaker with Trim", "file": "shaker-with-trim.png" },
   { "name": "Reed", "file": "reed.png" },
-  { "name": "Reed Trim Shaker", "file": "reed-trim-shaker.png" }
+  { "name": "Reed Trim Shaker", "file": "reed-trim-shaker.png" },
+  { "name": "Fully Customized", "file": "fully-customized.png", "alt": "Fully customized cabinet door profile - Reveal Cabinet Co" }
 ]
