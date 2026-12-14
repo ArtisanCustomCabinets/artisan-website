@@ -44,6 +44,26 @@ body-weight text that keeps Cormorant figures uses `--font-figures`. Both
 live in `src/styles/tokens.css`; `src/layouts/Base.astro` builds the
 composite numeral faces from those tokens.
 
+### Follow us on Instagram section (home page)
+
+Added Dec 14, 2026 (Erica). `src/components/InstagramCta.astro`, used once
+at the bottom of the home page. Its eyebrow, headline, body line and button
+word live in **`content/instagram.json`**; the address is
+`SITE.instagramUrl` in `src/config.ts`, and the account name on the button
+is read from that address. Its sizes are tokens in `src/styles/tokens.css`
+(`--size-cta-headline`, `--space-cta`, `--pad-btn-solid`, `--tap-min`,
+`--reveal-line-length`, `--reveal-line-width`). Where it departs from
+`brand/reveal-brand-identity.html`:
+
+- Eyebrow is Inter Light 300 in Walnut (the brand sheet sets eyebrows in
+  Inter Medium 500).
+- Headline is 48px on desktop and 32px on phones (brand scale: 47 and 29).
+- The button is solid Ink with Parchment text and a Walnut fill on hover
+  and focus (site buttons elsewhere are outlined).
+- A thin 1px vertical Walnut reveal line sits above the eyebrow. It is
+  new: the site had no such line before.
+- Section padding is a fixed 120px (72px on phones), not `--space-section`.
+
 Derived assets (header logo, favicons, OG share image) are generated from the
 master PNG — never redrawn, never retyped:
 
