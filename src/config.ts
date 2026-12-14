@@ -23,4 +23,18 @@ export const SITE = {
   roc: 'ROC #347969',
   instagramUrl: 'https://www.instagram.com/artisan_custom_cabinets/',
   geo: { lat: 33.6768, lng: -112.1093 },
+  // Other name the business is known by (search listing data only).
+  alternateName: 'Artisan Custom Cabinets',
+  // Areas served, as listed for search engines.
+  areaServed: ['Phoenix, AZ', 'Scottsdale, AZ', 'Paradise Valley, AZ'],
+  // Opening hours, as listed for search engines (24-hour times).
+  hours: {
+    days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: '08:00',
+    closes: '16:30',
+  },
+  // Google Search Console: paste the code from Search Console here (the content value only). Empty = no tag.
+  googleSiteVerification: '',
+  // Google Analytics 4: paste the Measurement ID (starts with G-) here. Empty = no Google script loads.
+  gaMeasurementId: '',
 };

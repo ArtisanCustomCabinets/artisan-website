@@ -36,14 +36,18 @@ const {
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.jpg', Astro.site);
 
+// The one business block, written on every page. Facts come from SITE.
 const localBusiness = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
+  '@type': 'HomeAndConstructionBusiness',
   '@id': `${SITE.url}/#business`,
   name: SITE.name,
-  description: `Custom cabinetry for luxury general contractors, remodelers, and interior designers in Phoenix, Arizona. Licensed contractor, ${SITE.roc}.`,
+  alternateName: SITE.alternateName,
+  description: "Custom cabinetry for Phoenix's luxury general contractors, remodelers and interior designers.",
   url: SITE.url,
-  telephone: SITE.phoneHref,
+  logo: new URL('/brand/logo-header.png', Astro.site).href,
+  // +14809377504 becomes +1-480-937-7504 (read from SITE.phoneHref, not retyped).
+  telephone: SITE.phoneHref.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, '+1-$1-$2-$3'),
   email: SITE.email,
   image: ogImage.href,
   address: {
@@ -59,8 +63,21 @@ const localBusiness = {
     latitude: SITE.geo.lat,
     longitude: SITE.geo.lng,
   },
-  areaServed: 'Phoenix, Arizona',
+  areaServed: SITE.areaServed,
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: SITE.hours.days,
+      opens: SITE.hours.opens,
+      closes: SITE.hours.closes,
+    },
+  ],
+  sameAs: [SITE.instagramUrl],
 };
+
+// Google tags: written only when their value in src/config.ts is filled in.
+const siteVerification = SITE.googleSiteVerification.trim();
+const gaId = SITE.gaMeasurementId.trim();
 
 // Mirrors Pic.astro's art-direction breakpoint so the preload always
 // matches the source the <picture> will actually pick.
@@ -142,6 +159,16 @@ const preloadMobile = preloadImageMobile ? preloadFor(preloadImageMobile) : unde
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#F4F1EC" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    {siteVerification && <meta name="google-site-verification" content={siteVerification} />}
+    {gaId && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>}
+    {gaId && (
+      <script is:inline define:vars={{ gaId }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', gaId);
+      </script>
+    )}
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={SITE.name} />

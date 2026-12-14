@@ -7,6 +7,7 @@ import Pic from '../components/Pic.astro';
 import profiles from '../../content/profiles.json';
 import colors from '../../content/colors.json';
 import materials from '../../content/materials.json';
+import intro from '../../content/products-intro.json';
 ---
 
 <Base
@@ -16,6 +17,12 @@ import materials from '../../content/materials.json';
   <section class="section section-page">
     <div class="container">
       <h1>Products</h1>
+
+      <div class="products-intro">
+        <h2 class="intro-headline">{intro.headline}</h2>
+        <p class="intro-body">{intro.body}</p>
+        <p class="intro-lead">{intro.leadIn}</p>
+      </div>
 
       <div class="product-block">
         <h2 class="label section-title">Our Custom Door Profiles</h2>
@@ -75,6 +82,43 @@ import materials from '../../content/materials.json';
 
   .product-block {
     margin-bottom: var(--space-section);
+  }
+
+  /* Intro between the page heading and the door profiles. Text in
+     content/products-intro.json; sizes and spacing are tokens. */
+  .products-intro {
+    max-width: var(--measure-intro);
+    margin-inline: auto;
+    padding-block: var(--space-intro);
+    text-align: center;
+  }
+
+  .intro-headline {
+    margin: 0 0 var(--space-intro-gap);
+    font-family: var(--font-headline);
+    font-weight: var(--weight-headline);
+    font-size: var(--size-intro-headline);
+    color: var(--ink);
+  }
+
+  .intro-body,
+  .intro-lead {
+    max-width: none;
+    font-family: var(--font-body);
+    font-weight: var(--weight-body);
+  }
+
+  .intro-body {
+    margin: 0;
+    font-size: var(--size-body);
+    line-height: var(--leading-intro);
+    color: var(--ink);
+  }
+
+  .intro-lead {
+    margin: var(--space-intro-gap) 0 0;
+    font-size: var(--size-intro-lead);
+    color: var(--walnut);
   }
 
   /* Gap between tiles comes from the shared grid rule in global.css (same as Gallery). */

@@ -100,6 +100,15 @@
   --tap-min: 48px;             /* smallest height for that button */
   --reveal-line-length: 48px;  /* the thin vertical Walnut reveal line */
   --reveal-line-width: 1px;
+
+  /* Products intro, above Our Custom Door Profiles (content/products-intro.json).
+     Added Dec 14, 2026; how it differs from the brand sheet is in README. */
+  --size-intro-headline: 40px; /* phones: 30px, below */
+  --size-intro-lead: 16px;     /* the Walnut lead-in line */
+  --leading-intro: 1.6;        /* paragraph line height */
+  --measure-intro: 640px;      /* widest the intro lines run */
+  --space-intro: 80px;         /* top and bottom padding; phones: 56px, below */
+  --space-intro-gap: 24px;     /* headline to paragraph, paragraph to lead-in */
 }
 
 /* Phones: every size role drops one step; body and small hold. */
@@ -110,5 +119,7 @@
     --size-subhead: var(--step-0);  /* 18px */
     --size-cta-headline: 32px;      /* Instagram section headline */
     --space-cta: 72px;              /* Instagram section padding */
+    --size-intro-headline: 30px;    /* Products intro headline */
+    --space-intro: 56px;            /* Products intro padding */
   }
 }
