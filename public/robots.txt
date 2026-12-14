@@ -1,5 +1,3 @@
-# Pre-launch: every page also carries <meta name="robots" content="noindex, nofollow">
-# (set in src/layouts/Base.astro). Crawling stays allowed so the noindex is seen.
 User-agent: *
 Allow: /
 

@@ -55,25 +55,11 @@ Outputs: `public/brand/logo-header.png` (+ `-light` for the transparent hero
 nav), `public/favicon-{32,192,512}.png`, `public/apple-touch-icon.png`,
 `public/og.jpg`.
 
-## Launch day (rebrand cut-over)
+## Launch day
 
-**Work through `LAUNCH_CHECKLIST.md` first — the site does not go public
-until every box is checked.** The mechanical steps:
-
-1. **Remove the noindex — one line.** In `src/layouts/Base.astro`, delete the
-   line `<meta name="robots" content="noindex, nofollow" />` (it has a
-   comment pointing here).
-2. **Switch the old-identity email.** The remaining rebrand-day items are
-   marked with a `REVIEW` comment — find them with:
-
-   ```bash
-   grep -rn "REVIEW" src
-   ```
-
-   That's the intake `email` in `src/config.ts` and the form-fallback
-   address in `src/pages/request-a-bid.astro`. (Canonical URLs, og tags,
-   and the sitemap already point at https://www.revealcabinetco.com.)
-   Then `npm run build && vercel --prod`.
+The site launched on Dec 14, 2026. The noindex line is off and robots.txt
+allows crawlers, so search engines can list every page. Never add a noindex
+line or block crawlers again.
 
 ---
 
@@ -156,6 +142,5 @@ npm run build
 vercel --prod
 ```
 
-The build is fully static (`dist/`); Vercel auto-detects Astro. The
-production `*.vercel.app` URL stays unlinked from any domain until launch
-day (see **Launch day** above).
+The build is fully static (`dist/`); Vercel auto-detects Astro. Production
+serves https://www.revealcabinetco.com.

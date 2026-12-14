@@ -12,9 +12,7 @@ export const SITE = {
   url: 'https://www.revealcabinetco.com',
   phone: '(480) 937-7504',
   phoneHref: '+14809377504',
-  // REVIEW: intake/notification address — switches to the new-domain
-  // mailbox on rebrand day. emailPublic is what visitors see today.
-  email: 'info@artisan-cc.com',
+  email: 'info@revealcabinetco.com',
   emailPublic: 'info@revealcabinetco.com',
   address: {
     street: '2202 W Lone Cactus Dr Suite 2',
