@@ -1,11 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
+import InstagramCta from '../components/InstagramCta.astro';
 import { SITE } from '../config';
 ---
 
 <Base
   title="Request a Bid | Reveal Cabinet Co | Phoenix, AZ"
   description="Request a custom cabinetry bid, Reveal Cabinet Co, Phoenix, Arizona."
+  instagramBand={false}
 >
   <section class="section section-page">
     <div class="container">
@@ -147,6 +149,7 @@ import { SITE } from '../config';
         <div class="form-success" id="form-success" tabindex="-1" hidden>
           <p class="success-line">Received.</p>
           <p class="muted">You'll hear from us soon.</p>
+          <InstagramCta variant="bid" />
         </div>
 
         <div class="direct">

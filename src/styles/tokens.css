@@ -92,14 +92,20 @@
 
   --nav-h: 4.25rem;
 
-  /* Follow us on Instagram section, home page (components/InstagramCta.astro).
-     Added Dec 14, 2026; how it differs from the brand sheet is in README. */
-  --size-cta-headline: 48px;   /* phones: 32px, below */
-  --space-cta: 120px;          /* top and bottom padding; phones: 72px, below */
-  --pad-btn-solid: 18px 44px;  /* the solid Ink button */
+  /* Follow us on Instagram: the band above the footer on every page but
+     Request a Bid, and the prompt after a bid is sent
+     (components/InstagramCta.astro). Added Dec 14, 2026; how it differs
+     from the brand sheet is in README. */
+  --size-ig-headline: 32px;    /* band headline; phones: 26px, below */
+  --size-ig-prompt: 16px;      /* the line under the bid confirmation */
+  --space-ig-band: 64px;       /* band top and bottom padding; phones: 48px, below */
+  --space-ig-bid: 40px;        /* confirmation to the prompt's short rule */
+  --ig-band-max: 1100px;       /* widest the band's content runs */
+  --ig-rule-length: 80px;      /* the short Walnut rule above the prompt */
+  --rule-width: 1px;           /* band top line and the short rule */
+  --pad-btn-solid-y: 16px;     /* the solid Ink Follow button */
+  --pad-btn-solid-x: 36px;     /* phones: shrinks toward 16px, below */
   --tap-min: 48px;             /* smallest height for that button */
-  --reveal-line-length: 48px;  /* the thin vertical Walnut reveal line */
-  --reveal-line-width: 1px;
 
   /* Products intro, above Our Custom Door Profiles (content/products-intro.json).
      Added Dec 14, 2026; how it differs from the brand sheet is in README. */
@@ -117,8 +123,12 @@
     --size-hero: var(--step-2);     /* 47px */
     --size-headline: var(--step-1); /* 29px */
     --size-subhead: var(--step-0);  /* 18px */
-    --size-cta-headline: 32px;      /* Instagram section headline */
-    --space-cta: 72px;              /* Instagram section padding */
+    --size-ig-headline: 26px;       /* Instagram band headline */
+    --space-ig-band: 48px;          /* Instagram band padding */
+    /* Follow button sides: 36px, shrinking on narrow phones, never below 16px.
+       372px is the button text plus icon (about 326px), the page gutters
+       (40px) and a little slack, so the padding gives way before the text wraps. */
+    --pad-btn-solid-x: clamp(16px, calc((100vw - 372px) / 2), 36px);
     --size-intro-headline: 30px;    /* Products intro headline */
     --space-intro: 56px;            /* Products intro padding */
   }

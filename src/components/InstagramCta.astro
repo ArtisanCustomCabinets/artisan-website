@@ -1,72 +1,91 @@
 ---
 /**
- * Follow us on Instagram. Used once, at the bottom of the home page.
- * The three text lines and the button word live in content/instagram.json;
- * the address lives only in src/config.ts (SITE.instagramUrl) and the
- * account name on the button is read from it, never typed here.
+ * Follow us on Instagram. One component, two uses, one Follow button:
+ *   variant="band" (default): the slim band above the footer on every page
+ *     except Request a Bid (placed by layouts/Base.astro).
+ *   variant="bid": the prompt under the Request a Bid confirmation. It sits
+ *     inside #form-success, so it shows only after a bid is sent.
+ * The text lines live in content/instagram.json; the address lives only in
+ * src/config.ts (SITE.instagramUrl) and the account name on the button is
+ * read from it, never typed here.
  */
 import { SITE } from '../config';
 import copy from '../../content/instagram.json';
 
+interface Props {
+  variant?: 'band' | 'bid';
+}
+
+const { variant = 'band' } = Astro.props;
+const band = variant === 'band';
+const Tag = band ? 'section' : 'div';
+
 const account = new URL(SITE.instagramUrl).pathname.split('/').filter(Boolean)[0] ?? '';
 ---
 
-<section class="ig-cta" aria-labelledby="ig-cta-title">
-  <span class="reveal-line" aria-hidden="true"></span>
-  <p class="ig-eyebrow">{copy.eyebrow}</p>
-  <h2 id="ig-cta-title" class="ig-headline">{copy.headline}</h2>
-  <p class="ig-body">{copy.body}</p>
-  <a
-    class="ig-btn"
-    href={SITE.instagramUrl}
-    target="_blank"
-    rel="noopener"
-    aria-label={`Follow ${SITE.name} on Instagram`}
-  >
-    <svg
-      class="ig-icon"
-      viewBox="0 0 24 24"
-      width="18"
-      height="18"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.5"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-      focusable="false"
+<Tag class:list={['ig', band ? 'ig-band' : 'ig-bid']} aria-labelledby={band ? 'ig-band-title' : undefined}>
+  <div class="ig-inner">
+    {band ? (
+      <div class="ig-text">
+        <p class="ig-eyebrow">{copy.eyebrow}</p>
+        <h2 id="ig-band-title" class="ig-headline">{copy.headline}</h2>
+      </div>
+    ) : (
+      <>
+        <span class="ig-rule" aria-hidden="true"></span>
+        <p class="ig-bid-line">{copy.bidPrompt}</p>
+      </>
+    )}
+    <a
+      class="ig-btn"
+      href={SITE.instagramUrl}
+      target="_blank"
+      rel="noopener"
+      aria-label={`Follow ${SITE.name} on Instagram`}
     >
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" stroke="none" />
-    </svg>
-    <span>{copy.buttonLabel} @{account}</span>
-  </a>
-</section>
+      <svg
+        class="ig-icon"
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" stroke="none" />
+      </svg>
+      <span>{copy.buttonLabel} @{account}</span>
+    </a>
+  </div>
+</Tag>
 
 <style>
-  .ig-cta {
+  /* ---- Band (every page but Request a Bid) ---- */
+  .ig-band {
     background: var(--parchment);
-    padding: var(--space-cta) var(--space-gutter);
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    border-top: var(--rule-width) solid var(--walnut);
+    padding: var(--space-ig-band) var(--space-gutter);
   }
 
-  /* The reveal line: a thin vertical Walnut rule above the eyebrow. */
-  .reveal-line {
-    display: block;
-    width: var(--reveal-line-width);
-    height: var(--reveal-line-length);
-    background: var(--walnut);
-    margin-bottom: 1.75rem;
+  .ig-band .ig-inner {
+    max-width: var(--ig-band-max);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
   }
 
   .ig-eyebrow {
-    margin: 0 0 1.25rem;
-    font-family: var(--font-body);
-    font-weight: var(--weight-body);
+    margin: 0 0 0.75rem;
+    font-family: var(--font-subhead);
+    font-weight: var(--weight-subhead);
     font-size: var(--size-small);
     letter-spacing: var(--track-caps);
     text-transform: uppercase;
@@ -75,35 +94,58 @@ const account = new URL(SITE.instagramUrl).pathname.split('/').filter(Boolean)[0
   }
 
   .ig-headline {
-    margin: 0 0 1.25rem;
+    margin: 0;
     font-family: var(--font-headline);
     font-weight: var(--weight-headline);
-    font-size: var(--size-cta-headline);
-    line-height: 1.15;
+    font-size: var(--size-ig-headline);
+    line-height: 1.2;
     color: var(--ink);
   }
 
-  .ig-body {
-    margin: 0 0 2.5rem;
+  /* ---- Bid prompt (inside the Request a Bid confirmation) ---- */
+  .ig-bid {
+    margin-top: var(--space-ig-bid);
+  }
+
+  .ig-bid .ig-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .ig-rule {
+    display: block;
+    width: var(--ig-rule-length);
+    height: var(--rule-width);
+    background: var(--walnut);
+    margin-bottom: 1.5rem;
+  }
+
+  .ig-bid-line {
+    margin: 0 0 1.5rem;
     font-family: var(--font-body);
     font-weight: var(--weight-body);
-    font-size: var(--size-body);
+    font-size: var(--size-ig-prompt);
     color: var(--ink);
-    max-width: var(--measure);
+    max-width: none;
   }
 
+  /* ---- The Follow button (both uses) ---- */
   .ig-btn {
+    flex: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.75em;
     min-height: var(--tap-min);
-    padding: var(--pad-btn-solid);
+    padding: var(--pad-btn-solid-y) var(--pad-btn-solid-x);
     font-family: var(--font-ui);
     font-weight: var(--weight-ui);
     font-size: var(--size-ui);
     letter-spacing: var(--track-caps);
     text-transform: uppercase;
+    text-align: center;
     color: var(--parchment);
     background: var(--ink);
     border: 0;
@@ -120,6 +162,19 @@ const account = new URL(SITE.instagramUrl).pathname.split('/').filter(Boolean)[0
 
   .ig-icon {
     flex: none;
+  }
+
+  /* Phones: stacked and centered. */
+  @media (max-width: 767.98px) {
+    .ig-band .ig-inner {
+      flex-direction: column;
+      text-align: center;
+      gap: 1.75rem;
+    }
+
+    .ig-btn {
+      max-width: 100%;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

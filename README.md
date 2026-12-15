@@ -44,25 +44,40 @@ body-weight text that keeps Cormorant figures uses `--font-figures`. Both
 live in `src/styles/tokens.css`; `src/layouts/Base.astro` builds the
 composite numeral faces from those tokens.
 
-### Follow us on Instagram section (home page)
+### Follow us on Instagram band (every page) and bid prompt
 
-Added Dec 14, 2026 (Erica). `src/components/InstagramCta.astro`, used once
-at the bottom of the home page. Its eyebrow, headline, body line and button
-word live in **`content/instagram.json`**; the address is
-`SITE.instagramUrl` in `src/config.ts`, and the account name on the button
-is read from that address. Its sizes are tokens in `src/styles/tokens.css`
-(`--size-cta-headline`, `--space-cta`, `--pad-btn-solid`, `--tap-min`,
-`--reveal-line-length`, `--reveal-line-width`). Where it departs from
+Added Dec 14, 2026 (Erica); reworked the same day from a large home page
+section into one slim band. `src/components/InstagramCta.astro` is used in
+two places with the same Follow button:
+
+- **The band** sits directly above the footer on every page except Request
+  a Bid. `src/layouts/Base.astro` places it; a page turns it off with
+  `instagramBand={false}` (only `request-a-bid.astro` does).
+- **The bid prompt** (`variant="bid"`) sits inside the Request a Bid
+  confirmation, so it shows only after a bid is sent.
+
+The eyebrow, headline, button word and the bid prompt line live in
+**`content/instagram.json`**; the address is `SITE.instagramUrl` in
+`src/config.ts`, and the account name on the button is read from that
+address. Its sizes are tokens in `src/styles/tokens.css` (`--size-ig-headline`,
+`--size-ig-prompt`, `--space-ig-band`, `--space-ig-bid`, `--ig-band-max`,
+`--ig-rule-length`, `--rule-width`, `--pad-btn-solid-y`, `--pad-btn-solid-x`,
+`--tap-min`). On phones the button's side padding shrinks from 36px toward
+16px so the account name stays on one line where it fits (about 400px wide
+and up); on narrower phones the button text wraps to two lines. If the
+Instagram address changes to a much shorter or longer name, adjust the
+372px in `--pad-btn-solid-x`. Where it departs from
 `brand/reveal-brand-identity.html`:
 
-- Eyebrow is Inter Light 300 in Walnut (the brand sheet sets eyebrows in
-  Inter Medium 500).
-- Headline is 48px on desktop and 32px on phones (brand scale: 47 and 29).
+- Band headline is 32px on desktop and 26px on phones (brand scale: 47 and 29).
 - The button is solid Ink with Parchment text and a Walnut fill on hover
   and focus (site buttons elsewhere are outlined).
-- A thin 1px vertical Walnut reveal line sits above the eyebrow. It is
-  new: the site had no such line before.
-- Section padding is a fixed 120px (72px on phones), not `--space-section`.
+- A 1px Walnut line runs across the top of the band, and a short 80px
+  Walnut line sits above the bid prompt (site rules elsewhere are Stone).
+- The bid prompt line is Inter Light 300 at 16px, off the type scale
+  (brand body is 18px), centered while the page around it is left-aligned.
+- Band padding is a fixed 64px (48px on phones), not `--space-section`,
+  and its content runs 1100px wide (site content: 1200px).
 
 ### Products intro
 

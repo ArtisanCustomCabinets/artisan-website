@@ -10,6 +10,7 @@ import { existsSync } from 'node:fs';
 
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import InstagramCta from '../components/InstagramCta.astro';
 import { SITE } from '../config';
 import manifest from '../data/image-manifest.json';
 
@@ -21,6 +22,7 @@ interface Props {
   preloadImage?: string; // public path of a manifest image to preload (hero)
   preloadImageMobile?: string; // art-directed phone-width variant of preloadImage
   schema?: object; // extra JSON-LD alongside LocalBusiness
+  instagramBand?: boolean; // the Follow band above the footer; off on Request a Bid
 }
 
 const {
@@ -31,6 +33,7 @@ const {
   preloadImage,
   preloadImageMobile,
   schema,
+  instagramBand = true,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -218,6 +221,7 @@ const preloadMobile = preloadImageMobile ? preloadFor(preloadImageMobile) : unde
     <main class:list={[{ 'offset-nav': !navOverlay }]}>
       <slot />
     </main>
+    {instagramBand && <InstagramCta />}
     <Footer />
   </body>
 </html>
