@@ -5,11 +5,26 @@ import Pic from '../components/Pic.astro';
 // Team members render from content/team.json — adding crew later is a
 // content edit, not a build change. Card shows portrait, name, title only.
 import team from '../../content/team.json';
+
+// FAQ questions and answers live in content/faq.json. The accordion below
+// and the FAQPage search data both read this one file, so they always match.
+import faq from '../../content/faq.json';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f: { question: string; answer: string }) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+  })),
+};
 ---
 
 <Base
-  title="Our Process | Reveal Cabinet Co | Phoenix, AZ"
-  description="Three approvals before any lead times begin, standard delivery timelines, and the team - custom cabinetry for Phoenix luxury builds."
+  title="How We Work with Contractors & Designers | Reveal Cabinet Co"
+  description="Shop drawings, color samples and clear lead times. See how Reveal Cabinet Co keeps custom cabinetry on schedule for builders and designers in the Phoenix area."
+  schema={faqSchema}
 >
   <section class="section section-page">
     <div class="container">
@@ -44,8 +59,8 @@ import team from '../../content/team.json';
 
       <div class="flow-block flow-block-last">
         <p class="intro intro-timelines">A project with all three approvals guarantees an on schedule delivery every time. Our team will work with you to set the install date. Below are our standard timelines.</p>
-        <table class="lead-times">
-          <caption class="visually-hidden">Standard timelines by project size</caption>
+        <h2 id="timelines-heading" class="visually-hidden">Standard timelines by project size</h2>
+        <table class="lead-times" aria-labelledby="timelines-heading">
           <tbody>
             <tr>
               <th scope="row"><span class="num-word">Under</span> $50K</th>
@@ -64,8 +79,20 @@ import team from '../../content/team.json';
         <p class="note"><span class="note-label">Note</span> Delivery dates can vary based on project complexity, material lead times, and schedule capacity. Our team will communicate if the lead time is different than stated above.</p>
       </div>
 
+      <div class="flow-block flow-block-last faq">
+        <h2 class="faq-title">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          {faq.map((f: { question: string; answer: string }) => (
+            <details class="faq-item">
+              <summary class="faq-q"><span>{f.question}</span><span class="faq-sign" aria-hidden="true"></span></summary>
+              <p class="faq-a">{f.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+
       <div class="process-block team-block">
-        <span class="label">Our Team</span>
+        <h2 class="label team-heading">Our Team</h2>
         <div class="team-grid">
           {team.map((m: { name: string; title: string; photo: string }) => (
             <div class="member">
@@ -224,6 +251,66 @@ import team from '../../content/team.json';
     letter-spacing: var(--track-caps);
     text-transform: uppercase;
     color: var(--color-subhead);
+  }
+
+  /* FAQ: native details/summary, so it opens by mouse, keyboard and screen
+     reader with no script. Left-aligned in the same --measure column as the
+     blocks above; a Stone hairline between items, like the approvals list. */
+  .faq-title {
+    margin: 0 0 2rem;
+  }
+
+  .faq-item {
+    border-top: 1px solid var(--stone);
+  }
+
+  .faq-item:last-child {
+    border-bottom: 1px solid var(--stone);
+  }
+
+  .faq-q {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.5rem;
+    padding: 1.4rem 0;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-headline);
+    font-size: var(--size-headline-minor);
+    font-weight: var(--weight-headline);
+    line-height: 1.4;
+  }
+
+  .faq-q::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Open/closed sign in the Walnut subhead colour; decorative only (the
+     summary already reports expanded or collapsed to screen readers). */
+  .faq-sign::after {
+    content: '+';
+    flex-shrink: 0;
+    font-family: var(--font-subhead);
+    font-size: var(--size-body);
+    font-weight: var(--weight-subhead);
+    color: var(--color-subhead);
+  }
+
+  .faq-item[open] .faq-sign::after {
+    content: '\2212'; /* minus sign */
+  }
+
+  .faq-a {
+    margin: 0;
+    padding: 0 0 1.4rem;
+  }
+
+  /* "Our Team" is an h2 for the outline but keeps the caps label look:
+     the label's line height, not the h2's. */
+  .team-heading {
+    line-height: inherit;
+    text-wrap: wrap;
   }
 
   .process-block {

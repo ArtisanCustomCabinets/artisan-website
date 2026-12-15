@@ -90,14 +90,29 @@ Where it departs from `brand/reveal-brand-identity.html`:
 
 - Headline is 40px on desktop and 30px on phones (brand scale: 47 and 29).
 - Paragraph line height is 1.6 (site body text: 1.65).
-- The lead-in line is Inter Light 300 at 16px in Walnut: body-weight text in
-  Walnut at a size off the type scale (brand body is 18px; Walnut is kept for
-  subheaders and accents).
+- The lead-in line is Inter Light 300 at 16px, a size off the type scale
+  (brand body is 18px). Its colour is Slate (`--slate`, the muted
+  secondary-text colour), changed from Walnut on Dec 14, 2026 (Erica).
 - Text is centered in a 640px column; elsewhere on inner pages text is
   left-aligned in a 68ch column.
 - Padding is a fixed 80px (56px on phones), not `--space-section`.
 
+### Our Process FAQ
+
+Added Dec 14, 2026 (Erica). "Frequently Asked Questions" sits on Our
+Process between the timelines and Our Team. The questions and answers live
+in **`content/faq.json`**; the page's accordion (native details/summary, no
+script) and the page's FAQPage search data are both built from that file,
+so editing it changes both. Keep the lead time answer in step with the
+timelines table on the same page. Questions use the approvals list look
+(Cormorant Light, Stone hairlines); the open/closed sign is a Walnut +/-.
+
 ## Search engines and Google tags
+
+- Each page's title and description are set at the top of that page file
+  (`src/pages/*.astro`); the og and twitter tags copy them.
+- Our Process also writes one FAQPage JSON-LD block (Base.astro's `schema`
+  prop), built from `content/faq.json`.
 
 - The business data search engines read (one `HomeAndConstructionBusiness`
   JSON-LD block on every page) is built in `src/layouts/Base.astro` from
