@@ -21,7 +21,7 @@ export const SITE = {
     zip: '85027',
   },
   roc: 'ROC #347969',
-  instagramUrl: 'https://www.instagram.com/artisan_custom_cabinets/',
+  instagramUrl: 'https://www.instagram.com/revealcabinetco/',
   geo: { lat: 33.6768, lng: -112.1093 },
   // Other name the business is known by (search listing data only).
   alternateName: 'Artisan Custom Cabinets',
