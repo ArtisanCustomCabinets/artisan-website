@@ -92,20 +92,62 @@
 
   --nav-h: 4.25rem;
 
-  /* Follow us on Instagram: the band above the footer on every page but
-     Request a Bid, and the prompt after a bid is sent
-     (components/InstagramCta.astro). Added Dec 14, 2026; how it differs
-     from the brand sheet is in README. */
-  --size-ig-headline: 32px;    /* band headline; phones: 26px, below */
-  --size-ig-prompt: 16px;      /* the line under the bid confirmation */
-  --space-ig-band: 64px;       /* band top and bottom padding; phones: 48px, below */
-  --space-ig-bid: 40px;        /* confirmation to the prompt's short rule */
-  --ig-band-max: 1100px;       /* widest the band's content runs */
-  --ig-rule-length: 80px;      /* the short Walnut rule above the prompt */
-  --rule-width: 1px;           /* band top line and the short rule */
-  --pad-btn-solid-y: 16px;     /* the solid Ink Follow button */
-  --pad-btn-solid-x: 36px;     /* phones: shrinks toward 16px, below */
-  --tap-min: 48px;             /* smallest height for that button */
+  /* Footer and Instagram button colours (Erica, Dec 15, 2026). Not on the
+     brand sheet; contrast on Parchment noted where the colour is text. */
+  --color-footer-text: #4A443D;      /* footer column text; 8.53:1 */
+  --color-fine-print: #8A8178;       /* footer copyright line; 3.39:1 */
+  --color-divider-warm: #D8CFC3;     /* footer divider above the copyright */
+  --color-btn-quiet-border: #C9BBA9; /* Follow on Instagram button border */
+  --color-btn-quiet-text: #6B6259;   /* Follow on Instagram button text; 5.30:1 */
+
+  /* Shared lines and tap sizes. */
+  --rule-width: 1px;           /* Walnut lines: footer top, the short rules */
+  --rule-short: 80px;          /* the short centered Walnut rule */
+  --tap-min: 48px;             /* smallest height for a footer button */
+  --tap-min-link: 44px;        /* smallest tap height for a text link on phones */
+
+  /* Footer (components/Footer.astro, content/footer.json). Added Dec 16,
+     2026 (Erica); how it differs from the brand sheet is in README. */
+  --space-footer-top: 80px;
+  --space-footer-bottom: 36px;
+  --footer-logo-w: 220px;
+  --space-footer-rule-above: 32px; /* logo to the short rule */
+  --space-footer-rule-below: 48px; /* short rule to the columns */
+  --footer-max: 1100px;            /* widest the columns and divider run */
+  --space-footer-divider: 56px;    /* columns to the divider */
+  --space-footer-fine: 24px;       /* divider to the copyright line */
+  --size-footer-label: 11px;       /* VISIT, CONTACT, WORK WITH US */
+  --track-footer-label: 0.2em;
+  --space-footer-label: 12px;      /* label to its column text */
+  --size-footer-text: 15px;
+  --leading-footer: 1.8;
+  --size-footer-btn: 12px;
+  --track-footer-btn: 0.18em;
+  --pad-footer-btn-y: 15px;
+  --pad-footer-btn-x: 20px;
+  --footer-btn-w: 270px;           /* both buttons, desktop */
+  --footer-btn-w-phone: 320px;     /* phones: full width up to this */
+  --space-footer-btn-gap: 10px;
+  --space-footer-stack: 40px;      /* phones: between stacked columns */
+  --size-footer-icon: 16px;
+
+  /* Instagram text link under the bid confirmation
+     (components/InstagramCta.astro). */
+  --size-text-link: 15px;
+  --weight-text-link: 400;
+  --track-text-link: 0.08em;
+  --space-text-link-underline: 4px; /* text to its Walnut underline */
+  --text-link-nudge: 4px;           /* the arrow slides this far on hover */
+  --space-ig-bid: 40px;             /* confirmation paragraph to the short rule */
+
+  /* Request a Bid confirmation (content/bid-confirmation.json). */
+  --size-confirm-headline: 40px;   /* phones: 30px, below */
+  --measure-confirm: 640px;
+
+  /* "Formerly Artisan Custom Cabinets" line under the home hero
+     (content/home.json). */
+  --size-formerly: 16px;
+  --space-formerly: 24px;          /* above and below the line */
 
   /* Products intro, above Our Custom Door Profiles (content/products-intro.json).
      Added Dec 14, 2026; how it differs from the brand sheet is in README. */
@@ -123,12 +165,7 @@
     --size-hero: var(--step-2);     /* 47px */
     --size-headline: var(--step-1); /* 29px */
     --size-subhead: var(--step-0);  /* 18px */
-    --size-ig-headline: 26px;       /* Instagram band headline */
-    --space-ig-band: 48px;          /* Instagram band padding */
-    /* Follow button sides: 36px, shrinking on narrow phones, never below 16px.
-       372px is the button text plus icon (about 326px), the page gutters
-       (40px) and a little slack, so the padding gives way before the text wraps. */
-    --pad-btn-solid-x: clamp(16px, calc((100vw - 372px) / 2), 36px);
+    --size-confirm-headline: 30px;  /* Request a Bid confirmation */
     --size-intro-headline: 30px;    /* Products intro headline */
     --space-intro: 56px;            /* Products intro padding */
   }

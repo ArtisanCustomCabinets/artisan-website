@@ -2,18 +2,20 @@
 import Base from '../layouts/Base.astro';
 import InstagramCta from '../components/InstagramCta.astro';
 import { SITE } from '../config';
+import thanks from '../../content/bid-confirmation.json';
 ---
 
 <Base
   title="Request a Bid | Reveal Cabinet Co | Phoenix, AZ"
   description="Request a custom cabinetry bid, Reveal Cabinet Co, Phoenix, Arizona."
-  instagramBand={false}
 >
   <section class="section section-page">
     <div class="container">
       <div class="form-col">
-        <span class="label">Request a Bid</span>
-        <h1>Tell us about the project.</h1>
+        <div id="bid-intro">
+          <span class="label">Request a Bid</span>
+          <h1>Tell us about the project.</h1>
+        </div>
 
         <form id="bid-form" novalidate>
           <div class="field">
@@ -146,10 +148,10 @@ import { SITE } from '../config';
           <button class="btn" type="submit" id="submit-btn">Send bid request</button>
         </form>
 
-        <div class="form-success" id="form-success" tabindex="-1" hidden>
-          <p class="success-line">Received.</p>
-          <p class="muted">You'll hear from us soon.</p>
-          <InstagramCta variant="bid" />
+        <div class="form-success" id="form-success" hidden>
+          <h1 class="success-title" id="success-title" tabindex="-1">{thanks.heading}</h1>
+          <p class="success-text">{thanks.paragraph}</p>
+          <InstagramCta />
         </div>
 
         <div class="direct">
@@ -278,11 +280,33 @@ import { SITE } from '../config';
     line-height: 2;
   }
 
-  .form-success .success-line {
+  /* After a successful send: centered confirmation in place of the intro. */
+  .form-success {
+    max-width: var(--measure-confirm);
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .success-title {
     font-family: var(--font-headline);
-    font-size: var(--size-headline);
+    font-size: var(--size-confirm-headline);
     font-weight: var(--weight-headline);
-    margin-bottom: 0.5rem;
+    color: var(--ink);
+    margin: 0 0 1.5rem;
+    /* Scrolled to the top of the screen, clear of the fixed nav. */
+    scroll-margin-top: calc(var(--nav-h) + var(--space-gutter));
+  }
+
+  .success-title:focus {
+    outline: none;
+  }
+
+  .success-text {
+    font-family: var(--font-body);
+    font-weight: var(--weight-body);
+    font-size: var(--size-body);
+    margin: 0 auto;
+    max-width: none;
   }
 </style>
 
@@ -293,6 +317,8 @@ import { SITE } from '../config';
   const button = document.getElementById('submit-btn') as HTMLButtonElement;
   const errorEl = document.getElementById('form-error') as HTMLParagraphElement;
   const successEl = document.getElementById('form-success') as HTMLDivElement;
+  const introEl = document.getElementById('bid-intro') as HTMLDivElement;
+  const successTitle = document.getElementById('success-title') as HTMLHeadingElement;
   const plans = document.getElementById('f-plans') as HTMLInputElement;
 
   const MAX_TOTAL = 25 * 1024 * 1024;
@@ -378,8 +404,11 @@ import { SITE } from '../config';
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
       form.hidden = true;
+      introEl.hidden = true;
       successEl.hidden = false;
-      successEl.focus();
+      // Heading to the top of the screen; focus it so screen readers announce it.
+      successTitle.scrollIntoView({ block: 'start' });
+      successTitle.focus({ preventScroll: true });
     } catch {
       // Typed content stays untouched in the form.
       showError(`Something went wrong and the request wasn't sent. Please try again, or email your plans to ${FALLBACK} and we'll take it from there.`);

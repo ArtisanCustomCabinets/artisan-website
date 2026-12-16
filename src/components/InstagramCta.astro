@@ -1,113 +1,52 @@
 ---
 /**
- * Follow us on Instagram. One component, two uses, one Follow button:
- *   variant="band" (default): the slim band above the footer on every page
- *     except Request a Bid (placed by layouts/Base.astro).
- *   variant="bid": the prompt under the Request a Bid confirmation. It sits
- *     inside #form-success, so it shows only after a bid is sent.
- * The text lines live in content/instagram.json; the address lives only in
- * src/config.ts (SITE.instagramUrl) and the account name on the button is
- * read from it, never typed here.
+ * The Instagram prompt under the Request a Bid confirmation: a short Walnut
+ * rule, the "While you wait" line, then a text link "Follow @account" with
+ * an arrow. It sits inside #form-success, so it shows only after a bid is
+ * sent. Text lives in content/instagram.json; the address lives only in
+ * src/config.ts (SITE.instagramUrl) and the account name is read from it,
+ * never typed here. The footer carries the site-wide Instagram button.
  */
 import { SITE } from '../config';
 import copy from '../../content/instagram.json';
 
-interface Props {
-  variant?: 'band' | 'bid';
-}
-
-const { variant = 'band' } = Astro.props;
-const band = variant === 'band';
-const Tag = band ? 'section' : 'div';
-
 const account = new URL(SITE.instagramUrl).pathname.split('/').filter(Boolean)[0] ?? '';
 ---
 
-<Tag class:list={['ig', band ? 'ig-band' : 'ig-bid']} aria-labelledby={band ? 'ig-band-title' : undefined}>
-  <div class="ig-inner">
-    {band ? (
-      <div class="ig-text">
-        <p class="ig-eyebrow">{copy.eyebrow}</p>
-        <h2 id="ig-band-title" class="ig-headline">{copy.headline}</h2>
-      </div>
-    ) : (
-      <>
-        <span class="ig-rule" aria-hidden="true"></span>
-        <p class="ig-bid-line">{copy.bidPrompt}</p>
-      </>
-    )}
-    <a
-      class="ig-btn"
-      href={SITE.instagramUrl}
-      target="_blank"
-      rel="noopener"
-      aria-label={`Follow ${SITE.name} on Instagram`}
-    >
+<div class="ig-bid">
+  <span class="ig-rule" aria-hidden="true"></span>
+  <p class="ig-bid-line">{copy.bidPrompt}</p>
+  <a
+    class="ig-link"
+    href={SITE.instagramUrl}
+    target="_blank"
+    rel="noopener"
+    aria-label={`Follow ${SITE.name} on Instagram`}
+  >
+    <span class="ig-link-inner">
+      <span>{copy.linkLabel} @{account}</span>
       <svg
-        class="ig-icon"
-        viewBox="0 0 24 24"
-        width="18"
-        height="18"
+        class="ig-arrow"
+        viewBox="0 0 16 16"
+        width="14"
+        height="14"
         fill="none"
         stroke="currentColor"
-        stroke-width="1.5"
+        stroke-width="1.25"
         stroke-linecap="round"
         stroke-linejoin="round"
         aria-hidden="true"
         focusable="false"
       >
-        <rect x="3" y="3" width="18" height="18" rx="5" />
-        <circle cx="12" cy="12" r="4" />
-        <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" stroke="none" />
+        <path d="M2 8h12M9.5 3.5 14 8l-4.5 4.5" />
       </svg>
-      <span>{copy.buttonLabel} @{account}</span>
-    </a>
-  </div>
-</Tag>
+    </span>
+  </a>
+</div>
 
 <style>
-  /* ---- Band (every page but Request a Bid) ---- */
-  .ig-band {
-    background: var(--parchment);
-    border-top: var(--rule-width) solid var(--walnut);
-    padding: var(--space-ig-band) var(--space-gutter);
-  }
-
-  .ig-band .ig-inner {
-    max-width: var(--ig-band-max);
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-  }
-
-  .ig-eyebrow {
-    margin: 0 0 0.75rem;
-    font-family: var(--font-subhead);
-    font-weight: var(--weight-subhead);
-    font-size: var(--size-small);
-    letter-spacing: var(--track-caps);
-    text-transform: uppercase;
-    color: var(--walnut);
-    max-width: none;
-  }
-
-  .ig-headline {
-    margin: 0;
-    font-family: var(--font-headline);
-    font-weight: var(--weight-headline);
-    font-size: var(--size-ig-headline);
-    line-height: 1.2;
-    color: var(--ink);
-  }
-
-  /* ---- Bid prompt (inside the Request a Bid confirmation) ---- */
   .ig-bid {
     margin-top: var(--space-ig-bid);
-  }
-
-  .ig-bid .ig-inner {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -116,70 +55,73 @@ const account = new URL(SITE.instagramUrl).pathname.split('/').filter(Boolean)[0
 
   .ig-rule {
     display: block;
-    width: var(--ig-rule-length);
+    width: var(--rule-short);
     height: var(--rule-width);
     background: var(--walnut);
     margin-bottom: 1.5rem;
   }
 
   .ig-bid-line {
-    margin: 0 0 1.5rem;
+    margin: 0 0 1.25rem;
     font-family: var(--font-body);
     font-weight: var(--weight-body);
-    font-size: var(--size-ig-prompt);
-    color: var(--ink);
+    font-size: var(--size-body);
+    color: var(--slate);
     max-width: none;
   }
 
-  /* ---- The Follow button (both uses) ---- */
-  .ig-btn {
-    flex: none;
+  /* Text link: no box; the Walnut line under it spans text and arrow. */
+  .ig-link {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 0.75em;
-    min-height: var(--tap-min);
-    padding: var(--pad-btn-solid-y) var(--pad-btn-solid-x);
     font-family: var(--font-ui);
-    font-weight: var(--weight-ui);
-    font-size: var(--size-ui);
-    letter-spacing: var(--track-caps);
-    text-transform: uppercase;
-    text-align: center;
-    color: var(--parchment);
-    background: var(--ink);
+    font-weight: var(--weight-text-link);
+    font-size: var(--size-text-link);
+    letter-spacing: var(--track-text-link);
+    color: var(--ink);
+    background: none;
     border: 0;
     border-radius: 0;
-    transition: background-color 0.2s ease-out;
   }
 
-  .ig-btn:hover,
-  .ig-btn:focus-visible {
-    background: var(--walnut);
-    color: var(--parchment);
+  .ig-link-inner {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    padding-bottom: var(--space-text-link-underline);
+    border-bottom: var(--rule-width) solid var(--walnut);
+    line-height: 1.4;
+  }
+
+  .ig-arrow {
+    flex: none;
+    transition: transform 0.2s ease;
+  }
+
+  .ig-link:hover {
+    color: var(--walnut);
     text-decoration: none;
   }
 
-  .ig-icon {
-    flex: none;
+  .ig-link:hover .ig-arrow {
+    transform: translateX(var(--text-link-nudge));
   }
 
-  /* Phones: stacked and centered. */
+  /* Phones: a taller tap area from padding, no visible box. */
   @media (max-width: 767.98px) {
-    .ig-band .ig-inner {
-      flex-direction: column;
-      text-align: center;
-      gap: 1.75rem;
-    }
-
-    .ig-btn {
-      max-width: 100%;
+    .ig-link {
+      min-height: var(--tap-min-link);
+      padding-block: 10px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ig-btn {
+    .ig-arrow {
       transition: none;
+    }
+
+    .ig-link:hover .ig-arrow {
+      transform: none;
     }
   }
 </style>

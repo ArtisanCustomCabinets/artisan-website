@@ -1,6 +1,4 @@
 {
-  "eyebrow": "Follow Along",
-  "headline": "See our latest work on Instagram",
-  "buttonLabel": "Follow",
+  "linkLabel": "Follow",
   "bidPrompt": "While you wait, see what we're building right now."
 }

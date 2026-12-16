@@ -10,6 +10,7 @@ import { SITE } from '../config';
  * No placeholder testimonial ever renders.
  */
 import quotes from '../../content/quotes.json';
+import home from '../../content/home.json';
 ---
 
 <Base
@@ -38,6 +39,8 @@ import quotes from '../../content/quotes.json';
       </div>
     </div>
   </section>
+
+  <p class="formerly">{home.formerlyLine}</p>
 
   {quotes.length > 0 && (
     <section class="section quotes">
@@ -135,6 +138,18 @@ import quotes from '../../content/quotes.json';
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.35em;
+  }
+
+  /* ---- Formerly line, under the hero ---- */
+  .formerly {
+    margin: 0 auto;
+    max-width: none;
+    padding: var(--space-formerly) var(--space-gutter);
+    text-align: center;
+    font-family: var(--font-body);
+    font-weight: var(--weight-body);
+    font-size: var(--size-formerly);
+    color: var(--slate);
   }
 
   /* ---- Testimonials (renders only with real content) ---- */
