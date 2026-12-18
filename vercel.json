@@ -13,6 +13,7 @@
     { "source": "/gallery/paradise-valley-kitchen-study", "destination": "/gallery/", "permanent": false },
     { "source": "/gallery/paradise-valley-kitchen-study/", "destination": "/gallery/", "permanent": false },
     { "source": "/gallery/arcadia-guest-house", "destination": "/gallery/", "permanent": false },
-    { "source": "/gallery/arcadia-guest-house/", "destination": "/gallery/", "permanent": false }
+    { "source": "/gallery/arcadia-guest-house/", "destination": "/gallery/", "permanent": false },
+    { "source": "/p/:line", "destination": "https://hub.revealcabinetco.com/p/:line", "permanent": false }
   ]
 }
