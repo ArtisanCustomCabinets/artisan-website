@@ -1,0 +1,79 @@
+---
+/**
+ * One captioned photo on a Gallery tab (KITCHENS, BATHS, FUNCTIONAL
+ * SPACES). Caption pieces come from the photo's entry in
+ * content/galleries/<category>.json: caption, project, awardTag.
+ */
+import Pic from './Pic.astro';
+import page from '../../content/gallery-page.json';
+import { findProject, projectHref, type GalleryPhoto } from '../lib/galleries';
+
+interface Props {
+  src: string;
+  photo: GalleryPhoto;
+}
+const { src, photo } = Astro.props;
+const project = photo.project ? findProject(photo.project) : undefined;
+const hasCaption = Boolean(photo.caption || project || photo.awardTag);
+---
+
+<figure class="gallery-item">
+  <Pic src={src} alt={photo.alt} sizes="(min-width: 761px) 600px, 94vw" />
+  {hasCaption && (
+    <figcaption>
+      {photo.caption}
+      {photo.caption && project && ` ${page.separator} `}
+      {project && (
+        <>
+          {`${page.fromWord} `}<a href={projectHref(project.slug)}>{project.name}</a>{` ${page.arrow}`}
+        </>
+      )}
+      {photo.awardTag && <span class="award-tag">{photo.awardTag}</span>}
+    </figcaption>
+  )}
+</figure>
+
+<style>
+  .gallery-item {
+    margin: 0;
+  }
+
+  .gallery-item :global(picture) {
+    display: block;
+  }
+
+  .gallery-item :global(img) {
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+  }
+
+  figcaption {
+    font-size: var(--size-caption);
+    line-height: var(--leading-caption);
+    color: var(--color-text-warm);
+    padding-top: 10px;
+  }
+
+  figcaption a {
+    color: var(--ink);
+    border-bottom: var(--rule-width) solid var(--walnut);
+    text-decoration: none;
+  }
+
+  figcaption a:hover {
+    text-decoration: none;
+  }
+
+  .award-tag {
+    color: var(--walnut);
+    font-family: var(--font-text);
+    font-weight: var(--weight-semibold);
+    font-size: var(--size-award-tag);
+    letter-spacing: var(--track-award-tag);
+    text-transform: uppercase;
+    margin-left: 6px;
+  }
+</style>

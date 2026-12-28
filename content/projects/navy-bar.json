@@ -1,0 +1,17 @@
+{
+  "name": "Navy Bar",
+  "slug": "navy-bar",
+  "order": 3,
+  "builder": "",
+  "tags": ["Phoenix", "Wet Bar"],
+  "badge": "",
+  "description": "A custom color navy wet bar with arched glass display cabinets, brass inlay details and a marble waterfall island.",
+  "award": null,
+  "title": "Navy Bar | Custom Color Wet Bar Cabinetry Phoenix | Reveal Cabinet Co",
+  "metaDescription": "A custom color navy wet bar with arched glass display cabinets, brass inlay details and a marble waterfall island.",
+  "cover": "functional-spaces/navy-bar-arched-glass-cabinets-phoenix.jpg",
+  "rows": [
+    { "photos": ["functional-spaces/navy-bar-arched-glass-cabinets-phoenix.jpg"] },
+    { "photos": ["functional-spaces/navy-bar-marble-waterfall-island-phoenix.jpg", "functional-spaces/navy-bar-brass-inlay-detail-phoenix.jpg"] }
+  ]
+}

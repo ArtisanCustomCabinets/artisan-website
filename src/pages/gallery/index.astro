@@ -1,48 +1,176 @@
 ---
+/**
+ * Gallery: four tabs. PROJECTS (cards from content/projects/*.json) then
+ * one tab per content/galleries/*.json file, in "order". Every tab is in
+ * the HTML; the script only shows one at a time. Each tab is also a link
+ * (#projects, #kitchens, #baths, #functional-spaces) that opens it.
+ * Words: content/gallery-page.json.
+ */
 import Base from '../../layouts/Base.astro';
-import Pic from '../../components/Pic.astro';
-import { categories, photoSrc } from '../../lib/galleries';
+import ProjectCard from '../../components/ProjectCard.astro';
+import GalleryItem from '../../components/GalleryItem.astro';
+import page from '../../../content/gallery-page.json';
+import { categories, photoSrc, projects, tabPhotos } from '../../lib/galleries';
+
+const tabs = [
+  { id: page.projectsTabId, label: page.projectsTabLabel },
+  ...categories.map((c) => ({ id: c.tabId ?? c.slug, label: c.tabLabel ?? c.name })),
+];
+const defaultTab = tabs[0].id;
 ---
 
-<Base
-  title="Custom Kitchen & Bath Cabinetry Projects | Scottsdale & Phoenix"
-  description="Custom kitchens, bathrooms and functional spaces built by Reveal Cabinet Co for luxury homes across Phoenix, Scottsdale and Paradise Valley."
->
+<Base title={page.title} description={page.description}>
   <section class="section section-page">
-    <div class="container">
-      <h1>Gallery</h1>
+    <div class="container gallery-container">
+      <h1>{page.heading}</h1>
 
-      <div class="work-grid">
-        {categories.map((c) => (
-          <a href={`/gallery/${c.slug}/`} class="card">
-            <div class="card-media">
-              <Pic
-                src={photoSrc(c, c.photos[0])}
-                alt={c.photos[0].alt}
-                sizes="(min-width: 900px) 580px, 94vw"
-              />
-            </div>
-            <h2 class="label card-title">{c.name}</h2>
+      <div class="gallery-tabs" role="tablist" aria-label={page.heading} data-default={defaultTab}>
+        {tabs.map((t) => (
+          <a
+            class="gallery-tab"
+            role="tab"
+            id={`tab-${t.id}`}
+            href={`#${t.id}`}
+            data-tab={t.id}
+            aria-controls={`panel-${t.id}`}
+            aria-selected={t.id === defaultTab ? 'true' : 'false'}
+            tabindex={t.id === defaultTab ? '0' : '-1'}
+          >
+            {t.label}
           </a>
         ))}
       </div>
+
+      <div class="gallery-grid" role="tabpanel" id={`panel-${page.projectsTabId}`} aria-labelledby={`tab-${page.projectsTabId}`}>
+        {projects.map((p, i) => <ProjectCard project={p} loading={i < 2 ? 'eager' : 'lazy'} />)}
+      </div>
+
+      {categories.map((c) => {
+        const id = c.tabId ?? c.slug;
+        return (
+          <div class="gallery-grid" role="tabpanel" id={`panel-${id}`} aria-labelledby={`tab-${id}`} hidden>
+            {tabPhotos(c).map((photo) => <GalleryItem src={photoSrc(c, photo)} photo={photo} />)}
+          </div>
+        );
+      })}
+
+      <script is:inline>
+        (function () {
+          var list = document.querySelector('.gallery-tabs');
+          if (!list) return;
+          var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+          var ids = tabs.map(function (t) { return t.getAttribute('data-tab'); });
+          var fallback = list.getAttribute('data-default');
+
+          function show(id, focus) {
+            if (ids.indexOf(id) < 0) id = fallback;
+            tabs.forEach(function (t) {
+              var on = t.getAttribute('data-tab') === id;
+              t.setAttribute('aria-selected', on ? 'true' : 'false');
+              t.setAttribute('tabindex', on ? '0' : '-1');
+              var panel = document.getElementById(t.getAttribute('aria-controls'));
+              if (panel) panel.hidden = !on;
+              if (on && focus) t.focus();
+            });
+          }
+
+          function fromHash() {
+            show(decodeURIComponent(location.hash.replace(/^#/, '')), false);
+          }
+
+          tabs.forEach(function (t, i) {
+            t.addEventListener('click', function (e) {
+              e.preventDefault();
+              var id = t.getAttribute('data-tab');
+              // Shareable address without jumping the page.
+              history.replaceState(null, '', '#' + id);
+              show(id, false);
+            });
+            t.addEventListener('keydown', function (e) {
+              var next = null;
+              if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+              else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+              else if (e.key === 'Home') next = 0;
+              else if (e.key === 'End') next = tabs.length - 1;
+              if (next === null) return;
+              e.preventDefault();
+              tabs[next].click();
+              tabs[next].focus();
+            });
+          });
+
+          window.addEventListener('hashchange', fromHash);
+          fromHash();
+        })();
+      </script>
     </div>
   </section>
 </Base>
 
 <style>
+  /* Full content width whichever tab is open (other inner pages fit their content). */
+  .section-page > .container.gallery-container {
+    width: auto;
+  }
+
   h1 {
-    margin-bottom: calc(var(--space-section) * 0.6);
+    margin-bottom: 0;
   }
 
-  /* Gap between cards comes from the shared grid rule in global.css (Products uses it too). */
-  .work-grid {
+  .gallery-tabs {
+    display: flex;
+    gap: var(--space-tabs-gap);
+    border-bottom: var(--rule-width) solid var(--color-line-light);
+    margin: var(--space-tabs-gap) 0 var(--space-tabs-below);
+    /* Phones: the row scrolls sideways instead of wrapping. */
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .gallery-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gallery-tab {
+    flex: none;
+    white-space: nowrap;
+    font-family: var(--font-text);
+    font-weight: var(--weight-subhead);
+    font-size: var(--size-tab);
+    letter-spacing: var(--track-tab);
+    text-transform: uppercase;
+    line-height: 1.4;
+    color: var(--color-tab-muted);
+    padding: 0 0 var(--pad-tab-bottom);
+    border-bottom: var(--tab-underline) solid transparent;
+    margin-bottom: calc(var(--rule-width) * -1);
+    background: none;
+    cursor: pointer;
+  }
+
+  .gallery-tab:hover {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .gallery-tab[aria-selected='true'] {
+    color: var(--ink);
+    border-color: var(--walnut);
+  }
+
+  .gallery-grid {
     display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-gallery-row) var(--space-gallery-col);
   }
 
-  @media (min-width: 900px) {
-    .work-grid {
-      grid-template-columns: 1fr 1fr;
+  .gallery-grid[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    .gallery-grid {
+      grid-template-columns: 1fr;
     }
   }
 </style>

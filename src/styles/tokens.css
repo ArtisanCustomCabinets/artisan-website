@@ -157,6 +157,63 @@
   --measure-intro: 640px;      /* widest the intro lines run */
   --space-intro: 80px;         /* top and bottom padding; phones: 56px, below */
   --space-intro-gap: 24px;     /* headline to paragraph, paragraph to lead-in */
+
+  /* Gallery tabs, project cards, project pages and the home "As Featured
+     In" awards (Erica, Dec 28, 2026). How they differ from the brand
+     sheet is in README. Two extra weights are loaded for these only
+     (layouts/Base.astro): Cormorant Garamond 400 and Inter 600. */
+  --weight-headline-regular: 400; /* Cormorant: featured title, project names */
+  --weight-regular: 400;          /* Inter: award card text, project description */
+  --weight-semibold: 600;         /* Inter: award card headings, badge, award tag */
+  --color-line-light: #D9D2C7;    /* tab row line, featured section top line */
+  --color-text-warm: #6B6560;     /* captions, card text, project meta; 5.10:1 */
+  --color-tab-muted: #8F8880;     /* inactive tabs; 3.11:1 */
+  --color-credit: #9A928A;        /* "Photo courtesy of" line; 2.72:1 */
+
+  /* Gallery tabs (src/pages/gallery/index.astro) */
+  --size-tab: 11px;
+  --track-tab: 0.25em;
+  --space-tabs-gap: 28px;         /* between tabs; also heading to tabs */
+  --space-tabs-below: 34px;       /* tab row to the grid */
+  --pad-tab-bottom: 11px;
+  --tab-underline: 2px;
+  --space-gallery-row: 46px;
+  --space-gallery-col: 31px;
+
+  /* Project cards and captions */
+  --size-badge: 9px;
+  --track-badge: 0.24em;
+  --pad-badge: 6px 9px;
+  --inset-badge: 12px;
+  --size-tags: 10px;
+  --track-tags: 0.26em;
+  --size-project-name: 25px;
+  --size-project-builder: 13px;
+  --size-caption: 12px;           /* captions, "4 photos · View project" */
+  --leading-caption: 1.5;
+  --size-award-tag: 9px;
+  --track-award-tag: 0.2em;
+
+  /* Project pages (src/pages/projects/[slug].astro) */
+  --size-project-title: 42px;     /* phones: 30px, below */
+  --size-project-desc: 14px;
+  --measure-project-desc: 640px;
+  --space-project-photos: 31px;   /* between photos, same as the gallery columns */
+
+  /* As Featured In, home (content/awards.json) */
+  --featured-max: 1000px;
+  --pad-featured: 48px 24px 56px;
+  --size-featured-kicker: 12px;
+  --track-featured-kicker: 0.25em;
+  --size-featured-title: 38px;    /* phones: 30px, below */
+  --space-featured-title: 14px 0 40px;
+  --space-featured-gap: 56px;     /* phones: 44px, below */
+  --size-featured-heading: 16px;
+  --size-featured-text: 14.5px;
+  --leading-featured-text: 1.7;
+  --size-featured-link: 12px;
+  --track-featured-link: 0.2em;
+  --size-featured-credit: 11px;
 }
 
 /* Phones: every size role drops one step; body and small hold. */
@@ -168,5 +225,14 @@
     --size-confirm-headline: 30px;  /* Request a Bid confirmation */
     --size-intro-headline: 30px;    /* Products intro headline */
     --space-intro: 56px;            /* Products intro padding */
+  }
+}
+
+/* Gallery, project pages and As Featured In switch at 760px (Erica). */
+@media (max-width: 760px) {
+  :root {
+    --size-featured-title: 30px;
+    --space-featured-gap: 44px;
+    --size-project-title: 30px;
   }
 }

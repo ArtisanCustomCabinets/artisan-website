@@ -11,6 +11,7 @@ import { SITE } from '../config';
  */
 import quotes from '../../content/quotes.json';
 import home from '../../content/home.json';
+import awards from '../../content/awards.json';
 ---
 
 <Base
@@ -19,6 +20,7 @@ import home from '../../content/home.json';
   navOverlay={true}
   preloadImage="/images/hero.jpg"
   preloadImageMobile="/images/hero-mobile.jpg"
+  award={awards.schemaAwards}
 >
   <section class="hero">
     <Pic
@@ -59,12 +61,25 @@ import home from '../../content/home.json';
     </section>
   )}
 
-  <div class="container">
-    <hr class="hairline" />
-    <p class="trust-band muted">
-      Phoenix, Arizona · {SITE.roc} · Luxury general contractors and designers
-    </p>
-  </div>
+  <section class="featured" aria-labelledby="featured-title">
+    <p class="featured-kicker">{awards.kicker}</p>
+    <h2 id="featured-title" class="featured-title">{awards.title}</h2>
+    <div class="featured-grid">
+      {awards.cards.map((card) => (
+        <article class="featured-card">
+          <div class="featured-media">
+            <Pic src={card.image} alt={card.alt} sizes="(min-width: 761px) 472px, 94vw" />
+          </div>
+          <h3>{card.heading}</h3>
+          <p>{card.text}</p>
+          <a class="featured-link" href={card.url} target="_blank" rel="noopener">{card.linkLabel}</a>
+          {card.credit.trim() && (
+            <p class="featured-credit">{awards.creditPrefix} {card.credit.trim()}</p>
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
 </Base>
 
 <style>
@@ -176,12 +191,102 @@ import home from '../../content/home.json';
     font-size: var(--size-small);
   }
 
-  /* ---- Trust band ---- */
-  .trust-band {
+  /* ---- As Featured In (content/awards.json) ---- */
+  .featured {
+    max-width: var(--featured-max);
+    margin: 0 auto;
+    padding: var(--pad-featured);
+    border-top: var(--rule-width) solid var(--color-line-light);
+    text-align: left;
+  }
+
+  .featured-kicker {
+    text-align: center;
+    font-family: var(--font-text);
+    font-weight: var(--weight-subhead);
+    font-size: var(--size-featured-kicker);
+    line-height: 1;
+    letter-spacing: var(--track-featured-kicker);
+    text-transform: uppercase;
+    color: var(--walnut);
     margin: 0;
-    padding: 2rem 0;
-    font-size: var(--size-small);
-    letter-spacing: 0.04em;
     max-width: none;
+  }
+
+  .featured-title {
+    text-align: center;
+    font-family: var(--font-headline);
+    font-weight: var(--weight-headline-regular);
+    font-size: var(--size-featured-title);
+    color: var(--ink);
+    margin: var(--space-featured-title);
+  }
+
+  .featured-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-featured-gap);
+  }
+
+  .featured-media {
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+  }
+
+  .featured-media :global(picture) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .featured-media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .featured-card h3 {
+    font-family: var(--font-text);
+    font-weight: var(--weight-semibold);
+    font-size: var(--size-featured-heading);
+    line-height: 1.12;
+    color: var(--ink);
+    margin: 22px 0 10px;
+  }
+
+  .featured-card p {
+    font-family: var(--font-text);
+    font-weight: var(--weight-regular);
+    font-size: var(--size-featured-text);
+    line-height: var(--leading-featured-text);
+    color: var(--color-text-warm);
+    margin: 0 0 16px;
+  }
+
+  .featured-link {
+    font-family: var(--font-text);
+    font-weight: var(--weight-subhead);
+    font-size: var(--size-featured-link);
+    letter-spacing: var(--track-featured-link);
+    text-transform: uppercase;
+    color: var(--walnut);
+    text-decoration: none;
+  }
+
+  .featured-link:hover {
+    text-decoration: underline;
+  }
+
+  .featured-card .featured-credit {
+    font-size: var(--size-featured-credit);
+    color: var(--color-credit);
+    margin-top: 6px;
+  }
+
+  @media (max-width: 760px) {
+    .featured-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

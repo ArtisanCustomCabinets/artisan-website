@@ -1,11 +1,19 @@
 {
   "name": "Functional Spaces",
   "slug": "functional-spaces",
+  "tabId": "functional-spaces",
+  "tabLabel": "Functional Spaces",
   "order": 3,
   "photos": [
-    { "file": "01.jpg", "alt": "White oak flat-panel sideboard built-in with marble top — Phoenix custom cabinetry" },
-    { "file": "02.jpg", "alt": "Navy painted home bar built-in with brass trim and lighted display uppers — Phoenix custom cabinetry" },
-    { "file": "03.jpg", "alt": "White painted built-in shelving wall with integrated lighting — Phoenix custom cabinetry" },
-    { "file": "04.jpg", "alt": "White oak media wall with bar nook and glass display cabinet — Phoenix custom cabinetry" }
+    { "file": "custom-color-black-library-bookcase-phoenix.jpg", "alt": "Custom color black built-in library bookcase with lower cabinets, Phoenix AZ", "caption": "Custom color black library bookcase with arched surround" },
+    { "file": "navy-bar-arched-glass-cabinets-phoenix.jpg", "alt": "Custom color navy wet bar cabinets with arched glass doors and brass inlay, Phoenix AZ", "caption": "Custom color navy wet bar with brass inlay", "project": "navy-bar" },
+    { "file": "custom-color-sage-green-mudroom-lockers-phoenix.jpg", "alt": "Custom color sage green mudroom cabinets and lockers with a white oak bench, Phoenix AZ", "caption": "Custom color sage green mudroom lockers with a white oak bench" },
+    { "file": "white-built-in-desk-storage-wall-phoenix.jpg", "alt": "White painted built-in desk with upper cabinets and storage towers, Phoenix AZ", "caption": "White built-in desk and storage wall" },
+    { "file": "white-oak-library-wall-window-phoenix.jpg", "alt": "White oak built-in library shelving framing a window with a window seat, Phoenix AZ", "caption": "White oak library wall framing a window" },
+    { "file": "04.jpg", "alt": "White oak media wall with bar nook and glass display cabinet - Phoenix custom cabinetry", "caption": "White oak media wall with bar nook" },
+    { "file": "01.jpg", "alt": "White oak flat-panel sideboard built-in with marble top - Phoenix custom cabinetry", "inTab": false },
+    { "file": "navy-bar-marble-waterfall-island-phoenix.jpg", "alt": "Painted wet bar island with brass inlay doors and a marble waterfall top, custom color navy - Phoenix custom cabinetry", "inTab": false },
+    { "file": "navy-bar-brass-inlay-detail-phoenix.jpg", "alt": "Painted wet bar doors with brass inlay and brass pulls, custom color navy - Phoenix custom cabinetry", "inTab": false },
+    { "file": "03.jpg", "alt": "White painted built-in shelving wall with integrated lighting - Phoenix custom cabinetry", "inTab": false }
   ]
 }

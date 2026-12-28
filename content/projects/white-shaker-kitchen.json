@@ -1,0 +1,22 @@
+{
+  "name": "White Shaker Kitchen",
+  "slug": "white-shaker-kitchen",
+  "order": 2,
+  "builder": "",
+  "tags": ["Phoenix", "Kitchen", "Pantry"],
+  "badge": "",
+  "description": "White shaker cabinetry with brass hardware, a plaster-style hood, marble island and a full wall of pantry storage with a hidden walk-in door.",
+  "award": null,
+  "title": "White Shaker Kitchen | Custom Kitchen Cabinetry Phoenix | Reveal Cabinet Co",
+  "metaDescription": "White shaker cabinetry with brass hardware, a plaster-style hood, marble island and a full wall of pantry storage with a hidden walk-in door.",
+  "cover": "kitchens/white-shaker-kitchen-01-island-phoenix.jpg",
+  "rows": [
+    { "photos": ["kitchens/white-shaker-kitchen-01-island-phoenix.jpg"] },
+    { "photos": ["kitchens/white-shaker-kitchen-02-hood-sink-phoenix.jpg", "kitchens/white-shaker-kitchen-03-range-wall-phoenix.jpg"] },
+    { "photos": ["kitchens/white-shaker-kitchen-04-island-pantry-phoenix.jpg"] },
+    {
+      "photos": ["kitchens/white-shaker-kitchen-05-pantry-closed-phoenix.jpg", "kitchens/white-shaker-kitchen-06-pantry-open-phoenix.jpg"],
+      "caption": "Closed · Open, the pantry door disappears into the cabinet wall"
+    }
+  ]
+}

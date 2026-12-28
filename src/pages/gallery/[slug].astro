@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Pic from '../../components/Pic.astro';
-import { categories, photoSrc, type GalleryCategory } from '../../lib/galleries';
+import { categories, photoSrc, tabPhotos, type GalleryCategory } from '../../lib/galleries';
 
 export function getStaticPaths() {
   return categories.map((c) => ({ params: { slug: c.slug }, props: { category: c } }));
@@ -20,7 +20,7 @@ const { category } = Astro.props as { category: GalleryCategory };
       <h1>{category.name}</h1>
 
       <div class="photo-grid">
-        {category.photos.map((photo, i) => (
+        {tabPhotos(category).map((photo, i) => (
           <Pic
             src={photoSrc(category, photo)}
             alt={photo.alt}
@@ -34,16 +34,6 @@ const { category } = Astro.props as { category: GalleryCategory };
 </Base>
 
 <style>
-  .back-link {
-    font-family: var(--font-subhead);
-    font-size: var(--size-small);
-    font-weight: var(--weight-subhead);
-    letter-spacing: var(--track-caps);
-    text-transform: uppercase;
-    display: inline-block;
-    margin-bottom: 1.75rem;
-  }
-
   h1 {
     margin-bottom: calc(var(--space-section) * 0.6);
   }

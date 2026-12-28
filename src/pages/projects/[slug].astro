@@ -1,0 +1,138 @@
+---
+/**
+ * One page per project with enough photos (content/projects/<slug>.json,
+ * see projects in lib/galleries.ts). Photos run in the file's "rows":
+ * one photo is full width, two sit side by side (stacked on phones).
+ */
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import ProjectTags from '../../components/ProjectTags.astro';
+import BuiltBy from '../../components/BuiltBy.astro';
+import page from '../../../content/gallery-page.json';
+import { findPhoto, projects, type Project } from '../../lib/galleries';
+
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
+}
+
+const { project } = Astro.props as { project: Project };
+---
+
+<Base title={project.title} description={project.metaDescription}>
+  <section class="section section-page">
+    <div class="container project-container">
+      <a class="back-link" href="/gallery/#projects">{page.backLabel}</a>
+      <ProjectTags tags={project.tags} />
+      <h1 class="project-title">{project.name}</h1>
+      <p class="project-desc">{project.description}</p>
+      <BuiltBy builder={project.builder} />
+      {project.award && (
+        <p class="project-award">
+          <a href={project.award.url} target="_blank" rel="noopener">{project.award.text}</a>
+        </p>
+      )}
+
+      <div class="project-photos">
+        {project.rows.map((row, r) => (
+          <figure class:list={['project-row', { pair: row.photos.length > 1 }]}>
+            <div class="project-row-photos">
+              {row.photos.map((ref) => {
+                const photo = findPhoto(ref);
+                return (
+                  <Pic
+                    src={photo.src}
+                    alt={photo.alt}
+                    sizes={row.photos.length > 1 ? '(min-width: 761px) 600px, 94vw' : '(min-width: 1200px) 1200px, 94vw'}
+                    loading={r === 0 ? 'eager' : 'lazy'}
+                  />
+                );
+              })}
+            </div>
+            {row.caption && <figcaption>{row.caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Full content width (other inner pages fit their content). */
+  .section-page > .container.project-container {
+    width: auto;
+  }
+
+  .project-title {
+    font-family: var(--font-headline);
+    font-weight: var(--weight-headline-regular);
+    font-size: var(--size-project-title);
+    color: var(--ink);
+    margin: 8px 0 14px;
+  }
+
+  .project-desc {
+    font-family: var(--font-text);
+    font-weight: var(--weight-regular);
+    font-size: var(--size-project-desc);
+    line-height: var(--leading-featured-text);
+    color: var(--color-text-warm);
+    max-width: var(--measure-project-desc);
+    margin: 0;
+  }
+
+  .project-award {
+    margin: 14px 0 0;
+    max-width: none;
+    line-height: var(--leading-caption);
+  }
+
+  .project-award a {
+    font-family: var(--font-text);
+    font-weight: var(--weight-subhead);
+    font-size: var(--size-featured-link);
+    letter-spacing: var(--track-featured-link);
+    text-transform: uppercase;
+    color: var(--walnut);
+  }
+
+  .project-photos {
+    margin-top: var(--space-tabs-below);
+    display: grid;
+    gap: var(--space-project-photos);
+  }
+
+  .project-row {
+    margin: 0;
+  }
+
+  .project-row-photos {
+    display: grid;
+    gap: var(--space-project-photos);
+  }
+
+  .pair .project-row-photos {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .project-row :global(picture),
+  .project-row :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    text-align: center;
+    font-size: var(--size-caption);
+    line-height: var(--leading-caption);
+    color: var(--color-text-warm);
+    padding-top: 10px;
+  }
+
+  @media (max-width: 760px) {
+    .pair .project-row-photos {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,15 @@
+{
+  "heading": "Gallery",
+  "title": "Custom Kitchen & Bath Cabinetry Projects | Scottsdale & Phoenix",
+  "description": "Custom cabinetry for Phoenix builders and designers: kitchens, baths, wet bars, mudrooms and built-ins by Reveal Cabinet Co, formerly Artisan Custom Cabinets.",
+  "projectsTabId": "projects",
+  "projectsTabLabel": "Projects",
+  "minPhotosForProject": 3,
+  "separator": "·",
+  "arrow": "→",
+  "photosWord": "photos",
+  "viewProject": "View project",
+  "fromWord": "From",
+  "builtByPrefix": "Built by",
+  "backLabel": "← Gallery"
+}

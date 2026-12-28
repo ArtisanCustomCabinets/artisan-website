@@ -1,0 +1,21 @@
+{
+  "name": "The Wellness Home",
+  "slug": "the-wellness-home",
+  "order": 1,
+  "builder": "",
+  "tags": ["Phoenix", "Kitchen", "Powder Room", "Sideboard"],
+  "badge": "ICONIC 2026 Silver Award",
+  "description": "A whole-home renovation with white oak cabinetry throughout: a double-island kitchen, a matching sideboard, and an award-winning curved floating vanity in the powder room.",
+  "award": {
+    "text": "ICONIC LIFE 2026 · Silver Award, Secondary Bath",
+    "url": "https://issuu.com/iconiclife/docs/iconic_life_design_awards_october_2026/115"
+  },
+  "title": "The Wellness Home | Custom White Oak Cabinetry | Reveal Cabinet Co",
+  "metaDescription": "A whole-home renovation with white oak cabinetry throughout: a double-island kitchen, a matching sideboard, and an award-winning curved floating vanity in the powder room.",
+  "cover": "kitchens/01.jpg",
+  "rows": [
+    { "photos": ["kitchens/01.jpg"] },
+    { "photos": ["kitchens/02.jpg", "functional-spaces/01.jpg"] },
+    { "photos": ["bathrooms/award-winning-curved-white-oak-powder-vanity-phoenix.jpg"] }
+  ]
+}

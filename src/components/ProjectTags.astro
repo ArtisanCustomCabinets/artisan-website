@@ -1,0 +1,25 @@
+---
+/** Copper caps tags line ("PHOENIX · KITCHEN"), project cards and pages. */
+import page from '../../content/gallery-page.json';
+
+interface Props {
+  tags: string[];
+}
+const { tags } = Astro.props;
+---
+
+<p class="project-tags">{tags.join(` ${page.separator} `)}</p>
+
+<style>
+  .project-tags {
+    font-family: var(--font-text);
+    font-weight: var(--weight-subhead);
+    font-size: var(--size-tags);
+    letter-spacing: var(--track-tags);
+    text-transform: uppercase;
+    color: var(--walnut);
+    line-height: 1.4;
+    margin: 0;
+    max-width: none;
+  }
+</style>

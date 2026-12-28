@@ -1,0 +1,33 @@
+---
+/**
+ * "Built by <name>". Renders nothing while the project's "builder" field
+ * in content/projects/<slug>.json is empty.
+ */
+import page from '../../content/gallery-page.json';
+
+interface Props {
+  builder?: string;
+  underline?: boolean; // card style: Walnut line under the name
+}
+const { builder = '', underline = false } = Astro.props;
+const name = builder.trim();
+---
+
+{name && (
+  <p class:list={['project-builder', { underline }]}>
+    {`${page.builtByPrefix} `}<span>{name}</span>
+  </p>
+)}
+
+<style>
+  .project-builder {
+    font-size: var(--size-project-builder);
+    color: var(--ink);
+    margin: 4px 0 0;
+    max-width: none;
+  }
+
+  .underline span {
+    border-bottom: var(--rule-width) solid var(--walnut);
+  }
+</style>

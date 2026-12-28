@@ -53,10 +53,12 @@ from every page). `src/components/Footer.astro`, placed once by
 columns: Visit (address, opens Google Maps), Contact (phone, email, ROC)
 and Work With Us (Request a Bid and Follow on Instagram buttons). Under a
 divider: the copyright line, with the year set at build time and the
-places read from `SITE.areaServed`.
+places read from `SITE.areaServed` ("© 2026 Reveal Cabinet Co · Custom
+cabinetry for luxury general contractors and designers in Phoenix,
+Scottsdale and Paradise Valley", Dec 28, 2026, Erica).
 
-The column labels, button words and the copyright's "Serving" and
-separator live in **`content/footer.json`**; address, phone, email, ROC,
+The column labels, button words and the copyright's wording
+(`copyrightLine`) and separator live in **`content/footer.json`**; address, phone, email, ROC,
 Instagram and areas served stay in `src/config.ts`. Sizes and colours are
 the `--footer-*`, `--space-footer-*`, `--size-footer-*` and `--color-*`
 tokens in `src/styles/tokens.css`. Contact details keep the Cormorant
@@ -182,16 +184,81 @@ line:
 2. Add one line to that category's JSON `photos` array:
 
    ```json
-   { "file": "07.jpg", "alt": "Rift-sawn white oak slab kitchen, natural matte finish — Phoenix custom cabinetry" }
+   { "file": "07.jpg", "alt": "Rift-sawn white oak slab kitchen, natural matte finish - Phoenix custom cabinetry", "caption": "White oak slab kitchen" }
    ```
 
    **alt** is required. Follow the house convention:
-   `"[species] [door style] [room], [finish] — Phoenix custom cabinetry"`.
-   Photos stay anonymous — no client or GC names.
+   `"[species] [door style] [room], [finish] - Phoenix custom cabinetry"`.
+   Photos stay anonymous: no client or GC names. No em dashes.
 3. `npm run build && vercel --prod`.
 
-`photos[0]` is the category's card image on /gallery/. Category `order`
-sets card position (lowest first). No layout code is touched.
+Optional photo fields: `caption` (short line under the photo on its tab),
+`project` (a project slug; adds "From <project name> →" linking to the
+project page), `awardTag` (small copper caps after the caption) and
+`"inTab": false` (the photo is used only inside a project page; its alt
+text still lives here, once). Order in the file is order on the tab.
+
+### Gallery tabs and project pages (Dec 28, 2026, Erica)
+
+/gallery/ has four tabs: PROJECTS, then one tab per category file
+(`tabLabel`, `tabId`; the tab link is `/gallery/#<tabId>`: `#projects`,
+`#kitchens`, `#baths`, `#functional-spaces`). Tabs switch without a page
+reload; every tab's photos are in the page HTML. Page words (heading,
+title, description, "photos", "View project", "Built by", "From", arrow,
+separator) live in **`content/gallery-page.json`**.
+
+Each project is one file, **`content/projects/<slug>.json`**, and gets a
+card on PROJECTS and a page at `/projects/<slug>/` (added to the sitemap
+by itself). Only projects with at least `minPhotosForProject` (3) photos
+get a card and a page; singles and pairs go only on the category tabs.
+Fields: `name` (rename "White Shaker Kitchen" and "Navy Bar" here),
+`order`, `tags`, `badge` (on the card photo only), `description`,
+`award` (`text` and `url`, the copper line on the page; `null` for none),
+`title` and `metaDescription` (the page's search tags), `cover`, and
+`rows`: each row is one photo (full width) or two (side by side; stacked
+on phones), with an optional centered `caption`. Photos are named
+`"<category>/<file>"` and must be listed in that category's file.
+
+**Builder credit:** each project file has `"builder": ""`. Leave it empty
+to show nothing; type a name and rebuild and both the card and the page
+show "Built by <name>". No code change.
+
+Old /gallery/kitchens/, /gallery/bathrooms/ and /gallery/functional-spaces/
+pages still build and show the same photos as their tabs; nothing links
+to them any more.
+
+### As Featured In (home)
+
+Under the "Formerly Artisan" line: kicker, title and two award cards,
+all in **`content/awards.json`** (image, alt, heading, text, link label,
+`url`). Each card has `"credit": ""`; type a name and rebuild and the
+card shows "Photo courtesy of <name>" under its link. `schemaAwards` is
+merged into the one business JSON-LD block as `award`, on the home page
+only (Base.astro's `award` prop). The old "Phoenix, Arizona · ROC ·
+Luxury general contractors and designers" line is gone from the home
+page; the ROC stays in the footer.
+
+Where the gallery, project pages and As Featured In depart from
+`brand/reveal-brand-identity.html` (values are the tokens in the
+"Gallery tabs, project cards, project pages" block of `tokens.css`):
+
+- Two more weights load: Cormorant Garamond 400 (featured title, card
+  and project names; brand headlines are 300) and Inter 600 (award card
+  headings, the card badge, the award tag; brand uses no bold cut).
+  Award card text and project descriptions are Inter Regular 400 (brand
+  body is Light 300).
+- Four colours not on the brand sheet: line `--color-line-light`
+  #D9D2C7, warm grey text `--color-text-warm` #6B6560 (5.10:1), inactive
+  tabs `--color-tab-muted` #8F8880 (3.11:1, under the 4.5:1 guideline),
+  credit `--color-credit` #9A928A (2.72:1, under the guideline).
+- Sizes off the type scale: tabs 11px, tags 10px, badge and award tag
+  9px, captions 12px, builder 13px, card names 25px, project titles 42px
+  (30px phones), featured title 38px (30px phones), award text 14.5px,
+  award headings 16px. Caps tracking 0.2em to 0.26em (site caps: 0.12em).
+- Gallery and project photos are cropped to 4:3 on tabs and cards (site
+  cards were 3:2); award photos are square. Layout switches at 760px
+  (site phones: 767.98px).
+- On phones the tab row scrolls sideways rather than wrapping.
 
 ### Products page tiles (/products/)
 

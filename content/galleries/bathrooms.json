@@ -1,9 +1,13 @@
 {
   "name": "Bathrooms",
   "slug": "bathrooms",
+  "tabId": "baths",
+  "tabLabel": "Baths",
   "order": 2,
   "photos": [
-    { "file": "01.jpg", "alt": "White oak double vanity with quartz top and chevron tile floor — Phoenix custom cabinetry" },
-    { "file": "02.jpg", "alt": "Curved floating white oak powder bath vanity with marble top — Phoenix custom cabinetry" }
+    { "file": "black-floating-vanity-powder-room-phoenix.jpg", "alt": "Custom black floating vanity with vessel sink and black marble wall in a powder room, Phoenix AZ", "caption": "Black floating vanity with a marble wall, powder room" },
+    { "file": "01.jpg", "alt": "White oak double vanity with quartz top and chevron tile floor - Phoenix custom cabinetry", "caption": "White oak double vanity with shaker drawers" },
+    { "file": "white-inset-vanity-under-cabinet-lighting-phoenix.jpg", "alt": "White inset cabinet vanity with marble pulls and under-cabinet lighting, Phoenix AZ", "caption": "White inset vanity with under-cabinet lighting" },
+    { "file": "award-winning-curved-white-oak-powder-vanity-phoenix.jpg", "alt": "Curved floating white oak powder bath vanity with marble top - Phoenix custom cabinetry", "project": "the-wellness-home", "awardTag": "ICONIC 2026 Silver Award" }
   ]
 }

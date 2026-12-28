@@ -1,9 +1,17 @@
 {
   "name": "Kitchens",
   "slug": "kitchens",
+  "tabId": "kitchens",
+  "tabLabel": "Kitchens",
   "order": 1,
   "photos": [
-    { "file": "01.jpg", "alt": "White oak kitchen with double islands, reeded fronts, and marble counters — Phoenix custom cabinetry" },
-    { "file": "02.jpg", "alt": "Reeded white oak island doors with brass knobs, marble top detail — Phoenix custom cabinetry" }
+    { "file": "01.jpg", "alt": "White oak kitchen with double islands, reeded fronts, and marble counters - Phoenix custom cabinetry", "project": "the-wellness-home" },
+    { "file": "02.jpg", "alt": "Reeded white oak island doors with brass knobs, marble top detail - Phoenix custom cabinetry", "project": "the-wellness-home" },
+    { "file": "white-shaker-kitchen-01-island-phoenix.jpg", "alt": "Painted shaker kitchen with a stained wood island and marble top, white finish - Phoenix custom cabinetry", "project": "white-shaker-kitchen" },
+    { "file": "white-shaker-kitchen-03-range-wall-phoenix.jpg", "alt": "Painted shaker kitchen range wall with a plaster-style hood and brass pulls, white finish - Phoenix custom cabinetry", "project": "white-shaker-kitchen" },
+    { "file": "white-shaker-kitchen-02-hood-sink-phoenix.jpg", "alt": "Painted shaker kitchen hood wall and marble island sink with brass fixtures, white finish - Phoenix custom cabinetry", "inTab": false },
+    { "file": "white-shaker-kitchen-04-island-pantry-phoenix.jpg", "alt": "Painted shaker kitchen island and full-height pantry wall, white finish - Phoenix custom cabinetry", "inTab": false },
+    { "file": "white-shaker-kitchen-05-pantry-closed-phoenix.jpg", "alt": "Painted shaker pantry wall with the hidden walk-in door closed, white finish - Phoenix custom cabinetry", "inTab": false },
+    { "file": "white-shaker-kitchen-06-pantry-open-phoenix.jpg", "alt": "Painted shaker pantry wall with the hidden walk-in door open, white finish - Phoenix custom cabinetry", "inTab": false }
   ]
 }

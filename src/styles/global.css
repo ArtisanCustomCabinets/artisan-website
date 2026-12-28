@@ -111,6 +111,17 @@ img {
   margin: 0 0 1.75rem;
 }
 
+/* Small caps link back to a parent page (gallery category and project pages). */
+.back-link {
+  display: inline-block;
+  font-family: var(--font-subhead);
+  font-size: var(--size-small);
+  font-weight: var(--weight-subhead);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  margin-bottom: 1.75rem;
+}
+
 .muted {
   color: var(--slate);
 }
