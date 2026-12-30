@@ -55,6 +55,11 @@ export function photoSrc(c: GalleryCategory, photo: GalleryPhoto): string {
   return `/gallery/${c.slug}/${photo.file}`;
 }
 
+/** Dedicated 4:3 crop used by gallery tiles, with the watermark inside the frame. */
+export function tileSrc(c: GalleryCategory, photo: GalleryPhoto): string {
+  return `/gallery/${c.slug}/${photo.file.replace(/\.jpe?g$/i, '.tile.jpg')}`;
+}
+
 /** Photos shown on a category's tab (and its /gallery/<slug>/ page), in order. */
 export function tabPhotos(c: GalleryCategory): GalleryPhoto[] {
   return c.photos.filter((p) => p.inTab !== false);
