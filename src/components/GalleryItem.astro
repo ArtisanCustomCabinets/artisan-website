@@ -3,24 +3,32 @@
  * One captioned photo on a Gallery tab (KITCHENS, BATHS, FUNCTIONAL
  * SPACES). Caption pieces come from the photo's entry in
  * content/galleries/<category>.json: caption, project, awardTag.
+ * The tile is a plain link to the largest shipped photo file so the
+ * full, uncropped image can be opened without a pop-up.
  */
 import Pic from './Pic.astro';
 import page from '../../content/gallery-page.json';
+import manifest from '../data/image-manifest.json';
 import { findProject, projectHref, type GalleryPhoto } from '../lib/galleries';
 
 interface Props {
   src: string;
   photo: GalleryPhoto;
-  /** Show the photo at its own proportions instead of the 4:3 gallery crop. */
-  uncropped?: boolean;
 }
-const { src, photo, uncropped = false } = Astro.props;
+const { src, photo } = Astro.props;
 const project = photo.project ? findProject(photo.project) : undefined;
 const hasCaption = Boolean(photo.caption || project || photo.awardTag);
+const entry = (manifest as Record<string, { widths: number[] }>)[src];
+if (!entry) {
+  throw new Error(`Gallery photo "${src}" is not in the image manifest.`);
+}
+const fullSrc = `${src.replace(/\.(jpe?g|png)$/i, '')}.w${entry.widths[entry.widths.length - 1]}.jpg`;
 ---
 
-<figure class:list={['gallery-item', { uncropped }]}>
-  <Pic src={src} alt={photo.alt} sizes="(min-width: 761px) 600px, 94vw" />
+<figure class="gallery-item">
+  <a class="gallery-photo-link" href={fullSrc}>
+    <Pic src={src} alt={photo.alt} sizes="(min-width: 761px) 600px, 94vw" />
+  </a>
   {hasCaption && (
     <figcaption>
       {photo.caption}
@@ -40,6 +48,21 @@ const hasCaption = Boolean(photo.caption || project || photo.awardTag);
     margin: 0;
   }
 
+  .gallery-photo-link {
+    display: block;
+    cursor: pointer;
+  }
+
+  .gallery-photo-link:hover {
+    text-decoration: none;
+  }
+
+  .gallery-photo-link:hover :global(img),
+  .gallery-photo-link:focus-visible :global(img) {
+    outline: 2px solid var(--walnut);
+    outline-offset: 3px;
+  }
+
   .gallery-item :global(picture) {
     display: block;
   }
@@ -50,13 +73,6 @@ const hasCaption = Boolean(photo.caption || project || photo.awardTag);
     height: auto;
     object-fit: cover;
     display: block;
-  }
-
-  /* Vanity photos: keep the whole fixture visible, no forced crop. */
-  .gallery-item.uncropped :global(img) {
-    aspect-ratio: auto;
-    height: auto;
-    object-fit: contain;
   }
 
   figcaption {

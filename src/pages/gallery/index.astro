@@ -49,9 +49,7 @@ const defaultTab = tabs[0].id;
         const id = c.tabId ?? c.slug;
         return (
           <div class="gallery-grid" role="tabpanel" id={`panel-${id}`} aria-labelledby={`tab-${id}`} hidden>
-            {tabPhotos(c).map((photo) => (
-              <GalleryItem src={photoSrc(c, photo)} photo={photo} uncropped={c.slug === 'bathrooms'} />
-            ))}
+            {tabPhotos(c).map((photo) => <GalleryItem src={photoSrc(c, photo)} photo={photo} />)}
           </div>
         );
       })}
