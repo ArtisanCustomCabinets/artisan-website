@@ -11,13 +11,15 @@ import { findProject, projectHref, type GalleryPhoto } from '../lib/galleries';
 interface Props {
   src: string;
   photo: GalleryPhoto;
+  /** Show the photo at its own proportions instead of the 4:3 gallery crop. */
+  uncropped?: boolean;
 }
-const { src, photo } = Astro.props;
+const { src, photo, uncropped = false } = Astro.props;
 const project = photo.project ? findProject(photo.project) : undefined;
 const hasCaption = Boolean(photo.caption || project || photo.awardTag);
 ---
 
-<figure class="gallery-item">
+<figure class:list={['gallery-item', { uncropped }]}>
   <Pic src={src} alt={photo.alt} sizes="(min-width: 761px) 600px, 94vw" />
   {hasCaption && (
     <figcaption>
@@ -48,6 +50,13 @@ const hasCaption = Boolean(photo.caption || project || photo.awardTag);
     height: auto;
     object-fit: cover;
     display: block;
+  }
+
+  /* Vanity photos: keep the whole fixture visible, no forced crop. */
+  .gallery-item.uncropped :global(img) {
+    aspect-ratio: auto;
+    height: auto;
+    object-fit: contain;
   }
 
   figcaption {

@@ -49,7 +49,9 @@ const defaultTab = tabs[0].id;
         const id = c.tabId ?? c.slug;
         return (
           <div class="gallery-grid" role="tabpanel" id={`panel-${id}`} aria-labelledby={`tab-${id}`} hidden>
-            {tabPhotos(c).map((photo) => <GalleryItem src={photoSrc(c, photo)} photo={photo} />)}
+            {tabPhotos(c).map((photo) => (
+              <GalleryItem src={photoSrc(c, photo)} photo={photo} uncropped={c.slug === 'bathrooms'} />
+            ))}
           </div>
         );
       })}
@@ -162,6 +164,11 @@ const defaultTab = tabs[0].id;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--space-gallery-row) var(--space-gallery-col);
+  }
+
+  /* Baths tiles keep each photo's own height, so captions stay under the photo. */
+  #panel-baths {
+    align-items: start;
   }
 
   .gallery-grid[hidden] {
