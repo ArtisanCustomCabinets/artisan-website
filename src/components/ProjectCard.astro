@@ -12,12 +12,13 @@ interface Props {
 }
 const { project, loading = 'lazy' } = Astro.props;
 const cover = findPhoto(project.cover);
+const coverTile = cover.src.replace(/\.jpe?g$/i, '.tile.jpg');
 const count = projectPhotoCount(project);
 ---
 
 <a class="project-card" href={projectHref(project.slug)}>
   <div class="project-media">
-    <Pic src={cover.src} alt={cover.alt} sizes="(min-width: 761px) 600px, 94vw" loading={loading} />
+    <Pic src={coverTile} alt={cover.alt} sizes="(min-width: 761px) 600px, 94vw" loading={loading} />
     {project.badge && <span class="project-badge">{project.badge}</span>}
   </div>
   <ProjectTags tags={project.tags} />
