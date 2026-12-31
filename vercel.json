@@ -2,18 +2,466 @@
   "headers": [
     {
       "source": "/fonts/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ],
   "redirects": [
-    { "source": "/about", "destination": "/", "permanent": false },
-    { "source": "/about/", "destination": "/", "permanent": false },
-    { "source": "/gallery/north-scottsdale-whole-home", "destination": "/gallery/", "permanent": false },
-    { "source": "/gallery/north-scottsdale-whole-home/", "destination": "/gallery/", "permanent": false },
-    { "source": "/gallery/paradise-valley-kitchen-study", "destination": "/gallery/", "permanent": false },
-    { "source": "/gallery/paradise-valley-kitchen-study/", "destination": "/gallery/", "permanent": false },
-    { "source": "/gallery/arcadia-guest-house", "destination": "/gallery/", "permanent": false },
-    { "source": "/gallery/arcadia-guest-house/", "destination": "/gallery/", "permanent": false },
-    { "source": "/p/:line", "destination": "https://hub.revealcabinetco.com/p/:line", "permanent": false }
+    {
+      "source": "/kitchen-cabinets",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/gallery/kitchens/",
+      "statusCode": 301
+    },
+    {
+      "source": "/kitchen-cabinets/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/gallery/kitchens/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bathroom-vanities",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/gallery/bathrooms/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bathroom-vanities/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/gallery/bathrooms/",
+      "statusCode": 301
+    },
+    {
+      "source": "/living-spaces",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/gallery/functional-spaces/",
+      "statusCode": 301
+    },
+    {
+      "source": "/living-spaces/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/gallery/functional-spaces/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/gallery",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/gallery/",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery/kitchens",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/gallery/kitchens",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery/kitchens/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/gallery/kitchens/",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery/bathrooms",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/gallery/bathrooms",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery/bathrooms/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/gallery/bathrooms/",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery/functional-spaces",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/gallery/functional-spaces",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery/functional-spaces/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/gallery/functional-spaces/",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery/north-scottsdale-whole-home",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/gallery/north-scottsdale-whole-home",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery/north-scottsdale-whole-home/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/gallery/north-scottsdale-whole-home/",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery/paradise-valley-kitchen-study",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/gallery/paradise-valley-kitchen-study",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery/paradise-valley-kitchen-study/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/gallery/paradise-valley-kitchen-study/",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery/arcadia-guest-house",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/gallery/arcadia-guest-house",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery/arcadia-guest-house/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/gallery/arcadia-guest-house/",
+      "statusCode": 301
+    },
+    {
+      "source": "/process",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/process",
+      "statusCode": 301
+    },
+    {
+      "source": "/process/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/process/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/products",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/products/",
+      "statusCode": 301
+    },
+    {
+      "source": "/request-a-bid",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/request-a-bid",
+      "statusCode": 301
+    },
+    {
+      "source": "/request-a-bid/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/request-a-bid/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/navy-bar",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/projects/navy-bar",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/navy-bar/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/projects/navy-bar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/the-wellness-home",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/projects/the-wellness-home",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/the-wellness-home/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/projects/the-wellness-home/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/white-shaker-kitchen",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/projects/white-shaker-kitchen",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/white-shaker-kitchen/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/projects/white-shaker-kitchen/",
+      "statusCode": 301
+    },
+    {
+      "source": "/p/:line",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/p/:line",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?artisan-cc\\.com"
+        }
+      ],
+      "destination": "https://www.revealcabinetco.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/about/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/gallery/north-scottsdale-whole-home",
+      "destination": "/gallery/",
+      "permanent": false
+    },
+    {
+      "source": "/gallery/north-scottsdale-whole-home/",
+      "destination": "/gallery/",
+      "permanent": false
+    },
+    {
+      "source": "/gallery/paradise-valley-kitchen-study",
+      "destination": "/gallery/",
+      "permanent": false
+    },
+    {
+      "source": "/gallery/paradise-valley-kitchen-study/",
+      "destination": "/gallery/",
+      "permanent": false
+    },
+    {
+      "source": "/gallery/arcadia-guest-house",
+      "destination": "/gallery/",
+      "permanent": false
+    },
+    {
+      "source": "/gallery/arcadia-guest-house/",
+      "destination": "/gallery/",
+      "permanent": false
+    },
+    {
+      "source": "/p/:line",
+      "destination": "https://hub.revealcabinetco.com/p/:line",
+      "permanent": false
+    }
   ]
 }

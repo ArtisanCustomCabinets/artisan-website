@@ -8,12 +8,33 @@ export function getStaticPaths() {
 }
 
 const { category } = Astro.props as { category: GalleryCategory };
+
+// Search titles and descriptions only. The heading and photos on the page stay as they are.
+const searchCopy: Record<string, { title: string; description: string }> = {
+  kitchens: {
+    title: 'Custom Kitchen Cabinets Phoenix & Scottsdale | Reveal Cabinet Co',
+    description:
+      'Custom kitchen cabinets built in our Phoenix shop for builders and designers: white oak, painted shaker, reeded fronts and hidden pantry doors.',
+  },
+  bathrooms: {
+    title: 'Custom Bathroom Vanities Phoenix & Scottsdale | Reveal Cabinet Co',
+    description:
+      'Custom bathroom vanities and powder room cabinetry, including our ICONIC 2026 Silver Award curved white oak floating vanity.',
+  },
+  'functional-spaces': {
+    title: 'Custom Built-Ins, Wet Bars & Mudrooms Phoenix | Reveal Cabinet Co',
+    description:
+      'Custom built-in libraries, desks, media walls, wet bars and mudroom lockers by Reveal Cabinet Co, Phoenix, AZ.',
+  },
+};
+
+const search = searchCopy[category.slug] ?? {
+  title: `${category.name} | Reveal Cabinet Co | Phoenix, AZ`,
+  description: `${category.name}, custom cabinetry by Reveal Cabinet Co, Phoenix, Arizona.`,
+};
 ---
 
-<Base
-  title={`${category.name} | Reveal Cabinet Co | Phoenix, AZ`}
-  description={`${category.name}, custom cabinetry by Reveal Cabinet Co, Phoenix, Arizona.`}
->
+<Base title={search.title} description={search.description}>
   <section class="section section-page">
     <div class="container">
       <a class="back-link" href="/gallery/">Gallery</a>
