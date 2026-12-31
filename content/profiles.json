@@ -1,10 +1,10 @@
 [
-  { "name": "Flat Face", "file": "flat-face.png" },
+  { "name": "Flat Panel", "file": "flat-face.png" },
   { "name": "Shaker", "file": "shaker.png" },
-  { "name": "Slim Shaker", "file": "slim-shaker.png" },
-  { "name": "Chamfered Micro Shaker", "file": "chamfered-micro-shaker.png" },
-  { "name": "Shaker with Trim", "file": "shaker-with-trim.png" },
-  { "name": "Reed", "file": "reed.png" },
-  { "name": "Reed Trim Shaker", "file": "reed-trim-shaker.png" },
-  { "name": "Fully Customized", "file": "fully-customized.png", "alt": "Fully customized cabinet door profile - Reveal Cabinet Co" }
+  { "name": "Micro Shaker", "file": "slim-shaker.png" },
+  { "name": "Beveled Micro Shaker", "file": "chamfered-micro-shaker.png" },
+  { "name": "Ogee Shaker", "file": "shaker-with-trim.png" },
+  { "name": "Reeded", "file": "reed.png" },
+  { "name": "Beaded Shaker", "file": "reed-trim-shaker.png" },
+  { "name": "Fully Customizable", "file": "fully-customized.png", "alt": "Fully customizable cabinet door profile - Reveal Cabinet Co" }
 ]
