@@ -36,5 +36,5 @@ export const SITE = {
   // Google Search Console: paste the code from Search Console here (the content value only). Empty = no tag.
   googleSiteVerification: '',
   // Google Analytics 4: paste the Measurement ID (starts with G-) here. Empty = no Google script loads.
-  gaMeasurementId: '',
+  gaMeasurementId: 'G-WN8H007THZ',
 };
