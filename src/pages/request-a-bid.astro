@@ -142,6 +142,8 @@ import thanks from '../../content/bid-confirmation.json';
             <label for="f-website">Website</label>
             <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
           </div>
+          <input type="hidden" name="formOpenedAt" id="f-opened" value="" />
+          <div id="turnstile-box" class="hp" aria-hidden="true"></div>
 
           <p class="form-error" id="form-error" role="alert" hidden></p>
 
@@ -311,7 +313,7 @@ import thanks from '../../content/bid-confirmation.json';
 </style>
 
 <script>
-  import { SUBMIT_URL } from '../config';
+  import { SUBMIT_URL, TURNSTILE_SITE_KEY } from '../config';
 
   const form = document.getElementById('bid-form') as HTMLFormElement;
   const button = document.getElementById('submit-btn') as HTMLButtonElement;
@@ -320,6 +322,48 @@ import thanks from '../../content/bid-confirmation.json';
   const introEl = document.getElementById('bid-intro') as HTMLDivElement;
   const successTitle = document.getElementById('success-title') as HTMLHeadingElement;
   const plans = document.getElementById('f-plans') as HTMLInputElement;
+  const openedEl = document.getElementById('f-opened') as HTMLInputElement;
+  if (openedEl) openedEl.value = String(Date.now());
+
+  let turnstileWidgetId: string | null = null;
+  function loadTurnstile(): Promise<void> {
+    if (!TURNSTILE_SITE_KEY) return Promise.resolve();
+    return new Promise((resolve) => {
+      const start = () => {
+        const ts = (window as any).turnstile;
+        const box = document.getElementById('turnstile-box');
+        if (!ts || !box) { resolve(); return; }
+        turnstileWidgetId = ts.render(box, {
+          sitekey: TURNSTILE_SITE_KEY,
+          size: 'invisible',
+          appearance: 'interaction-only',
+        });
+        resolve();
+      };
+      if ((window as any).turnstile) { start(); return; }
+      const s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      s.async = true;
+      s.onload = start;
+      s.onerror = () => resolve();
+      document.head.appendChild(s);
+    });
+  }
+  const turnstileReady = loadTurnstile();
+
+  async function turnstileToken(): Promise<string> {
+    await turnstileReady;
+    const ts = (window as any).turnstile;
+    if (!TURNSTILE_SITE_KEY || !ts || turnstileWidgetId == null) return '';
+    try {
+      const existing = ts.getResponse(turnstileWidgetId);
+      if (existing) return String(existing);
+      await ts.execute(turnstileWidgetId);
+      return String(ts.getResponse(turnstileWidgetId) || '');
+    } catch {
+      return '';
+    }
+  }
 
   const MAX_TOTAL = 25 * 1024 * 1024;
   // Display address only — the inbox behind it is unchanged. Shown in the two
@@ -397,9 +441,13 @@ import thanks from '../../content/bid-confirmation.json';
     button.textContent = 'Sending…';
 
     try {
+      const body = new FormData(form);
+      if (openedEl && !body.get('formOpenedAt')) body.set('formOpenedAt', openedEl.value || String(Date.now()));
+      const token = await turnstileToken();
+      if (token) body.set('cf-turnstile-response', token);
       const res = await fetch(SUBMIT_URL, {
         method: 'POST',
-        body: new FormData(form),
+        body,
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
 

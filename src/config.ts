@@ -6,6 +6,9 @@
  */
 export const SUBMIT_URL = 'https://us-central1-artisan-job-tracker.cloudfunctions.net/submitWebBidRequest';
 
+// Public Turnstile site key. Empty = widget stays off until the Vercel env is set.
+export const TURNSTILE_SITE_KEY = String(import.meta.env.TURNSTILE_SITE_KEY || import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '');
+
 export const SITE = {
   name: 'Reveal Cabinet Co',
   tagline: 'Custom cabinetry for luxury general contractors, remodelers, and interior designers. Phoenix, Arizona.',
